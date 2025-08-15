@@ -1,0 +1,601 @@
+-- Decompiled with the Synapse X Luau decompiler.
+[002] :006:DUPCLOSURE     
+local function clamp(p1, p2, p3)
+-- proto pool id: 0
+-- num upvalues: 0
+-- num inner protos: 0
+-- size instructions: 10
+-- size constants: 0
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[002] :007:JUMPIFNOTLT    if p2 < p3 then -- goto #5
+[003] :007:MOVE           v0 = p2
+[004] :007:JUMPIF         if not v0 then -- goto #9
+end
+[006] :007:JUMPIFNOTLT    if p3 < p1 then -- goto #9
+[007] :007:MOVE           v0 = p1
+[008] :007:JUMPIF         if not v0 then -- goto #9
+end
+end
+end
+[009] :007:MOVE           v0 = p3
+[010] :007:RETURN         return v0
+end
+v0 = clamp
+[004] :010:GETIMPORT      v1 = math.floor
+[005] :012:DUPCLOSURE     
+local function Round(p4, p5)
+-- proto pool id: 1
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 9
+-- size constants: 1
+-- lineinfo gap: 24
+-- max stack size: 7
+-- is typed: false
+[001] :013:LOADN          v1 = 10
+[002] :013:POW            v0 = v1 ^ p5
+[003] :014:MUL            v4 = p4 * v0
+[004] :014:ADDK           v3 = v4 + 0.5
+[006] :014:GETUPVAL       v2 = u_v1
+[007] :014:CALL           v2 = v2(v3)
+[008] :014:DIV            v1 = v2 / v0
+[009] :014:RETURN         return v1
+end
+v2 = Round
+[007] :017:DUPCLOSURE     
+local function CreateTransparencyController()
+-- proto pool id: 14
+-- num upvalues: 1
+-- num inner protos: 8
+-- size instructions: 63
+-- size constants: 7
+-- lineinfo gap: 24
+-- max stack size: 16
+-- is typed: false
+[002] :018:NEWTABLE       v0 = {}
+[004] :021:GETIMPORT      v1 = tick
+[005] :021:CALL           v1 = v1()
+[006] :022:LOADB          v2 = false
+[007] :023:LOADB          v3 = false
+[008] :024:LOADNIL        v4 = nil
+[009] :026:LOADNIL        v5 = nil
+[010] :026:LOADNIL        v6 = nil
+[012] :027:NEWTABLE       v7 = {}
+[014] :028:NEWTABLE       v8 = {}
+[016] :029:NEWTABLE       v9 = {}
+[017] :031:DUPCLOSURE     
+local function HasToolAncestor(p6)
+-- proto pool id: 2
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 18
+-- size constants: 3
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[002] :032:GETTABLEKS     v0 = p6.Parent
+[004] :032:JUMPXEQKNIL    if v0 == nil then -- goto #7
+[005] :032:LOADB          v0 = false
+[006] :032:RETURN         return v0
+end
+[008] :033:GETTABLEKS     v0 = p6.Parent
+[009] :033:LOADK          v2 = "Tool"
+[012] :033:CALL           v0 = v0:IsA(v2)
+[013] :033:JUMPIF         if not v0 then -- goto #17
+[014] :033:GETUPVAL       v0 = u_v10
+[016] :033:GETTABLEKS     v1 = p6.Parent
+end
+[017] :033:CALL           v0 = v0(v1)
+[018] :033:RETURN         return v0
+end
+v10 = HasToolAncestor
+[019] :036:DUPCLOSURE     
+local function IsValidPartToModify(p7)
+-- proto pool id: 3
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 31
+-- size constants: 5
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[001] :037:LOADK          v2 = "BasePart"
+[004] :037:CALL           v0 = v0:IsA(v2)
+[005] :037:JUMPIF         if not v0 then -- goto #10
+[006] :037:LOADK          v2 = "Decal"
+[009] :037:CALL           v0 = v0:IsA(v2)
+end
+[010] :037:JUMPIFNOT      if v0 then -- goto #29
+[012] :032:GETTABLEKS     v2 = p7.Parent
+[014] :032:JUMPXEQKNIL    if v2 == nil then -- goto #17
+[015] :032:LOADB          v1 = false
+[016] :032:JUMP           -- jump to #27
+end
+[018] :033:GETTABLEKS     v1 = p7.Parent
+[019] :033:LOADK          v3 = "Tool"
+[022] :033:CALL           v1 = v1:IsA(v3)
+[023] :033:JUMPIF         if not v1 then -- goto #27
+[024] :033:GETUPVAL       v1 = u_v10
+[026] :033:GETTABLEKS     v2 = p7.Parent
+end
+[027] :033:CALL           v1 = v1(v2)
+[028] :033:NOT            v0 = not v1
+end
+[029] :033:RETURN         return v0
+[030] :040:LOADB          v0 = false
+[031] :040:RETURN         return v0
+end
+v11 = IsValidPartToModify
+[021] :043:NEWCLOSURE     
+local function CachePartsRecursive(p8)
+-- proto pool id: 4
+-- num upvalues: 4
+-- num inner protos: 0
+-- size instructions: 50
+-- size constants: 8
+-- lineinfo gap: 24
+-- max stack size: 8
+-- is typed: false
+[001] :044:JUMPIFNOT      if p8 then -- goto #49
+[002] :037:LOADK          v3 = "BasePart"
+[005] :037:CALL           v1 = v1:IsA(v3)
+[006] :037:JUMPIF         if not v1 then -- goto #11
+[007] :037:LOADK          v3 = "Decal"
+[010] :037:CALL           v1 = v1:IsA(v3)
+end
+[011] :037:JUMPIFNOT      if v1 then -- goto #30
+[013] :032:GETTABLEKS     v2 = p8.Parent
+[015] :032:JUMPXEQKNIL    if v2 == nil then -- goto #18
+[016] :032:LOADB          v1 = false
+[017] :032:JUMP           -- jump to #28
+end
+[019] :033:GETTABLEKS     v1 = p8.Parent
+[020] :033:LOADK          v3 = "Tool"
+[023] :033:CALL           v1 = v1:IsA(v3)
+[024] :033:JUMPIF         if not v1 then -- goto #28
+[025] :033:GETUPVAL       v1 = u_v10
+[027] :033:GETTABLEKS     v2 = p8.Parent
+end
+[028] :033:CALL           v1 = v1(v2)
+[029] :033:NOT            v0 = not v1
+end
+[030] :033:JUMP           -- jump to #31
+[031] :040:LOADB          v0 = false
+[032] :040:JUMPIFNOT      if v0 then -- goto #37
+[033] :046:GETUPVAL       v0 = u_v9
+[034] :046:LOADB          v1 = true
+[035] :046:SETTABLE       v0[p8] = v1
+[036] :047:LOADB          v0 = true
+end
+[037] :047:SETUPVAL       u_v2 = v0
+[039] :049:GETIMPORT      v0 = pairs
+[042] :049:CALL           ... = v1:GetChildren()
+[043] :049:CALL           v0, v1, v2 = v0(...)
+[044] :049:FORGPREP_NEXT  for v3, v4 in pairs(v1) do -- could be doing next, t
+[045] :050:GETUPVAL       v5 = u_v12
+[046] :050:MOVE           v6 = v4
+[047] :050:CALL           v5(v6)
+[049] :049:FORGLOOP       end -- iterate + jump to #45
+[050] :053:RETURN         return
+end
+v12 = CachePartsRecursive
+[026] :055:NEWCLOSURE     
+local function TeardownTransparency()
+-- proto pool id: 5
+-- num upvalues: 7
+-- num inner protos: 0
+-- size instructions: 60
+-- size constants: 4
+-- lineinfo gap: 24
+-- max stack size: 7
+-- is typed: false
+[002] :056:GETIMPORT      v0 = pairs
+[003] :056:GETUPVAL       v1 = u_v9
+[004] :056:CALL           v0, v1, v2 = v0(v1)
+[005] :056:FORGPREP_NEXT  for v3, v4 in pairs(v1) do -- could be doing next, t
+[006] :057:LOADN          v5 = 0
+[008] :057:SETTABLEKS     v3.LocalTransparencyModifier = v5
+[010] :056:FORGLOOP       end -- iterate + jump to #6
+[012] :059:NEWTABLE       v0 = {}
+[013] :059:SETUPVAL       u_v9 = v0
+[014] :060:LOADB          v0 = true
+[015] :060:SETUPVAL       u_v2 = v0
+[016] :061:LOADNIL        v0 = nil
+[017] :061:SETUPVAL       u_v4 = v0
+[018] :063:GETUPVAL       v0 = u_v5
+[019] :063:JUMPIFNOT      if v0 then -- goto #25
+[020] :064:GETUPVAL       v0 = u_v5
+[023] :064:CALL           v0:disconnect()
+[024] :065:LOADNIL        v0 = nil
+end
+[025] :065:SETUPVAL       u_v5 = v0
+[026] :067:GETUPVAL       v0 = u_v6
+[027] :067:JUMPIFNOT      if v0 then -- goto #33
+[028] :068:GETUPVAL       v0 = u_v6
+[031] :068:CALL           v0:disconnect()
+[032] :069:LOADNIL        v0 = nil
+end
+[033] :069:SETUPVAL       u_v6 = v0
+[035] :071:GETIMPORT      v0 = pairs
+[036] :071:GETUPVAL       v1 = u_v7
+[037] :071:CALL           v0, v1, v2 = v0(v1)
+[038] :071:FORGPREP_NEXT  for v3, v4 in pairs(v1) do -- could be doing next, t
+[041] :072:CALL           v5:disconnect()
+[042] :073:GETUPVAL       v5 = u_v7
+[043] :073:LOADNIL        v6 = nil
+[044] :073:SETTABLE       v5[v3] = v6
+[046] :071:FORGLOOP       end -- iterate + jump to #39
+[048] :075:GETIMPORT      v0 = pairs
+[049] :075:GETUPVAL       v1 = u_v8
+[050] :075:CALL           v0, v1, v2 = v0(v1)
+[051] :075:FORGPREP_NEXT  for v3, v4 in pairs(v1) do -- could be doing next, t
+[054] :076:CALL           v5:disconnect()
+[055] :077:GETUPVAL       v5 = u_v8
+[056] :077:LOADNIL        v6 = nil
+[057] :077:SETTABLE       v5[v3] = v6
+[059] :075:FORGLOOP       end -- iterate + jump to #52
+[060] :079:RETURN         return
+end
+v13 = TeardownTransparency
+[034] :081:NEWCLOSURE     
+local function SetupTransparency(p9)
+-- proto pool id: 10
+-- num upvalues: 9
+-- num inner protos: 2
+-- size instructions: 39
+-- size constants: 4
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :082:GETUPVAL       v0 = u_v13
+[002] :082:CALL           v0()
+[003] :084:GETUPVAL       v0 = u_v5
+[004] :084:JUMPIFNOT      if v0 then -- goto #8
+[005] :084:GETUPVAL       v0 = u_v5
+[008] :084:CALL           v0:disconnect()
+[010] :085:GETTABLEKS     v0 = p9.DescendantAdded
+[011] :085:NEWCLOSURE     v2 = function(p10)
+-- proto pool id: 8
+-- num upvalues: 6
+-- num inner protos: 2
+-- size instructions: 80
+-- size constants: 9
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[001] :037:LOADK          v3 = "BasePart"
+[004] :037:CALL           v1 = v1:IsA(v3)
+[005] :037:JUMPIF         if not v1 then -- goto #10
+[006] :037:LOADK          v3 = "Decal"
+[009] :037:CALL           v1 = v1:IsA(v3)
+end
+[010] :037:JUMPIFNOT      if v1 then -- goto #29
+[012] :032:GETTABLEKS     v2 = p10.Parent
+[014] :032:JUMPXEQKNIL    if v2 == nil then -- goto #17
+[015] :032:LOADB          v1 = false
+[016] :032:JUMP           -- jump to #27
+end
+[018] :033:GETTABLEKS     v1 = p10.Parent
+[019] :033:LOADK          v3 = "Tool"
+[022] :033:CALL           v1 = v1:IsA(v3)
+[023] :033:JUMPIF         if not v1 then -- goto #27
+[024] :033:GETUPVAL       v1 = u_v10
+[026] :033:GETTABLEKS     v2 = p10.Parent
+end
+[027] :033:CALL           v1 = v1(v2)
+[028] :033:NOT            v0 = not v1
+end
+[029] :033:JUMP           -- jump to #30
+[030] :040:LOADB          v0 = false
+[031] :040:JUMPIFNOT      if v0 then -- goto #37
+[032] :088:GETUPVAL       v0 = u_v9
+[033] :088:LOADB          v1 = true
+[034] :088:SETTABLE       v0[p10] = v1
+[035] :089:LOADB          v0 = true
+[036] :089:SETUPVAL       u_v2 = v0
+end
+[037] :089:RETURN         return
+[038] :091:LOADK          v2 = "Tool"
+[041] :091:CALL           v0 = v0:IsA(v2)
+[042] :091:JUMPIFNOT      if v0 then -- goto #79
+[043] :092:GETUPVAL       v1 = u_v7
+[044] :092:GETTABLE       v0 = v1[p10]
+[045] :092:JUMPIFNOT      if v0 then -- goto #50
+[046] :092:GETUPVAL       v1 = u_v7
+[047] :092:GETTABLE       v0 = v1[p10]
+[050] :092:CALL           v0:disconnect()
+[051] :093:GETUPVAL       v0 = u_v7
+[053] :093:GETTABLEKS     v1 = p10.DescendantAdded
+[054] :093:NEWCLOSURE     v3 = function(p11)
+-- proto pool id: 6
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 17
+-- size constants: 4
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :094:GETUPVAL       v0 = u_v9
+[002] :094:LOADNIL        v1 = nil
+[003] :094:SETTABLE       v0[p11] = v1
+[004] :095:LOADK          v2 = "BasePart"
+[007] :095:CALL           v0 = v0:IsA(v2)
+[008] :095:JUMPIF         if not v0 then -- goto #13
+[009] :095:LOADK          v2 = "Decal"
+[012] :095:CALL           v0 = v0:IsA(v2)
+end
+[013] :095:JUMPIFNOT      if v0 then -- goto #16
+[014] :097:LOADN          v0 = 0
+[016] :097:SETTABLEKS     p11.LocalTransparencyModifier = v0
+[017] :099:RETURN         return
+end
+[058] :093:CALL           v1 = v1:connect(v3)
+[059] :093:SETTABLE       v0[p11] = v1
+[060] :100:GETUPVAL       v1 = u_v8
+[061] :100:GETTABLE       v0 = v1[p11]
+[062] :100:JUMPIFNOT      if v0 then -- goto #67
+[063] :100:GETUPVAL       v1 = u_v8
+[064] :100:GETTABLE       v0 = v1[p11]
+[067] :100:CALL           v0:disconnect()
+[068] :101:GETUPVAL       v0 = u_v8
+[070] :101:GETTABLEKS     v1 = p11.DescendantRemoving
+[071] :101:NEWCLOSURE     v3 = function(p12)
+-- proto pool id: 7
+-- num upvalues: 4
+-- num inner protos: 0
+-- size instructions: 48
+-- size constants: 8
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[002] :102:GETIMPORT      v0 = wait
+[003] :102:CALL           v0()
+[004] :103:GETUPVAL       v0 = u_v0
+[005] :103:JUMPIFNOT      if v0 then -- goto #47
+[006] :103:JUMPIFNOT      if p12 then -- goto #47
+[007] :103:GETUPVAL       v2 = u_v0
+[010] :103:CALL           v0 = v0:IsDescendantOf(v2)
+[011] :103:JUMPIFNOT      if v0 then -- goto #47
+[012] :037:LOADK          v3 = "BasePart"
+[015] :037:CALL           v1 = v1:IsA(v3)
+[016] :037:JUMPIF         if not v1 then -- goto #21
+[017] :037:LOADK          v3 = "Decal"
+[020] :037:CALL           v1 = v1:IsA(v3)
+end
+[021] :037:JUMPIFNOT      if v1 then -- goto #40
+[023] :032:GETTABLEKS     v2 = p12.Parent
+[025] :032:JUMPXEQKNIL    if v2 == nil then -- goto #28
+[026] :032:LOADB          v1 = false
+[027] :032:JUMP           -- jump to #38
+end
+[029] :033:GETTABLEKS     v1 = p12.Parent
+[030] :033:LOADK          v3 = "Tool"
+[033] :033:CALL           v1 = v1:IsA(v3)
+[034] :033:JUMPIF         if not v1 then -- goto #38
+[035] :033:GETUPVAL       v1 = u_v10
+[037] :033:GETTABLEKS     v2 = p12.Parent
+end
+[038] :033:CALL           v1 = v1(v2)
+[039] :033:NOT            v0 = not v1
+end
+[040] :033:JUMP           -- jump to #41
+[041] :040:LOADB          v0 = false
+[042] :040:JUMPIFNOT      if v0 then -- goto #47
+[043] :105:GETUPVAL       v0 = u_v9
+[044] :105:LOADB          v1 = true
+[045] :105:SETTABLE       v0[p12] = v1
+[046] :106:LOADB          v0 = true
+end
+end
+end
+end
+[047] :106:SETUPVAL       u_v2 = v0
+[048] :109:RETURN         return
+end
+[078] :101:CALL           v1 = v1:connect(v3)
+end
+[079] :101:SETTABLE       v0[p12] = v1
+[080] :111:RETURN         return
+end
+[020] :085:CALL           v0 = v0:connect(v2)
+[021] :085:SETUPVAL       u_v5 = v0
+[022] :112:GETUPVAL       v0 = u_v6
+[023] :112:JUMPIFNOT      if v0 then -- goto #27
+[024] :112:GETUPVAL       v0 = u_v6
+[027] :112:CALL           v0:disconnect()
+[029] :113:GETTABLEKS     v0 = p12.DescendantRemoving
+[030] :113:NEWCLOSURE     v2 = function(p13)
+-- proto pool id: 9
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 10
+-- size constants: 1
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :114:GETUPVAL       v1 = u_v9
+[002] :114:GETTABLE       v0 = v1[p13]
+[003] :114:JUMPIFNOT      if v0 then -- goto #9
+[004] :115:GETUPVAL       v0 = u_v9
+[005] :115:LOADNIL        v1 = nil
+[006] :115:SETTABLE       v0[p13] = v1
+[007] :117:LOADN          v0 = 0
+[009] :117:SETTABLEKS     p13.LocalTransparencyModifier = v0
+[010] :119:RETURN         return
+end
+[034] :113:CALL           v0 = v0:connect(v2)
+[035] :113:SETUPVAL       u_v6 = v0
+[036] :120:GETUPVAL       v0 = u_v12
+[037] :120:MOVE           v1 = p13
+[038] :120:CALL           v0(v1)
+[039] :121:RETURN         return
+end
+v14 = SetupTransparency
+[044] :124:NEWCLOSURE     
+local function SetEnabled(p14, p15)
+-- proto pool id: 11
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 8
+-- size constants: 1
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :125:GETUPVAL       v0 = u_v3
+[003] :125:JUMPIFEQ       if v0 == p15 then -- goto #8
+[004] :126:SETUPVAL       u_v3 = p15
+[007] :127:CALL           v0:Update()
+end
+[008] :129:RETURN         return
+end
+v15 = SetEnabled
+[047] :124:SETTABLEKS     v0.SetEnabled = v15
+[048] :131:NEWCLOSURE     
+local function SetSubject(p16, p17)
+-- proto pool id: 12
+-- num upvalues: 2
+-- num inner protos: 0
+-- size instructions: 30
+-- size constants: 5
+-- lineinfo gap: 24
+-- max stack size: 6
+-- is typed: false
+[001] :132:LOADNIL        v0 = nil
+[002] :133:JUMPIFNOT      if p17 then -- goto #9
+[003] :133:LOADK          v3 = "Humanoid"
+[006] :133:CALL           v1 = v1:IsA(v3)
+[007] :133:JUMPIFNOT      if v1 then -- goto #9
+[009] :134:GETTABLEKS     v0 = p17.Parent
+[010] :136:JUMPIFNOT      if p17 then -- goto #22
+[011] :136:LOADK          v3 = "VehicleSeat"
+[014] :136:CALL           v1 = v1:IsA(v3)
+[015] :136:JUMPIFNOT      if v1 then -- goto #22
+[017] :136:GETTABLEKS     v1 = p17.Occupant
+[018] :136:JUMPIFNOT      if v1 then -- goto #22
+[020] :137:GETTABLEKS     v1 = p17.Occupant
+[022] :137:GETTABLEKS     v0 = v1.Parent
+[023] :139:JUMPIFNOT      if v0 then -- goto #27
+[024] :140:GETUPVAL       v1 = u_v14
+[025] :140:MOVE           v2 = v0
+[026] :140:CALL           v1(v2)
+end
+[027] :140:RETURN         return
+[028] :142:GETUPVAL       v1 = u_v13
+[029] :142:CALL           v1()
+[030] :144:RETURN         return
+end
+v15 = SetSubject
+[052] :131:SETTABLEKS     v0.SetSubject = v15
+[053] :146:NEWCLOSURE     
+local function Update(p18)
+-- proto pool id: 13
+-- num upvalues: 6
+-- num inner protos: 0
+-- size instructions: 100
+-- size constants: 18
+-- lineinfo gap: 24
+-- max stack size: 11
+-- is typed: false
+[001] :147:LOADB          v0 = false
+[003] :148:GETIMPORT      v1 = tick
+[004] :148:CALL           v1 = v1()
+[006] :149:GETIMPORT      v3 = workspace
+[008] :149:GETTABLEKS     v2 = v3.CurrentCamera
+[009] :151:JUMPIFNOT      if v2 then -- goto #98
+[010] :152:LOADN          v3 = 0
+[011] :153:GETUPVAL       v4 = u_v3
+[012] :153:JUMPIF         if not v4 then -- goto #14
+[013] :154:LOADB          v0 = true
+end
+[014] :154:JUMP           -- jump to #81
+[016] :156:GETTABLEKS     v7 = v2.Focus
+[018] :156:GETTABLEKS     v6 = v7.p
+[020] :156:GETTABLEKS     v8 = v2.CoordinateFrame
+[022] :156:GETTABLEKS     v7 = v8.p
+[023] :156:SUB            v5 = v6 - v7
+[025] :156:GETTABLEKS     v4 = v5.magnitude
+[026] :157:SUBRK          v5 = 7 - v4
+[027] :157:DIVK           v3 = v5 / 5
+[028] :158:LOADK          v5 = 0.5
+[030] :158:JUMPIFNOTLT    if v3 < v5 then -- goto #32
+[031] :159:LOADN          v3 = 0
+end
+[032] :162:GETUPVAL       v5 = u_v4
+[033] :162:JUMPIFNOT      if v5 then -- goto #61
+[034] :163:GETUPVAL       v6 = u_v4
+[035] :163:SUB            v5 = v3 - v6
+[036] :165:JUMPIF         if not v0 then -- goto #58
+[037] :165:LOADN          v6 = 1
+[039] :165:JUMPIFNOTLT    if v3 < v6 then -- goto #59
+[040] :165:GETUPVAL       v6 = u_v4
+[041] :165:LOADK          v7 = 0.95
+[043] :165:JUMPIFNOTLT    if v6 < v7 then -- goto #59
+[044] :166:LOADK          v7 = 2.8
+[045] :166:GETUPVAL       v9 = u_v1
+[046] :166:SUB            v8 = v1 - v9
+[047] :166:MUL            v6 = v7 * v8
+[048] :167:MINUS          v7 = -v6
+[049] :167:MOVE           v8 = v5
+[051] :007:JUMPIFNOTLT    if v6 < v8 then -- goto #54
+[052] :007:MOVE           v5 = v6
+[053] :007:JUMPIF         if not v5 then -- goto #58
+end
+[055] :007:JUMPIFNOTLT    if v8 < v7 then -- goto #58
+[056] :007:MOVE           v5 = v7
+[057] :007:JUMPIF         if not v5 then -- goto #58
+end
+end
+end
+end
+[058] :007:MOVE           v5 = v8
+end
+end
+[059] :169:GETUPVAL       v6 = u_v4
+[060] :169:ADD            v3 = v6 + v5
+end
+[061] :169:JUMP           -- jump to #63
+[062] :171:LOADB          v5 = true
+[063] :171:SETUPVAL       u_v2 = v5
+[064] :174:MOVE           v6 = v3
+[065] :014:MULK           v9 = v6 * 100
+[066] :014:ADDK           v8 = v9 + 0.5
+[068] :014:GETUPVAL       v7 = u_v1
+[069] :014:CALL           v7 = v7(v8)
+[070] :014:DIVK           v5 = v7 / 100
+[071] :007:LOADN          v6 = 1
+[073] :007:JUMPIFNOTLT    if v6 < v5 then -- goto #76
+[074] :007:LOADN          v3 = 1
+[075] :007:JUMP           -- jump to #81
+end
+[076] :007:LOADN          v6 = 0
+[078] :007:JUMPIFNOTLT    if v5 < v6 then -- goto #81
+[079] :007:LOADN          v3 = 0
+[080] :007:JUMP           -- jump to #81
+end
+[081] :007:MOVE           v3 = v5
+[082] :177:GETUPVAL       v4 = u_v2
+[083] :177:JUMPIF         if not v4 then -- goto #86
+[084] :177:GETUPVAL       v4 = u_v4
+[086] :177:JUMPIFEQ       if v4 == v3 then -- goto #99
+[088] :178:GETIMPORT      v4 = pairs
+[089] :178:GETUPVAL       v5 = u_v9
+[090] :178:CALL           v4, v5, v6 = v4(v5)
+[091] :178:FORGPREP_NEXT  for v7, v8 in pairs(v5) do -- could be doing next, t
+[093] :179:SETTABLEKS     v7.LocalTransparencyModifier = v3
+[095] :178:FORGLOOP       end -- iterate + jump to #92
+[096] :181:LOADB          v4 = false
+[097] :181:SETUPVAL       u_v2 = v4
+end
+[098] :182:SETUPVAL       u_v4 = v3
+end
+[099] :185:SETUPVAL       u_v1 = v1
+[100] :186:RETURN         return
+end
+v15 = Update
+[061] :146:SETTABLEKS     v0.Update = v15
+[063] :188:RETURN         return v0
+end
+v3 = CreateTransparencyController
+[009] :191:RETURN         return v3

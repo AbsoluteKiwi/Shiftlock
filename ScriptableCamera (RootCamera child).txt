@@ -1,0 +1,36 @@
+-- Decompiled with the Synapse X Luau decompiler.
+-- USED GLOBALS: script.
+[003] :004:GETIMPORT      v0 = require
+[005] :004:GETIMPORT      v2 = script
+[007] :004:GETTABLEKS     v1 = v2.Parent
+[008] :004:CALL           v0 = v0(v1)
+[009] :006:DUPCLOSURE     
+local function CreateScriptableCamera()
+-- proto pool id: 1
+-- num upvalues: 1
+-- num inner protos: 1
+-- size instructions: 6
+-- size constants: 2
+-- lineinfo gap: 24
+-- max stack size: 2
+-- is typed: false
+[001] :007:GETUPVAL       v0 = u_v0
+[002] :007:CALL           v0 = v0()
+[003] :009:DUPCLOSURE     
+local function Update(p1)
+-- proto pool id: 0
+-- num upvalues: 0
+-- num inner protos: 0
+-- size instructions: 1
+-- size constants: 0
+-- lineinfo gap: 24
+-- max stack size: 1
+-- is typed: false
+[001] :010:RETURN         return
+end
+v1 = Update
+[005] :009:SETTABLEKS     v0.Update = v1
+[006] :012:RETURN         return v0
+end
+v1 = CreateScriptableCamera
+[011] :015:RETURN         return v1

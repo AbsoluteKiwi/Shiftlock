@@ -1,0 +1,591 @@
+-- Decompiled with the Synapse X Luau decompiler.
+-- USED GLOBALS: script.
+[003] :008:GETIMPORT      v0 = game
+[004] :008:LOADK          v2 = "Players"
+[007] :008:CALL           v0 = v0:GetService(v2)
+[009] :009:GETIMPORT      v1 = game
+[010] :009:LOADK          v3 = "UserInputService"
+[013] :009:CALL           v1 = v1:GetService(v3)
+[015] :010:GETIMPORT      v2 = game
+[016] :010:LOADK          v4 = "GuiService"
+[019] :010:CALL           v2 = v2:GetService(v4)
+[021] :013:GETIMPORT      v3 = require
+[023] :013:GETIMPORT      v5 = script
+[025] :013:GETTABLEKS     v4 = v5.Parent
+[026] :013:CALL           v3 = v3(v4)
+[028] :015:NEWTABLE       v4 = {}
+[030] :018:GETTABLEKS     v5 = v0.LocalPlayer
+[031] :018:JUMPIF         if not v5 then -- goto #35
+[033] :019:GETIMPORT      v5 = wait
+[034] :019:CALL           v5()
+end
+[035] :018:JUMPBACK       -- jump back to #29
+[037] :021:GETTABLEKS     v5 = v0.LocalPlayer
+[038] :023:LOADNIL        v6 = nil
+[039] :024:LOADNIL        v7 = nil
+[040] :025:LOADNIL        v8 = nil
+[041] :026:LOADNIL        v9 = nil
+[042] :027:LOADNIL        v10 = nil
+[043] :028:LOADK          v11 = Vector3.new(0, 0, 0)
+[044] :034:NEWCLOSURE     
+local function Enable(p1)
+-- proto pool id: 0
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 5
+-- size constants: 1
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :035:GETUPVAL       v0 = u_v6
+[002] :035:LOADB          v1 = true
+[004] :035:SETTABLEKS     v0.Visible = v1
+[005] :036:RETURN         return
+end
+v12 = Enable
+[047] :034:SETTABLEKS     v4.Enable = v12
+[048] :038:NEWCLOSURE     
+local function Disable(p2)
+-- proto pool id: 1
+-- num upvalues: 2
+-- num inner protos: 0
+-- size instructions: 7
+-- size constants: 1
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :039:GETUPVAL       v0 = u_v6
+[002] :039:LOADB          v1 = false
+[004] :039:SETTABLEKS     v0.Visible = v1
+[005] :040:GETUPVAL       v0 = u_v8
+[006] :040:CALL           v0()
+[007] :041:RETURN         return
+end
+v12 = Disable
+[052] :038:SETTABLEKS     v4.Disable = v12
+[053] :043:NEWCLOSURE     
+local function Create(p3, p4)
+-- proto pool id: 9
+-- num upvalues: 9
+-- num inner protos: 7
+-- size instructions: 267
+-- size constants: 42
+-- lineinfo gap: 24
+-- max stack size: 15
+-- is typed: false
+[001] :044:GETUPVAL       v0 = u_v6
+[002] :044:JUMPIFNOT      if v0 then -- goto #24
+[003] :045:GETUPVAL       v0 = u_v6
+[006] :045:CALL           v0:Destroy()
+[007] :046:LOADNIL        v0 = nil
+[008] :046:SETUPVAL       u_v6 = v0
+[009] :047:GETUPVAL       v0 = u_v9
+[010] :047:JUMPIFNOT      if v0 then -- goto #16
+[011] :048:GETUPVAL       v0 = u_v9
+[014] :048:CALL           v0:disconnect()
+[015] :049:LOADNIL        v0 = nil
+end
+[016] :049:SETUPVAL       u_v9 = v0
+[017] :051:GETUPVAL       v0 = u_v10
+[018] :051:JUMPIFNOT      if v0 then -- goto #24
+[019] :052:GETUPVAL       v0 = u_v10
+[022] :052:CALL           v0:disconnect()
+[023] :053:LOADNIL        v0 = nil
+end
+end
+[024] :053:SETUPVAL       u_v10 = v0
+[026] :057:GETTABLEKS     v2 = p4.AbsoluteSize
+[028] :057:GETTABLEKS     v1 = v2.x
+[030] :057:GETTABLEKS     v3 = p4.AbsoluteSize
+[032] :057:GETTABLEKS     v2 = v3.y
+[036] :057:GETIMPORT      v0 = math.min
+[037] :057:CALL           v0 = v0(v1, v2)
+[038] :058:LOADN          v2 = 500
+[040] :058:JUMPIFLE       if v0 => v2 then -- goto #42
+[041] :058:LOADB          v1 = false +1
+end
+[042] :058:LOADB          v1 = true
+[043] :059:JUMPIFNOT      if v1 then -- goto #45
+[044] :059:LOADN          v2 = 70
+end
+[045] :059:JUMP           -- jump to #46
+[046] :059:LOADN          v2 = 120
+[047] :060:JUMPIFNOT      if v1 then -- goto #57
+[049] :060:GETIMPORT      v3 = UDim2.new
+[050] :060:LOADN          v4 = 0
+[051] :060:DIVK           v6 = v2 / 2
+[052] :060:SUBK           v5 = v6 - 10
+[053] :060:LOADN          v6 = 1
+[054] :060:MINUS          v8 = -v2
+[055] :060:SUBK           v7 = v8 - 20
+[056] :060:CALL           v3 = v3(v4, v5, v6, v7)
+end
+[057] :060:JUMPIF         if not v3 then -- goto #65
+[059] :061:GETIMPORT      v3 = UDim2.new
+[060] :061:LOADN          v4 = 0
+[061] :061:DIVK           v5 = v2 / 2
+[062] :061:LOADN          v6 = 1
+[063] :061:MINUS          v8 = -v2
+[064] :061:MULK           v7 = v8 * 1.75
+end
+[065] :061:CALL           v3 = v3(v4, v5, v6, v7)
+[067] :063:GETIMPORT      v4 = Instance.new
+[068] :063:LOADK          v5 = "Frame"
+[069] :063:CALL           v4 = v4(v5)
+[070] :063:SETUPVAL       u_v6 = v4
+[071] :064:GETUPVAL       v4 = u_v6
+[072] :064:LOADK          v5 = "ThumbstickFrame"
+[074] :064:SETTABLEKS     v4.Name = v5
+[075] :065:GETUPVAL       v4 = u_v6
+[076] :065:LOADB          v5 = true
+[078] :065:SETTABLEKS     v4.Active = v5
+[079] :066:GETUPVAL       v4 = u_v6
+[080] :066:LOADB          v5 = false
+[082] :066:SETTABLEKS     v4.Visible = v5
+[083] :067:GETUPVAL       v4 = u_v6
+[085] :067:GETIMPORT      v5 = UDim2.new
+[086] :067:LOADN          v6 = 0
+[087] :067:MOVE           v7 = v2
+[088] :067:LOADN          v8 = 0
+[089] :067:MOVE           v9 = v2
+[090] :067:CALL           v5 = v5(v6, v7, v8, v9)
+[092] :067:SETTABLEKS     v4.Size = v5
+[093] :068:GETUPVAL       v4 = u_v6
+[095] :068:SETTABLEKS     v4.Position = v3
+[096] :069:GETUPVAL       v4 = u_v6
+[097] :069:LOADN          v5 = 1
+[099] :069:SETTABLEKS     v4.BackgroundTransparency = v5
+[101] :071:GETIMPORT      v4 = Instance.new
+[102] :071:LOADK          v5 = "ImageLabel"
+[103] :071:CALL           v4 = v4(v5)
+[104] :072:LOADK          v5 = "OuterImage"
+[106] :072:SETTABLEKS     v4.Name = v5
+[107] :073:LOADK          v5 = "rbxasset://textures/ui/TouchControlsSheet.png"
+[109] :073:SETTABLEKS     v4.Image = v5
+[111] :074:GETIMPORT      v5 = Vector2.new
+[112] :074:CALL           v5 = v5()
+[114] :074:SETTABLEKS     v4.ImageRectOffset = v5
+[116] :075:GETIMPORT      v5 = Vector2.new
+[117] :075:LOADN          v6 = 220
+[118] :075:LOADN          v7 = 220
+[119] :075:CALL           v5 = v5(v6, v7)
+[121] :075:SETTABLEKS     v4.ImageRectSize = v5
+[122] :076:LOADN          v5 = 1
+[124] :076:SETTABLEKS     v4.BackgroundTransparency = v5
+[126] :077:GETIMPORT      v5 = UDim2.new
+[127] :077:LOADN          v6 = 0
+[128] :077:MOVE           v7 = v2
+[129] :077:LOADN          v8 = 0
+[130] :077:MOVE           v9 = v2
+[131] :077:CALL           v5 = v5(v6, v7, v8, v9)
+[133] :077:SETTABLEKS     v4.Size = v5
+[135] :078:GETIMPORT      v5 = UDim2.new
+[136] :078:LOADN          v6 = 0
+[137] :078:LOADN          v7 = 0
+[138] :078:LOADN          v8 = 0
+[139] :078:LOADN          v9 = 0
+[140] :078:CALL           v5 = v5(v6, v7, v8, v9)
+[142] :078:SETTABLEKS     v4.Position = v5
+[143] :079:GETUPVAL       v5 = u_v6
+[145] :079:SETTABLEKS     v4.Parent = v5
+[147] :081:GETIMPORT      v5 = Instance.new
+[148] :081:LOADK          v6 = "ImageLabel"
+[149] :081:CALL           v5 = v5(v6)
+[150] :082:LOADK          v6 = "StickImage"
+[152] :082:SETTABLEKS     v5.Name = v6
+[153] :083:LOADK          v6 = "rbxasset://textures/ui/TouchControlsSheet.png"
+[155] :083:SETTABLEKS     v5.Image = v6
+[157] :084:GETIMPORT      v6 = Vector2.new
+[158] :084:LOADN          v7 = 220
+[159] :084:LOADN          v8 = 0
+[160] :084:CALL           v6 = v6(v7, v8)
+[162] :084:SETTABLEKS     v5.ImageRectOffset = v6
+[164] :085:GETIMPORT      v6 = Vector2.new
+[165] :085:LOADN          v7 = 111
+[166] :085:LOADN          v8 = 111
+[167] :085:CALL           v6 = v6(v7, v8)
+[169] :085:SETTABLEKS     v5.ImageRectSize = v6
+[170] :086:LOADN          v6 = 1
+[172] :086:SETTABLEKS     v5.BackgroundTransparency = v6
+[174] :087:GETIMPORT      v6 = UDim2.new
+[175] :087:LOADN          v7 = 0
+[176] :087:DIVK           v8 = v2 / 2
+[177] :087:LOADN          v9 = 0
+[178] :087:DIVK           v10 = v2 / 2
+[179] :087:CALL           v6 = v6(v7, v8, v9, v10)
+[181] :087:SETTABLEKS     v5.Size = v6
+[183] :088:GETIMPORT      v6 = UDim2.new
+[184] :088:LOADN          v7 = 0
+[185] :088:DIVK           v9 = v2 / 2
+[186] :088:DIVK           v10 = v2 / 4
+[187] :088:SUB            v8 = v9 - v10
+[188] :088:LOADN          v9 = 0
+[189] :088:DIVK           v11 = v2 / 2
+[190] :088:DIVK           v12 = v2 / 4
+[191] :088:SUB            v10 = v11 - v12
+[192] :088:CALL           v6 = v6(v7, v8, v9, v10)
+[194] :088:SETTABLEKS     v5.Position = v6
+[195] :089:LOADN          v6 = 2
+[197] :089:SETTABLEKS     v5.ZIndex = v6
+[198] :090:GETUPVAL       v6 = u_v6
+[200] :090:SETTABLEKS     v5.Parent = v6
+[201] :092:LOADNIL        v6 = nil
+[202] :094:NEWCLOSURE     
+local function doMove(p5)
+-- proto pool id: 2
+-- num upvalues: 3
+-- num inner protos: 0
+-- size instructions: 47
+-- size constants: 11
+-- lineinfo gap: 24
+-- max stack size: 7
+-- is typed: false
+[001] :095:GETUPVAL       v0 = u_v3
+[002] :095:GETUPVAL       v3 = u_v11
+[003] :095:MINUS          v2 = -v3
+[006] :095:CALL           v0:AddToPlayerMovement(v2)
+[007] :097:GETUPVAL       v2 = u_v4
+[008] :097:DIVK           v1 = v2 / 2
+[009] :097:DIV            v0 = p5 / v1
+[010] :097:SETUPVAL       u_v11 = v0
+[011] :100:GETUPVAL       v1 = u_v11
+[013] :100:GETTABLEKS     v0 = v1.magnitude
+[014] :101:LOADK          v1 = 0.05
+[016] :101:JUMPIFNOTLT    if v0 < v1 then -- goto #23
+[019] :102:GETIMPORT      v1 = Vector3.new
+[020] :102:CALL           v1 = v1()
+[021] :102:SETUPVAL       u_v11 = v1
+[022] :102:JUMP           -- jump to #41
+end
+[023] :104:GETUPVAL       v3 = u_v11
+[025] :104:GETTABLEKS     v2 = v3.unit
+[026] :104:SUBK           v4 = v0 - 0.05
+[027] :104:DIVK           v3 = v4 / 0.95
+[028] :104:MUL            v1 = v2 * v3
+[029] :104:SETUPVAL       u_v11 = v1
+[030] :107:GETUPVAL       v3 = u_v11
+[032] :107:GETTABLEKS     v2 = v3.x
+[033] :107:LOADN          v3 = 0
+[034] :107:GETUPVAL       v5 = u_v11
+[036] :107:GETTABLEKS     v4 = v5.y
+[039] :107:GETIMPORT      v1 = Vector3.new
+[040] :107:CALL           v1 = v1(v2, v3, v4)
+[041] :107:SETUPVAL       u_v11 = v1
+[042] :110:GETUPVAL       v1 = u_v3
+[043] :110:GETUPVAL       v3 = u_v11
+[046] :110:CALL           v1:AddToPlayerMovement(v3)
+[047] :111:RETURN         return
+end
+v7 = doMove
+[206] :113:NEWCLOSURE     
+local function moveStick(p6)
+-- proto pool id: 3
+-- num upvalues: 3
+-- num inner protos: 0
+-- size instructions: 61
+-- size constants: 15
+-- lineinfo gap: 24
+-- max stack size: 15
+-- is typed: false
+[002] :114:GETIMPORT      v0 = Vector2.new
+[004] :114:GETTABLEKS     v2 = p6.x
+[005] :114:GETUPVAL       v4 = u_v8
+[007] :114:GETTABLEKS     v3 = v4.x
+[008] :114:SUB            v1 = v2 - v3
+[010] :114:GETTABLEKS     v3 = p6.y
+[011] :114:GETUPVAL       v5 = u_v8
+[013] :114:GETTABLEKS     v4 = v5.y
+[014] :114:SUB            v2 = v3 - v4
+[015] :114:CALL           v0 = v0(v1, v2)
+[017] :115:GETTABLEKS     v1 = v0.magnitude
+[018] :116:GETUPVAL       v5 = u_v6
+[020] :116:GETTABLEKS     v4 = v5.AbsoluteSize
+[022] :116:GETTABLEKS     v3 = v4.x
+[023] :116:DIVK           v2 = v3 / 2
+[026] :123:MOVE           v4 = v1
+[027] :123:MOVE           v5 = v2
+[029] :123:GETIMPORT      v3 = math.min
+[030] :123:CALL           v3 = v3(v4, v5)
+[031] :123:MOVE           v1 = v3
+[033] :124:GETTABLEKS     v3 = v0.unit
+[034] :124:MUL            v0 = v3 * v1
+[035] :126:GETUPVAL       v3 = u_v7
+[037] :126:GETIMPORT      v4 = UDim2.new
+[038] :126:LOADN          v5 = 0
+[040] :126:GETTABLEKS     v7 = v0.x
+[041] :126:GETUPVAL       v11 = u_v7
+[043] :126:GETTABLEKS     v10 = v11.AbsoluteSize
+[045] :126:GETTABLEKS     v9 = v10.x
+[046] :126:DIVK           v8 = v9 / 2
+[047] :126:ADD            v6 = v7 + v8
+[048] :126:LOADN          v7 = 0
+[050] :126:GETTABLEKS     v9 = v0.y
+[051] :126:GETUPVAL       v13 = u_v7
+[053] :126:GETTABLEKS     v12 = v13.AbsoluteSize
+[055] :126:GETTABLEKS     v11 = v12.y
+[056] :126:DIVK           v10 = v11 / 2
+[057] :126:ADD            v8 = v9 + v10
+[058] :126:CALL           v4 = v4(v5, v6, v7, v8)
+[060] :126:SETTABLEKS     v3.Position = v4
+[061] :127:RETURN         return
+end
+v8 = moveStick
+[210] :130:GETUPVAL       v10 = u_v6
+[212] :130:GETTABLEKS     v9 = v10.InputBegan
+[213] :130:NEWCLOSURE     v11 = function(p7)
+-- proto pool id: 4
+-- num upvalues: 3
+-- num inner protos: 0
+-- size instructions: 98
+-- size constants: 22
+-- lineinfo gap: 24
+-- max stack size: 13
+-- is typed: false
+[001] :133:GETUPVAL       v0 = u_v7
+[002] :133:JUMPIF         if not v0 then -- goto #14
+[004] :133:GETTABLEKS     v0 = p7.UserInputType
+[006] :133:GETIMPORT      v1 = Enum.UserInputType.Touch
+[008] :133:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #15
+[010] :134:GETTABLEKS     v0 = p7.UserInputState
+[012] :134:GETIMPORT      v1 = Enum.UserInputState.Begin
+[014] :134:JUMPIFEQ       if v0 == v1 then -- goto #16
+end
+[015] :135:RETURN         return
+end
+[016] :138:SETUPVAL       u_v7 = p7
+[017] :139:GETUPVAL       v0 = u_v6
+[019] :139:GETIMPORT      v1 = UDim2.new
+[020] :139:LOADN          v2 = 0
+[022] :139:GETTABLEKS     v5 = p7.Position
+[024] :139:GETTABLEKS     v4 = v5.x
+[025] :139:GETUPVAL       v9 = u_v6
+[027] :139:GETTABLEKS     v8 = v9.Size
+[029] :139:GETTABLEKS     v7 = v8.X
+[031] :139:GETTABLEKS     v6 = v7.Offset
+[032] :139:DIVK           v5 = v6 / 2
+[033] :139:SUB            v3 = v4 - v5
+[034] :139:LOADN          v4 = 0
+[036] :139:GETTABLEKS     v7 = p7.Position
+[038] :139:GETTABLEKS     v6 = v7.y
+[039] :139:GETUPVAL       v11 = u_v6
+[041] :139:GETTABLEKS     v10 = v11.Size
+[043] :139:GETTABLEKS     v9 = v10.Y
+[045] :139:GETTABLEKS     v8 = v9.Offset
+[046] :139:DIVK           v7 = v8 / 2
+[047] :139:SUB            v5 = v6 - v7
+[048] :139:CALL           v1 = v1(v2, v3, v4, v5)
+[050] :139:SETTABLEKS     v0.Position = v1
+[052] :140:GETIMPORT      v0 = Vector2.new
+[053] :140:GETUPVAL       v4 = u_v6
+[055] :140:GETTABLEKS     v3 = v4.AbsolutePosition
+[057] :140:GETTABLEKS     v2 = v3.x
+[058] :140:GETUPVAL       v6 = u_v6
+[060] :140:GETTABLEKS     v5 = v6.AbsoluteSize
+[062] :140:GETTABLEKS     v4 = v5.x
+[063] :140:DIVK           v3 = v4 / 2
+[064] :140:ADD            v1 = v2 + v3
+[065] :141:GETUPVAL       v5 = u_v6
+[067] :141:GETTABLEKS     v4 = v5.AbsolutePosition
+[069] :141:GETTABLEKS     v3 = v4.y
+[070] :141:GETUPVAL       v7 = u_v6
+[072] :141:GETTABLEKS     v6 = v7.AbsoluteSize
+[074] :141:GETTABLEKS     v5 = v6.y
+[075] :141:DIVK           v4 = v5 / 2
+[076] :141:ADD            v2 = v3 + v4
+[077] :140:CALL           v0 = v0(v1, v2)
+[078] :140:SETUPVAL       u_v8 = v0
+[080] :142:GETIMPORT      v0 = Vector2.new
+[082] :142:GETTABLEKS     v3 = p7.Position
+[084] :142:GETTABLEKS     v2 = v3.x
+[085] :142:GETUPVAL       v4 = u_v8
+[087] :142:GETTABLEKS     v3 = v4.x
+[088] :142:SUB            v1 = v2 - v3
+[090] :142:GETTABLEKS     v4 = p7.Position
+[092] :142:GETTABLEKS     v3 = v4.y
+[093] :142:GETUPVAL       v5 = u_v8
+[095] :142:GETTABLEKS     v4 = v5.y
+[096] :142:SUB            v2 = v3 - v4
+[097] :142:CALL           v0 = v0(v1, v2)
+[098] :143:RETURN         return
+end
+[219] :130:CALL           v9:connect(v11)
+[220] :145:GETUPVAL       v10 = u_v1
+[222] :145:GETTABLEKS     v9 = v10.TouchMoved
+[223] :145:NEWCLOSURE     v11 = function(p8, p9)
+-- proto pool id: 5
+-- num upvalues: 7
+-- num inner protos: 0
+-- size instructions: 101
+-- size constants: 16
+-- lineinfo gap: 24
+-- max stack size: 10
+-- is typed: false
+[001] :146:GETUPVAL       v0 = u_v7
+[003] :146:JUMPIFNOTEQ    if p8 ~= v0 then -- goto #101
+[005] :147:GETIMPORT      v0 = Vector2.new
+[006] :147:GETUPVAL       v4 = u_v6
+[008] :147:GETTABLEKS     v3 = v4.AbsolutePosition
+[010] :147:GETTABLEKS     v2 = v3.x
+[011] :147:GETUPVAL       v6 = u_v6
+[013] :147:GETTABLEKS     v5 = v6.AbsoluteSize
+[015] :147:GETTABLEKS     v4 = v5.x
+[016] :147:DIVK           v3 = v4 / 2
+[017] :147:ADD            v1 = v2 + v3
+[018] :148:GETUPVAL       v5 = u_v6
+[020] :148:GETTABLEKS     v4 = v5.AbsolutePosition
+[022] :148:GETTABLEKS     v3 = v4.y
+[023] :148:GETUPVAL       v7 = u_v6
+[025] :148:GETTABLEKS     v6 = v7.AbsoluteSize
+[027] :148:GETTABLEKS     v5 = v6.y
+[028] :148:DIVK           v4 = v5 / 2
+[029] :148:ADD            v2 = v3 + v4
+[030] :147:CALL           v0 = v0(v1, v2)
+[031] :147:SETUPVAL       u_v8 = v0
+[033] :149:GETIMPORT      v0 = Vector2.new
+[035] :149:GETTABLEKS     v3 = p8.Position
+[037] :149:GETTABLEKS     v2 = v3.x
+[038] :149:GETUPVAL       v4 = u_v8
+[040] :149:GETTABLEKS     v3 = v4.x
+[041] :149:SUB            v1 = v2 - v3
+[043] :149:GETTABLEKS     v4 = p8.Position
+[045] :149:GETTABLEKS     v3 = v4.y
+[046] :149:GETUPVAL       v5 = u_v8
+[048] :149:GETTABLEKS     v4 = v5.y
+[049] :149:SUB            v2 = v3 - v4
+[050] :149:CALL           v0 = v0(v1, v2)
+[051] :095:GETUPVAL       v1 = u_v3
+[052] :095:GETUPVAL       v4 = u_v11
+[053] :095:MINUS          v3 = -v4
+[056] :095:CALL           v1:AddToPlayerMovement(v3)
+[057] :097:GETUPVAL       v3 = u_v4
+[058] :097:DIVK           v2 = v3 / 2
+[059] :097:DIV            v1 = v0 / v2
+[060] :097:SETUPVAL       u_v11 = v1
+[061] :100:GETUPVAL       v2 = u_v11
+[063] :100:GETTABLEKS     v1 = v2.magnitude
+[064] :101:LOADK          v2 = 0.05
+[066] :101:JUMPIFNOTLT    if v1 < v2 then -- goto #73
+[069] :102:GETIMPORT      v2 = Vector3.new
+[070] :102:CALL           v2 = v2()
+[071] :102:SETUPVAL       u_v11 = v2
+[072] :102:JUMP           -- jump to #91
+end
+[073] :104:GETUPVAL       v4 = u_v11
+[075] :104:GETTABLEKS     v3 = v4.unit
+[076] :104:SUBK           v5 = v1 - 0.05
+[077] :104:DIVK           v4 = v5 / 0.95
+[078] :104:MUL            v2 = v3 * v4
+[079] :104:SETUPVAL       u_v11 = v2
+[080] :107:GETUPVAL       v4 = u_v11
+[082] :107:GETTABLEKS     v3 = v4.x
+[083] :107:LOADN          v4 = 0
+[084] :107:GETUPVAL       v6 = u_v11
+[086] :107:GETTABLEKS     v5 = v6.y
+[089] :107:GETIMPORT      v2 = Vector3.new
+[090] :107:CALL           v2 = v2(v3, v4, v5)
+[091] :107:SETUPVAL       u_v11 = v2
+[092] :110:GETUPVAL       v2 = u_v3
+[093] :110:GETUPVAL       v4 = u_v11
+[096] :110:CALL           v2:AddToPlayerMovement(v4)
+[097] :151:GETUPVAL       v1 = u_v10
+[099] :151:GETTABLEKS     v2 = p8.Position
+[100] :151:CALL           v1(v2)
+end
+[101] :153:RETURN         return
+end
+[233] :145:CALL           v9 = v9:connect(v11)
+[234] :145:SETUPVAL       u_v9 = v9
+[235] :155:NEWCLOSURE     v9 = function()
+-- proto pool id: 6
+-- num upvalues: 7
+-- num inner protos: 0
+-- size instructions: 50
+-- size constants: 13
+-- lineinfo gap: 24
+-- max stack size: 11
+-- is typed: false
+[001] :156:GETUPVAL       v0 = u_v6
+[002] :156:GETUPVAL       v1 = u_v5
+[004] :156:SETTABLEKS     v0.Position = v1
+[005] :157:GETUPVAL       v0 = u_v7
+[007] :157:GETIMPORT      v1 = UDim2.new
+[008] :157:LOADN          v2 = 0
+[009] :157:GETUPVAL       v8 = u_v6
+[011] :157:GETTABLEKS     v7 = v8.Size
+[013] :157:GETTABLEKS     v6 = v7.X
+[015] :157:GETTABLEKS     v5 = v6.Offset
+[016] :157:DIVK           v4 = v5 / 2
+[017] :157:GETUPVAL       v6 = u_v4
+[018] :157:DIVK           v5 = v6 / 4
+[019] :157:SUB            v3 = v4 - v5
+[020] :157:LOADN          v4 = 0
+[021] :157:GETUPVAL       v10 = u_v6
+[023] :157:GETTABLEKS     v9 = v10.Size
+[025] :157:GETTABLEKS     v8 = v9.Y
+[027] :157:GETTABLEKS     v7 = v8.Offset
+[028] :157:DIVK           v6 = v7 / 2
+[029] :157:GETUPVAL       v8 = u_v4
+[030] :157:DIVK           v7 = v8 / 4
+[031] :157:SUB            v5 = v6 - v7
+[032] :157:CALL           v1 = v1(v2, v3, v4, v5)
+[034] :157:SETTABLEKS     v0.Position = v1
+[035] :158:LOADNIL        v0 = nil
+[036] :158:SETUPVAL       u_v7 = v0
+[037] :160:GETUPVAL       v0 = u_v3
+[038] :160:GETUPVAL       v3 = u_v11
+[039] :160:MINUS          v2 = -v3
+[042] :160:CALL           v0:AddToPlayerMovement(v2)
+[043] :161:LOADK          v0 = Vector3.new(0, 0, 0)
+[044] :161:SETUPVAL       u_v11 = v0
+[045] :162:GETUPVAL       v0 = u_v3
+[046] :162:LOADB          v2 = false
+[049] :162:CALL           v0:SetIsJumping(v2)
+[050] :163:RETURN         return
+end
+[243] :155:SETUPVAL       u_v8 = v9
+[244] :165:GETUPVAL       v10 = u_v1
+[246] :165:GETTABLEKS     v9 = v10.TouchEnded
+[247] :165:NEWCLOSURE     v11 = function(p10, p11)
+-- proto pool id: 7
+-- num upvalues: 2
+-- num inner protos: 0
+-- size instructions: 6
+-- size constants: 0
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :166:GETUPVAL       v0 = u_v7
+[003] :166:JUMPIFNOTEQ    if p10 ~= v0 then -- goto #6
+[004] :167:GETUPVAL       v0 = u_v8
+[005] :167:CALL           v0()
+end
+[006] :169:RETURN         return
+end
+[252] :165:CALL           v9 = v9:connect(v11)
+[253] :165:SETUPVAL       u_v10 = v9
+[254] :171:GETUPVAL       v10 = u_v2
+[256] :171:GETTABLEKS     v9 = v10.MenuOpened
+[257] :171:NEWCLOSURE     v11 = function()
+-- proto pool id: 8
+-- num upvalues: 2
+-- num inner protos: 0
+-- size instructions: 5
+-- size constants: 0
+-- lineinfo gap: 24
+-- max stack size: 1
+-- is typed: false
+[001] :172:GETUPVAL       v0 = u_v7
+[002] :172:JUMPIFNOT      if v0 then -- goto #4
+[003] :173:GETUPVAL       v0 = u_v8
+end
+[004] :173:CALL           v0()
+[005] :175:RETURN         return
+end
+[262] :171:CALL           v9:connect(v11)
+[263] :177:GETUPVAL       v9 = u_v6
+[265] :177:SETTABLEKS     v9.Parent = p11
+[267] :178:RETURN         return
+end
+v12 = Create
+[064] :043:SETTABLEKS     v4.Create = v12
+[066] :180:RETURN         return v4

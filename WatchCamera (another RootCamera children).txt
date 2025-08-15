@@ -1,0 +1,113 @@
+-- Decompiled with the Synapse X Luau decompiler.
+-- USED GLOBALS: script.
+[003] :001:GETIMPORT      v0 = game
+[004] :001:LOADK          v2 = "Players"
+[007] :001:CALL           v0 = v0:GetService(v2)
+[009] :004:GETIMPORT      v1 = require
+[011] :004:GETIMPORT      v3 = script
+[013] :004:GETTABLEKS     v2 = v3.Parent
+[014] :004:CALL           v1 = v1(v2)
+[016] :006:GETIMPORT      v2 = Vector2.new
+[017] :006:LOADN          v3 = 0
+[018] :006:LOADN          v4 = 0
+[019] :006:CALL           v2 = v2(v3, v4)
+[021] :008:GETIMPORT      v3 = CFrame.new
+[022] :010:DUPCLOSURE     
+local function CreateWatchCamera()
+-- proto pool id: 1
+-- num upvalues: 4
+-- num inner protos: 1
+-- size instructions: 18
+-- size constants: 4
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :011:GETUPVAL       v0 = u_v1
+[002] :011:CALL           v0 = v0()
+[003] :012:LOADB          v1 = false
+[005] :012:SETTABLEKS     v0.PanEnabled = v1
+[007] :014:GETIMPORT      v1 = tick
+[008] :014:CALL           v1 = v1()
+[009] :015:NEWCLOSURE     
+local function Update(p1)
+-- proto pool id: 0
+-- num upvalues: 5
+-- num inner protos: 0
+-- size instructions: 100
+-- size constants: 22
+-- lineinfo gap: 24
+-- max stack size: 14
+-- is typed: false
+[002] :016:GETIMPORT      v0 = tick
+[003] :016:CALL           v0 = v0()
+[005] :018:GETIMPORT      v2 = workspace
+[007] :018:GETTABLEKS     v1 = v2.CurrentCamera
+[008] :019:GETUPVAL       v3 = u_v0
+[010] :019:GETTABLEKS     v2 = v3.LocalPlayer
+[011] :021:GETUPVAL       v3 = u_v1
+[013] :021:JUMPXEQKNIL    if v3 ~= nil then -- goto #19
+[014] :021:GETUPVAL       v4 = u_v1
+[015] :021:SUB            v3 = v0 - v4
+[016] :021:LOADN          v4 = 1
+[018] :021:JUMPIFNOTLT    if v4 < v3 then -- goto #26
+end
+[019] :022:GETUPVAL       v3 = u_v0
+[022] :022:CALL           v3:ResetCameraLook()
+[023] :023:LOADNIL        v3 = nil
+[025] :023:SETTABLEKS     p1.LastZoom = v3
+end
+[028] :027:CALL           v3 = v3:GetSubjectPosition()
+[029] :028:JUMPIFNOT      if v3 then -- goto #98
+[030] :028:JUMPIFNOT      if v2 then -- goto #98
+[031] :028:JUMPIFNOT      if v1 then -- goto #98
+[032] :029:LOADNIL        v4 = nil
+[035] :031:CALL           v5 = v5:GetHumanoid()
+[036] :032:JUMPIFNOT      if v5 then -- goto #62
+[038] :032:GETTABLEKS     v6 = v5.Torso
+[039] :032:JUMPIFNOT      if v6 then -- goto #62
+[041] :035:GETTABLEKS     v8 = v1.CFrame
+[043] :035:GETTABLEKS     v7 = v8.p
+[044] :035:SUB            v6 = v3 - v7
+[046] :036:GETTABLEKS     v4 = v6.unit
+[048] :038:GETTABLEKS     v7 = p1.LastZoom
+[049] :038:JUMPIFNOT      if v7 then -- goto #62
+[051] :038:GETTABLEKS     v7 = p1.LastZoom
+[054] :038:CALL           v8 = v8:GetCameraZoom()
+[056] :038:JUMPIFNOTEQ    if v7 ~= v8 then -- goto #63
+[058] :040:GETTABLEKS     v7 = v6.magnitude
+[059] :041:MOVE           v10 = v7
+[062] :041:CALL           v8:ZoomCamera(v10)
+end
+[065] :045:CALL           v6 = v6:GetCameraZoom()
+[066] :046:LOADN          v7 = 0
+[068] :046:JUMPIFNOTLE    if v6 <= v7 then -- goto #70
+[069] :047:LOADK          v6 = 0.1
+end
+[070] :050:MOVE           v9 = v4
+[071] :050:JUMPIF         if not v9 then -- goto #74
+[074] :050:CALL           v9 = v9:GetCameraLook()
+[076] :050:GETTABLEKS     v10 = p1.RotateInput
+[079] :050:CALL           v7 = v7:RotateVector(v9, v10)
+[080] :051:GETUPVAL       v8 = u_v2
+[082] :051:SETTABLEKS     p1.RotateInput = v8
+[083] :052:GETUPVAL       v8 = u_v3
+[084] :052:MOVE           v9 = v3
+[085] :052:CALL           v8 = v8(v9)
+[086] :053:GETUPVAL       v9 = u_v3
+[088] :053:GETTABLEKS     v11 = v8.p
+[089] :053:MUL            v12 = v6 * v7
+[090] :053:SUB            v10 = v11 - v12
+[091] :053:MOVE           v11 = v3
+[092] :053:CALL           v9 = v9(v10, v11)
+[094] :055:SETTABLEKS     v1.Focus = v8
+[096] :056:SETTABLEKS     v1.CFrame = v9
+[098] :057:SETTABLEKS     p1.LastZoom = v6
+[099] :059:SETUPVAL       u_v1 = v0
+[100] :060:RETURN         return
+end
+v2 = Update
+[016] :015:SETTABLEKS     v0.Update = v2
+[018] :062:RETURN         return v0
+end
+v4 = CreateWatchCamera
+[027] :065:RETURN         return v4

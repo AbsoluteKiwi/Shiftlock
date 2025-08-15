@@ -1,0 +1,554 @@
+-- Decompiled with the Synapse X Luau decompiler.
+-- USED GLOBALS: script.
+[003] :008:GETIMPORT      v0 = game
+[004] :008:LOADK          v2 = "Players"
+[007] :008:CALL           v0 = v0:GetService(v2)
+[009] :009:GETIMPORT      v1 = game
+[010] :009:LOADK          v3 = "UserInputService"
+[013] :009:CALL           v1 = v1:GetService(v3)
+[015] :010:GETIMPORT      v2 = game
+[016] :010:LOADK          v4 = "ContextActionService"
+[019] :010:CALL           v2 = v2:GetService(v4)
+[021] :011:GETIMPORT      v3 = game
+[022] :011:LOADK          v5 = "StarterPlayer"
+[025] :011:CALL           v3 = v3:GetService(v5)
+[027] :012:GETIMPORT      v4 = UserSettings
+[028] :012:CALL           v4 = v4()
+[030] :013:GETTABLEKS     v5 = v4.GameSettings
+[032] :015:NEWTABLE       v6 = {}
+[034] :017:GETTABLEKS     v7 = v0.LocalPlayer
+[035] :017:JUMPIF         if not v7 then -- goto #39
+[037] :018:GETIMPORT      v7 = wait
+[038] :018:CALL           v7()
+end
+[039] :017:JUMPBACK       -- jump back to #33
+[041] :020:GETTABLEKS     v7 = v0.LocalPlayer
+[042] :021:LOADNIL        v8 = nil
+[043] :022:LOADNIL        v9 = nil
+[044] :023:LOADNIL        v10 = nil
+[045] :024:LOADNIL        v11 = nil
+[046] :025:LOADNIL        v12 = nil
+[048] :028:GETIMPORT      v13 = require
+[050] :028:GETIMPORT      v15 = script
+[052] :028:GETTABLEKS     v14 = v15.Parent
+[053] :028:CALL           v13 = v13(v14)
+[054] :029:LOADK          v14 = Vector3.new(0, 0, 0)
+[055] :032:NEWCLOSURE     
+local function getHumanoid()
+-- proto pool id: 0
+-- num upvalues: 2
+-- num inner protos: 0
+-- size instructions: 35
+-- size constants: 7
+-- lineinfo gap: 24
+-- max stack size: 9
+-- is typed: false
+[001] :033:GETUPVAL       v0 = u_v7
+[002] :033:JUMPIFNOT      if v0 then -- goto #5
+[003] :033:GETUPVAL       v1 = u_v7
+[005] :033:GETTABLEKS     v0 = v1.Character
+[006] :034:JUMPIFNOT      if v0 then -- goto #34
+[007] :035:GETUPVAL       v1 = u_v8
+[008] :035:JUMPIFNOT      if v1 then -- goto #15
+[009] :035:GETUPVAL       v2 = u_v8
+[011] :035:GETTABLEKS     v1 = v2.Parent
+[013] :035:JUMPIFNOTEQ    if v1 ~= v0 then -- goto #16
+[014] :036:GETUPVAL       v1 = u_v8
+end
+[015] :036:RETURN         return v1
+end
+[016] :038:LOADNIL        v1 = nil
+[017] :038:SETUPVAL       u_v8 = v1
+[019] :039:GETIMPORT      v1 = pairs
+[022] :039:CALL           ... = v2:GetChildren()
+[023] :039:CALL           v1, v2, v3 = v1(...)
+[024] :039:FORGPREP_NEXT  for v4, v5 in pairs(v2) do -- could be doing next, t
+[025] :040:LOADK          v8 = "Humanoid"
+[028] :040:CALL           v6 = v6:IsA(v8)
+[029] :040:JUMPIFNOT      if v6 then -- goto #32
+[030] :041:SETUPVAL       u_v8 = v5
+[031] :042:GETUPVAL       v6 = u_v8
+end
+[032] :042:RETURN         return v6
+[034] :039:FORGLOOP       end -- iterate + jump to #25
+[035] :047:RETURN         return
+end
+v15 = getHumanoid
+[058] :050:NEWCLOSURE     
+local function Enable(p1)
+-- proto pool id: 10
+-- num upvalues: 9
+-- num inner protos: 9
+-- size instructions: 137
+-- size constants: 27
+-- lineinfo gap: 24
+-- max stack size: 17
+-- is typed: false
+[001] :051:GETUPVAL       v1 = u_v1
+[003] :051:GETTABLEKS     v0 = v1.KeyboardEnabled
+[004] :051:JUMPIF         if not v0 then -- goto #5
+end
+[005] :052:RETURN         return
+[006] :055:LOADN          v0 = 0
+[007] :056:LOADN          v1 = 0
+[008] :057:LOADN          v2 = 0
+[009] :058:LOADN          v3 = 0
+[010] :060:NEWCLOSURE     v4 = function(p2)
+-- proto pool id: 1
+-- num upvalues: 6
+-- num inner protos: 0
+-- size instructions: 37
+-- size constants: 9
+-- lineinfo gap: 24
+-- max stack size: 7
+-- is typed: false
+[002] :061:GETIMPORT      v0 = Enum.UserInputState.Cancel
+[004] :061:JUMPIFNOTEQ    if p2 ~= v0 then -- goto #14
+[005] :062:GETUPVAL       v0 = u_v13
+[006] :062:GETUPVAL       v3 = u_v14
+[007] :062:MINUS          v2 = -v3
+[010] :062:CALL           v0:AddToPlayerMovement(v2)
+[011] :063:LOADK          v0 = Vector3.new(0, 0, 0)
+[012] :063:SETUPVAL       u_v14 = v0
+[013] :063:RETURN         return
+end
+[014] :065:GETUPVAL       v0 = u_v13
+[015] :065:GETUPVAL       v3 = u_v14
+[016] :065:MINUS          v2 = -v3
+[019] :065:CALL           v0:AddToPlayerMovement(v2)
+[020] :066:GETUPVAL       v2 = u_v3
+[021] :066:GETUPVAL       v3 = u_v4
+[022] :066:ADD            v1 = v2 + v3
+[023] :066:LOADN          v2 = 0
+[024] :066:GETUPVAL       v4 = u_v1
+[025] :066:GETUPVAL       v5 = u_v2
+[026] :066:ADD            v3 = v4 + v5
+[029] :066:GETIMPORT      v0 = Vector3.new
+[030] :066:CALL           v0 = v0(v1, v2, v3)
+[031] :066:SETUPVAL       u_v14 = v0
+[032] :067:GETUPVAL       v0 = u_v13
+[033] :067:GETUPVAL       v2 = u_v14
+[036] :067:CALL           v0:AddToPlayerMovement(v2)
+[037] :069:RETURN         return
+end
+[017] :071:NEWCLOSURE     v5 = function(p3, p4, p5)
+-- proto pool id: 2
+-- num upvalues: 6
+-- num inner protos: 0
+-- size instructions: 54
+-- size constants: 13
+-- lineinfo gap: 24
+-- max stack size: 9
+-- is typed: false
+[002] :072:GETIMPORT      v0 = Enum.UserInputState.Begin
+[004] :072:JUMPIFNOTEQ    if p4 ~= v0 then -- goto #8
+[005] :073:LOADN          v0 = -1
+[006] :073:SETUPVAL       u_v1 = v0
+[007] :073:JUMP           -- jump to #17
+end
+[009] :074:GETIMPORT      v0 = Enum.UserInputState.End
+[011] :074:JUMPIFEQ       if p4 == v0 then -- goto #16
+[013] :074:GETIMPORT      v0 = Enum.UserInputState.Cancel
+[015] :074:JUMPIFNOTEQ    if p4 ~= v0 then -- goto #18
+end
+[016] :075:LOADN          v0 = 0
+[017] :075:SETUPVAL       u_v1 = v0
+end
+[019] :061:GETIMPORT      v0 = Enum.UserInputState.Cancel
+[021] :061:JUMPIFNOTEQ    if p4 ~= v0 then -- goto #31
+[022] :062:GETUPVAL       v0 = u_v13
+[023] :062:GETUPVAL       v3 = u_v14
+[024] :062:MINUS          v2 = -v3
+[027] :062:CALL           v0:AddToPlayerMovement(v2)
+[028] :063:LOADK          v0 = Vector3.new(0, 0, 0)
+[029] :063:SETUPVAL       u_v14 = v0
+[030] :063:RETURN         return
+end
+[031] :065:GETUPVAL       v0 = u_v13
+[032] :065:GETUPVAL       v3 = u_v14
+[033] :065:MINUS          v2 = -v3
+[036] :065:CALL           v0:AddToPlayerMovement(v2)
+[037] :066:GETUPVAL       v2 = u_v3
+[038] :066:GETUPVAL       v3 = u_v4
+[039] :066:ADD            v1 = v2 + v3
+[040] :066:LOADN          v2 = 0
+[041] :066:GETUPVAL       v4 = u_v1
+[042] :066:GETUPVAL       v5 = u_v2
+[043] :066:ADD            v3 = v4 + v5
+[046] :066:GETIMPORT      v0 = Vector3.new
+[047] :066:CALL           v0 = v0(v1, v2, v3)
+[048] :066:SETUPVAL       u_v14 = v0
+[049] :067:GETUPVAL       v0 = u_v13
+[050] :067:GETUPVAL       v2 = u_v14
+[053] :067:CALL           v0:AddToPlayerMovement(v2)
+[054] :078:RETURN         return
+end
+[024] :080:NEWCLOSURE     v6 = function(p6, p7, p8)
+-- proto pool id: 3
+-- num upvalues: 6
+-- num inner protos: 0
+-- size instructions: 54
+-- size constants: 13
+-- lineinfo gap: 24
+-- max stack size: 9
+-- is typed: false
+[002] :081:GETIMPORT      v0 = Enum.UserInputState.Begin
+[004] :081:JUMPIFNOTEQ    if p7 ~= v0 then -- goto #8
+[005] :082:LOADN          v0 = 1
+[006] :082:SETUPVAL       u_v2 = v0
+[007] :082:JUMP           -- jump to #17
+end
+[009] :083:GETIMPORT      v0 = Enum.UserInputState.End
+[011] :083:JUMPIFEQ       if p7 == v0 then -- goto #16
+[013] :083:GETIMPORT      v0 = Enum.UserInputState.Cancel
+[015] :083:JUMPIFNOTEQ    if p7 ~= v0 then -- goto #18
+end
+[016] :084:LOADN          v0 = 0
+[017] :084:SETUPVAL       u_v2 = v0
+end
+[019] :061:GETIMPORT      v0 = Enum.UserInputState.Cancel
+[021] :061:JUMPIFNOTEQ    if p7 ~= v0 then -- goto #31
+[022] :062:GETUPVAL       v0 = u_v13
+[023] :062:GETUPVAL       v3 = u_v14
+[024] :062:MINUS          v2 = -v3
+[027] :062:CALL           v0:AddToPlayerMovement(v2)
+[028] :063:LOADK          v0 = Vector3.new(0, 0, 0)
+[029] :063:SETUPVAL       u_v14 = v0
+[030] :063:RETURN         return
+end
+[031] :065:GETUPVAL       v0 = u_v13
+[032] :065:GETUPVAL       v3 = u_v14
+[033] :065:MINUS          v2 = -v3
+[036] :065:CALL           v0:AddToPlayerMovement(v2)
+[037] :066:GETUPVAL       v2 = u_v3
+[038] :066:GETUPVAL       v3 = u_v4
+[039] :066:ADD            v1 = v2 + v3
+[040] :066:LOADN          v2 = 0
+[041] :066:GETUPVAL       v4 = u_v1
+[042] :066:GETUPVAL       v5 = u_v2
+[043] :066:ADD            v3 = v4 + v5
+[046] :066:GETIMPORT      v0 = Vector3.new
+[047] :066:CALL           v0 = v0(v1, v2, v3)
+[048] :066:SETUPVAL       u_v14 = v0
+[049] :067:GETUPVAL       v0 = u_v13
+[050] :067:GETUPVAL       v2 = u_v14
+[053] :067:CALL           v0:AddToPlayerMovement(v2)
+[054] :087:RETURN         return
+end
+[031] :089:NEWCLOSURE     v7 = function(p9, p10, p11)
+-- proto pool id: 4
+-- num upvalues: 6
+-- num inner protos: 0
+-- size instructions: 54
+-- size constants: 13
+-- lineinfo gap: 24
+-- max stack size: 9
+-- is typed: false
+[002] :090:GETIMPORT      v0 = Enum.UserInputState.Begin
+[004] :090:JUMPIFNOTEQ    if p10 ~= v0 then -- goto #8
+[005] :091:LOADN          v0 = -1
+[006] :091:SETUPVAL       u_v3 = v0
+[007] :091:JUMP           -- jump to #17
+end
+[009] :092:GETIMPORT      v0 = Enum.UserInputState.End
+[011] :092:JUMPIFEQ       if p10 == v0 then -- goto #16
+[013] :092:GETIMPORT      v0 = Enum.UserInputState.Cancel
+[015] :092:JUMPIFNOTEQ    if p10 ~= v0 then -- goto #18
+end
+[016] :093:LOADN          v0 = 0
+[017] :093:SETUPVAL       u_v3 = v0
+end
+[019] :061:GETIMPORT      v0 = Enum.UserInputState.Cancel
+[021] :061:JUMPIFNOTEQ    if p10 ~= v0 then -- goto #31
+[022] :062:GETUPVAL       v0 = u_v13
+[023] :062:GETUPVAL       v3 = u_v14
+[024] :062:MINUS          v2 = -v3
+[027] :062:CALL           v0:AddToPlayerMovement(v2)
+[028] :063:LOADK          v0 = Vector3.new(0, 0, 0)
+[029] :063:SETUPVAL       u_v14 = v0
+[030] :063:RETURN         return
+end
+[031] :065:GETUPVAL       v0 = u_v13
+[032] :065:GETUPVAL       v3 = u_v14
+[033] :065:MINUS          v2 = -v3
+[036] :065:CALL           v0:AddToPlayerMovement(v2)
+[037] :066:GETUPVAL       v2 = u_v3
+[038] :066:GETUPVAL       v3 = u_v4
+[039] :066:ADD            v1 = v2 + v3
+[040] :066:LOADN          v2 = 0
+[041] :066:GETUPVAL       v4 = u_v1
+[042] :066:GETUPVAL       v5 = u_v2
+[043] :066:ADD            v3 = v4 + v5
+[046] :066:GETIMPORT      v0 = Vector3.new
+[047] :066:CALL           v0 = v0(v1, v2, v3)
+[048] :066:SETUPVAL       u_v14 = v0
+[049] :067:GETUPVAL       v0 = u_v13
+[050] :067:GETUPVAL       v2 = u_v14
+[053] :067:CALL           v0:AddToPlayerMovement(v2)
+[054] :096:RETURN         return
+end
+[038] :098:NEWCLOSURE     v8 = function(p12, p13, p14)
+-- proto pool id: 5
+-- num upvalues: 6
+-- num inner protos: 0
+-- size instructions: 54
+-- size constants: 13
+-- lineinfo gap: 24
+-- max stack size: 9
+-- is typed: false
+[002] :099:GETIMPORT      v0 = Enum.UserInputState.Begin
+[004] :099:JUMPIFNOTEQ    if p13 ~= v0 then -- goto #8
+[005] :100:LOADN          v0 = 1
+[006] :100:SETUPVAL       u_v4 = v0
+[007] :100:JUMP           -- jump to #17
+end
+[009] :101:GETIMPORT      v0 = Enum.UserInputState.End
+[011] :101:JUMPIFEQ       if p13 == v0 then -- goto #16
+[013] :101:GETIMPORT      v0 = Enum.UserInputState.Cancel
+[015] :101:JUMPIFNOTEQ    if p13 ~= v0 then -- goto #18
+end
+[016] :102:LOADN          v0 = 0
+[017] :102:SETUPVAL       u_v4 = v0
+end
+[019] :061:GETIMPORT      v0 = Enum.UserInputState.Cancel
+[021] :061:JUMPIFNOTEQ    if p13 ~= v0 then -- goto #31
+[022] :062:GETUPVAL       v0 = u_v13
+[023] :062:GETUPVAL       v3 = u_v14
+[024] :062:MINUS          v2 = -v3
+[027] :062:CALL           v0:AddToPlayerMovement(v2)
+[028] :063:LOADK          v0 = Vector3.new(0, 0, 0)
+[029] :063:SETUPVAL       u_v14 = v0
+[030] :063:RETURN         return
+end
+[031] :065:GETUPVAL       v0 = u_v13
+[032] :065:GETUPVAL       v3 = u_v14
+[033] :065:MINUS          v2 = -v3
+[036] :065:CALL           v0:AddToPlayerMovement(v2)
+[037] :066:GETUPVAL       v2 = u_v3
+[038] :066:GETUPVAL       v3 = u_v4
+[039] :066:ADD            v1 = v2 + v3
+[040] :066:LOADN          v2 = 0
+[041] :066:GETUPVAL       v4 = u_v1
+[042] :066:GETUPVAL       v5 = u_v2
+[043] :066:ADD            v3 = v4 + v5
+[046] :066:GETIMPORT      v0 = Vector3.new
+[047] :066:CALL           v0 = v0(v1, v2, v3)
+[048] :066:SETUPVAL       u_v14 = v0
+[049] :067:GETUPVAL       v0 = u_v13
+[050] :067:GETUPVAL       v2 = u_v14
+[053] :067:CALL           v0:AddToPlayerMovement(v2)
+[054] :105:RETURN         return
+end
+[045] :107:DUPCLOSURE     v9 = function(p15, p16, p17)
+-- proto pool id: 6
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 11
+-- size constants: 5
+-- lineinfo gap: 24
+-- max stack size: 7
+-- is typed: false
+[001] :108:GETUPVAL       v0 = u_v13
+[003] :108:GETIMPORT      v3 = Enum.UserInputState.Begin
+[005] :108:JUMPIFEQ       if p16 == v3 then -- goto #7
+[006] :108:LOADB          v2 = false +1
+end
+[007] :108:LOADB          v2 = true
+[010] :108:CALL           v0:SetIsJumping(v2)
+[011] :109:RETURN         return
+end
+[047] :112:GETUPVAL       v10 = u_v2
+[048] :112:LOADK          v12 = "forwardMovement"
+[049] :112:MOVE           v13 = v5
+[050] :112:LOADB          v14 = false
+[052] :112:GETIMPORT      v15 = Enum.PlayerActions.CharacterForward
+[055] :112:CALL           v10:BindActionToInputTypes(v12, v13, v14, v15)
+[056] :113:GETUPVAL       v10 = u_v2
+[057] :113:LOADK          v12 = "backwardMovement"
+[058] :113:MOVE           v13 = v6
+[059] :113:LOADB          v14 = false
+[061] :113:GETIMPORT      v15 = Enum.PlayerActions.CharacterBackward
+[064] :113:CALL           v10:BindActionToInputTypes(v12, v13, v14, v15)
+[065] :114:GETUPVAL       v10 = u_v2
+[066] :114:LOADK          v12 = "leftMovement"
+[067] :114:MOVE           v13 = v7
+[068] :114:LOADB          v14 = false
+[070] :114:GETIMPORT      v15 = Enum.PlayerActions.CharacterLeft
+[073] :114:CALL           v10:BindActionToInputTypes(v12, v13, v14, v15)
+[074] :115:GETUPVAL       v10 = u_v2
+[075] :115:LOADK          v12 = "rightMovement"
+[076] :115:MOVE           v13 = v8
+[077] :115:LOADB          v14 = false
+[079] :115:GETIMPORT      v15 = Enum.PlayerActions.CharacterRight
+[082] :115:CALL           v10:BindActionToInputTypes(v12, v13, v14, v15)
+[083] :116:GETUPVAL       v10 = u_v2
+[084] :116:LOADK          v12 = "jumpAction"
+[085] :116:MOVE           v13 = v9
+[086] :116:LOADB          v14 = false
+[088] :116:GETIMPORT      v15 = Enum.PlayerActions.CharacterJump
+[091] :116:CALL           v10:BindActionToInputTypes(v12, v13, v14, v15)
+[092] :119:NEWCLOSURE     
+local function onFocusReleased()
+-- proto pool id: 7
+-- num upvalues: 7
+-- num inner protos: 0
+-- size instructions: 25
+-- size constants: 3
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[001] :120:GETUPVAL       v0 = u_v15
+[002] :120:CALL           v0 = v0()
+[003] :121:JUMPIFNOT      if v0 then -- goto #24
+[004] :122:GETUPVAL       v1 = u_v13
+[005] :122:GETUPVAL       v4 = u_v14
+[006] :122:MINUS          v3 = -v4
+[009] :122:CALL           v1:AddToPlayerMovement(v3)
+[010] :123:LOADK          v1 = Vector3.new(0, 0, 0)
+[011] :123:SETUPVAL       u_v14 = v1
+[012] :124:LOADN          v1 = 0
+[013] :124:LOADN          v2 = 0
+[014] :124:LOADN          v3 = 0
+[015] :124:LOADN          v4 = 0
+[016] :124:SETUPVAL       u_v1 = v1
+[017] :124:SETUPVAL       u_v2 = v2
+[018] :124:SETUPVAL       u_v3 = v3
+[019] :124:SETUPVAL       u_v4 = v4
+[020] :125:GETUPVAL       v1 = u_v13
+[021] :125:LOADB          v3 = false
+[024] :125:CALL           v1:SetIsJumping(v3)
+[025] :127:RETURN         return
+end
+v10 = onFocusReleased
+[100] :129:DUPCLOSURE     
+local function onTextFocusGained(p18)
+-- proto pool id: 8
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 6
+-- size constants: 1
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :130:GETUPVAL       v0 = u_v13
+[002] :130:LOADB          v2 = false
+[005] :130:CALL           v0:SetIsJumping(v2)
+[006] :131:RETURN         return
+end
+v11 = onTextFocusGained
+[102] :133:GETUPVAL       v13 = u_v1
+[104] :133:GETTABLEKS     v12 = v13.InputBegan
+[105] :133:DUPCLOSURE     v14 = function(p19, p20)
+-- proto pool id: 9
+-- num upvalues: 2
+-- num inner protos: 0
+-- size instructions: 21
+-- size constants: 7
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[002] :134:GETTABLEKS     v0 = p19.KeyCode
+[004] :134:GETIMPORT      v1 = Enum.KeyCode.Backspace
+[006] :134:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #21
+[007] :134:JUMPIF         if not p20 then -- goto #20
+[008] :135:GETUPVAL       v0 = u_v15
+[009] :135:CALL           v0 = v0()
+[010] :136:JUMPIFNOT      if v0 then -- goto #20
+[012] :136:GETTABLEKS     v1 = v0.Sit
+[013] :136:JUMPIF         if not v1 then -- goto #16
+[015] :136:GETTABLEKS     v1 = v0.PlatformStand
+end
+[016] :136:JUMPIFNOT      if v1 then -- goto #20
+[017] :137:GETUPVAL       v1 = u_v13
+[020] :137:CALL           v1:DoJump()
+end
+[021] :140:RETURN         return
+end
+[110] :133:CALL           v12 = v12:connect(v14)
+[111] :133:SETUPVAL       u_v9 = v12
+[112] :142:GETUPVAL       v13 = u_v1
+[114] :142:GETTABLEKS     v12 = v13.TextBoxFocusReleased
+[115] :142:MOVE           v14 = v10
+[118] :142:CALL           v12 = v12:connect(v14)
+[119] :142:SETUPVAL       u_v10 = v12
+[120] :143:GETUPVAL       v13 = u_v1
+[122] :143:GETTABLEKS     v12 = v13.TextBoxFocused
+[123] :143:MOVE           v14 = v11
+[126] :143:CALL           v12 = v12:connect(v14)
+[127] :143:SETUPVAL       u_v11 = v12
+[128] :145:GETUPVAL       v13 = u_v1
+[130] :145:GETTABLEKS     v12 = v13.WindowFocusReleased
+[131] :145:MOVE           v14 = v10
+[134] :145:CALL           v12 = v12:connect(v14)
+[135] :145:SETUPVAL       u_v12 = v12
+[137] :146:RETURN         return
+end
+v16 = Enable
+[069] :050:SETTABLEKS     v6.Enable = v16
+[070] :148:NEWCLOSURE     
+local function Disable(p21)
+-- proto pool id: 11
+-- num upvalues: 7
+-- num inner protos: 0
+-- size instructions: 71
+-- size constants: 10
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[001] :149:GETUPVAL       v0 = u_v2
+[002] :149:LOADK          v2 = "forwardMovement"
+[005] :149:CALL           v0:UnbindAction(v2)
+[006] :150:GETUPVAL       v0 = u_v2
+[007] :150:LOADK          v2 = "backwardMovement"
+[010] :150:CALL           v0:UnbindAction(v2)
+[011] :151:GETUPVAL       v0 = u_v2
+[012] :151:LOADK          v2 = "leftMovement"
+[015] :151:CALL           v0:UnbindAction(v2)
+[016] :152:GETUPVAL       v0 = u_v2
+[017] :152:LOADK          v2 = "rightMovement"
+[020] :152:CALL           v0:UnbindAction(v2)
+[021] :153:GETUPVAL       v0 = u_v2
+[022] :153:LOADK          v2 = "jumpAction"
+[025] :153:CALL           v0:UnbindAction(v2)
+[026] :155:GETUPVAL       v0 = u_v9
+[027] :155:JUMPIFNOT      if v0 then -- goto #33
+[028] :156:GETUPVAL       v0 = u_v9
+[031] :156:CALL           v0:disconnect()
+[032] :157:LOADNIL        v0 = nil
+end
+[033] :157:SETUPVAL       u_v9 = v0
+[034] :159:GETUPVAL       v0 = u_v10
+[035] :159:JUMPIFNOT      if v0 then -- goto #41
+[036] :160:GETUPVAL       v0 = u_v10
+[039] :160:CALL           v0:disconnect()
+[040] :161:LOADNIL        v0 = nil
+end
+[041] :161:SETUPVAL       u_v10 = v0
+[042] :163:GETUPVAL       v0 = u_v11
+[043] :163:JUMPIFNOT      if v0 then -- goto #49
+[044] :164:GETUPVAL       v0 = u_v11
+[047] :164:CALL           v0:disconnect()
+[048] :165:LOADNIL        v0 = nil
+end
+[049] :165:SETUPVAL       u_v11 = v0
+[050] :167:GETUPVAL       v0 = u_v12
+[051] :167:JUMPIFNOT      if v0 then -- goto #57
+[052] :168:GETUPVAL       v0 = u_v12
+[055] :168:CALL           v0:disconnect()
+[056] :169:LOADNIL        v0 = nil
+end
+[057] :169:SETUPVAL       u_v12 = v0
+[058] :172:GETUPVAL       v0 = u_v13
+[059] :172:GETUPVAL       v3 = u_v14
+[060] :172:MINUS          v2 = -v3
+[063] :172:CALL           v0:AddToPlayerMovement(v2)
+[064] :173:LOADK          v0 = Vector3.new(0, 0, 0)
+[065] :173:SETUPVAL       u_v14 = v0
+[066] :174:GETUPVAL       v0 = u_v13
+[067] :174:LOADB          v2 = false
+[070] :174:CALL           v0:SetIsJumping(v2)
+[071] :175:RETURN         return
+end
+v16 = Disable
+[079] :148:SETTABLEKS     v6.Disable = v16
+[081] :177:RETURN         return v6

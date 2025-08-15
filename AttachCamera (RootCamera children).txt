@@ -1,0 +1,196 @@
+-- Decompiled with the Synapse X Luau decompiler.
+-- USED GLOBALS: script.
+[003] :002:GETIMPORT      v0 = game
+[004] :002:LOADK          v2 = "Players"
+[007] :002:CALL           v0 = v0:GetService(v2)
+[009] :005:GETIMPORT      v1 = require
+[011] :005:GETIMPORT      v3 = script
+[013] :005:GETTABLEKS     v2 = v3.Parent
+[014] :005:CALL           v1 = v1(v2)
+[016] :007:GETIMPORT      v2 = Vector2.new
+[017] :007:LOADN          v3 = 0
+[018] :007:LOADN          v4 = 0
+[019] :007:CALL           v2 = v2(v3, v4)
+[021] :010:GETIMPORT      v3 = Vector2.new
+[023] :011:GETIMPORT      v4 = CFrame.new
+[025] :012:GETIMPORT      v5 = math.atan2
+[027] :013:GETIMPORT      v6 = math.min
+[028] :015:DUPCLOSURE     
+local function IsFinite(p1)
+-- proto pool id: 0
+-- num upvalues: 0
+-- num inner protos: 0
+-- size instructions: 11
+-- size constants: 2
+-- lineinfo gap: 24
+-- max stack size: 2
+-- is typed: false
+[001] :016:LOADB          v0 = false
+[003] :016:JUMPIFNOTEQ    if p1 ~= p1 then -- goto #11
+[004] :016:LOADB          v0 = false
+[006] :016:JUMPXEQKN      if p1 ~= inf then -- goto #11
+[008] :016:JUMPXEQKN      if p1 == -inf then -- goto #10
+[009] :016:LOADB          v0 = false +1
+end
+[010] :016:LOADB          v0 = true
+end
+end
+[011] :016:RETURN         return v0
+end
+v7 = IsFinite
+[029] :021:DUPCLOSURE     
+local function findAngleBetweenXZVectors(p2, p3)
+-- proto pool id: 1
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 27
+-- size constants: 2
+-- lineinfo gap: 24
+-- max stack size: 9
+-- is typed: false
+[002] :022:GETTABLEKS     v3 = p3.X
+[004] :022:GETTABLEKS     v4 = p2.Z
+[005] :022:MUL            v2 = v3 * v4
+[007] :022:GETTABLEKS     v4 = p3.Z
+[009] :022:GETTABLEKS     v5 = p2.X
+[010] :022:MUL            v3 = v4 * v5
+[011] :022:SUB            v1 = v2 - v3
+[013] :022:GETTABLEKS     v4 = p3.X
+[015] :022:GETTABLEKS     v5 = p2.X
+[016] :022:MUL            v3 = v4 * v5
+[018] :022:GETTABLEKS     v5 = p3.Z
+[020] :022:GETTABLEKS     v6 = p2.Z
+[021] :022:MUL            v4 = v5 * v6
+[022] :022:ADD            v2 = v3 + v4
+[025] :022:GETUPVAL       v0 = u_v5
+[026] :022:CALL           v0 = v0(v1, v2)
+[027] :022:RETURN         return v0
+end
+v8 = findAngleBetweenXZVectors
+[031] :025:DUPCLOSURE     
+local function CreateAttachCamera()
+-- proto pool id: 3
+-- num upvalues: 6
+-- num inner protos: 1
+-- size instructions: 17
+-- size constants: 3
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :026:GETUPVAL       v0 = u_v1
+[002] :026:CALL           v0 = v0()
+[004] :028:GETIMPORT      v1 = tick
+[005] :028:CALL           v1 = v1()
+[006] :029:NEWCLOSURE     
+local function Update(p4)
+-- proto pool id: 2
+-- num upvalues: 7
+-- num inner protos: 0
+-- size instructions: 142
+-- size constants: 24
+-- lineinfo gap: 24
+-- max stack size: 18
+-- is typed: false
+[002] :030:GETIMPORT      v0 = tick
+[003] :030:CALL           v0 = v0()
+[005] :032:GETIMPORT      v2 = workspace
+[007] :032:GETTABLEKS     v1 = v2.CurrentCamera
+[008] :034:GETUPVAL       v2 = u_v1
+[010] :034:JUMPXEQKNIL    if v2 ~= nil then -- goto #16
+[011] :034:GETUPVAL       v3 = u_v1
+[012] :034:SUB            v2 = v0 - v3
+[013] :034:LOADN          v3 = 1
+[015] :034:JUMPIFNOTLT    if v3 < v2 then -- goto #23
+end
+[016] :035:GETUPVAL       v2 = u_v0
+[019] :035:CALL           v2:ResetCameraLook()
+[020] :036:LOADNIL        v2 = nil
+[022] :036:SETTABLEKS     p4.LastCameraTransform = v2
+end
+[025] :039:CALL           v2 = v2:GetSubjectPosition()
+[026] :040:JUMPIFNOT      if v2 then -- goto #140
+[027] :040:JUMPIFNOT      if v1 then -- goto #140
+[030] :041:CALL           v3 = v3:GetCameraZoom()
+[031] :042:LOADN          v4 = 0
+[033] :042:JUMPIFNOTLE    if v3 <= v4 then -- goto #35
+[034] :043:LOADK          v3 = 0.1
+end
+[037] :047:CALL           v4 = v4:GetHumanoid()
+[038] :048:GETUPVAL       v5 = u_v1
+[039] :048:JUMPIFNOT      if v5 then -- goto #115
+[040] :048:JUMPIFNOT      if v4 then -- goto #115
+[042] :048:GETTABLEKS     v5 = v4.Torso
+[043] :048:JUMPIFNOT      if v5 then -- goto #115
+[044] :051:LOADK          v6 = 0.1
+[045] :051:GETUPVAL       v8 = u_v1
+[046] :051:SUB            v7 = v0 - v8
+[049] :051:GETUPVAL       v5 = u_v6
+[050] :051:CALL           v5 = v5(v6, v7)
+[053] :052:CALL           v6 = v6:UpdateGamepad()
+[055] :053:GETTABLEKS     v8 = p4.RotateInput
+[056] :053:MUL            v9 = v6 * v5
+[057] :053:ADD            v7 = v8 + v9
+[059] :053:SETTABLEKS     p4.RotateInput = v7
+[061] :055:GETTABLEKS     v9 = v4.Torso
+[063] :055:GETTABLEKS     v8 = v9.CFrame
+[065] :055:GETTABLEKS     v7 = v8.lookVector
+[068] :057:CALL           v9 = v9:GetCameraLook()
+[070] :022:GETTABLEKS     v13 = v9.X
+[072] :022:GETTABLEKS     v14 = v7.Z
+[073] :022:MUL            v12 = v13 * v14
+[075] :022:GETTABLEKS     v14 = v9.Z
+[077] :022:GETTABLEKS     v15 = v7.X
+[078] :022:MUL            v13 = v14 * v15
+[079] :022:SUB            v11 = v12 - v13
+[081] :022:GETTABLEKS     v14 = v9.X
+[083] :022:GETTABLEKS     v15 = v7.X
+[084] :022:MUL            v13 = v14 * v15
+[086] :022:GETTABLEKS     v15 = v9.Z
+[088] :022:GETTABLEKS     v16 = v7.Z
+[089] :022:MUL            v14 = v15 * v16
+[090] :022:ADD            v12 = v13 + v14
+[093] :022:GETUPVAL       v10 = u_v5
+[094] :022:CALL           v10 = v10(v11, v12)
+[095] :022:MOVE           v8 = v10
+[096] :016:LOADB          v9 = false
+[098] :016:JUMPIFNOTEQ    if v8 ~= v8 then -- goto #106
+[099] :016:LOADB          v9 = false
+[101] :016:JUMPXEQKN      if v8 ~= inf then -- goto #106
+[103] :016:JUMPXEQKN      if v8 == -inf then -- goto #105
+[104] :016:LOADB          v9 = false +1
+end
+[105] :016:LOADB          v9 = true
+end
+end
+[106] :016:JUMPIFNOT      if v9 then -- goto #115
+[107] :060:GETUPVAL       v9 = u_v3
+[108] :060:MOVE           v10 = v8
+[110] :060:GETTABLEKS     v12 = p4.RotateInput
+[112] :060:GETTABLEKS     v11 = v12.Y
+[113] :060:CALL           v9 = v9(v10, v11)
+[115] :060:SETTABLEKS     p4.RotateInput = v9
+[118] :064:CALL           v7 = v7:GetCameraLook()
+[120] :064:GETTABLEKS     v8 = p4.RotateInput
+[123] :064:CALL           v5 = v5:RotateCamera(v7, v8)
+[124] :065:GETUPVAL       v6 = u_v2
+[126] :065:SETTABLEKS     p4.RotateInput = v6
+[127] :067:GETUPVAL       v6 = u_v4
+[128] :067:MOVE           v7 = v2
+[129] :067:CALL           v6 = v6(v7)
+[131] :067:SETTABLEKS     v1.Focus = v6
+[132] :068:GETUPVAL       v6 = u_v4
+[133] :068:MUL            v8 = v3 * v5
+[134] :068:SUB            v7 = v2 - v8
+[135] :068:MOVE           v8 = v2
+[136] :068:CALL           v6 = v6(v7, v8)
+[138] :069:SETTABLEKS     v1.CFrame = v6
+[140] :070:SETTABLEKS     p4.LastCameraTransform = v6
+[141] :072:SETUPVAL       u_v1 = v0
+[142] :073:RETURN         return
+end
+v2 = Update
+[015] :029:SETTABLEKS     v0.Update = v2
+[017] :075:RETURN         return v0
+end
+v9 = CreateAttachCamera
+[038] :078:RETURN         return v9

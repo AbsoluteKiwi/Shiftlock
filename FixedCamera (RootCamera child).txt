@@ -1,0 +1,103 @@
+-- Decompiled with the Synapse X Luau decompiler.
+-- USED GLOBALS: script.
+[003] :001:GETIMPORT      v0 = game
+[004] :001:LOADK          v2 = "Players"
+[007] :001:CALL           v0 = v0:GetService(v2)
+[009] :004:GETIMPORT      v1 = require
+[011] :004:GETIMPORT      v3 = script
+[013] :004:GETTABLEKS     v2 = v3.Parent
+[014] :004:CALL           v1 = v1(v2)
+[016] :006:GETIMPORT      v2 = Vector2.new
+[017] :006:LOADN          v3 = 0
+[018] :006:LOADN          v4 = 0
+[019] :006:CALL           v2 = v2(v3, v4)
+[021] :008:GETIMPORT      v3 = CFrame.new
+[023] :009:GETIMPORT      v4 = math.min
+[024] :011:DUPCLOSURE     
+local function CreateFixedCamera()
+-- proto pool id: 1
+-- num upvalues: 5
+-- num inner protos: 1
+-- size instructions: 16
+-- size constants: 3
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :012:GETUPVAL       v0 = u_v1
+[002] :012:CALL           v0 = v0()
+[004] :014:GETIMPORT      v1 = tick
+[005] :014:CALL           v1 = v1()
+[006] :015:NEWCLOSURE     
+local function Update(p1)
+-- proto pool id: 0
+-- num upvalues: 6
+-- num inner protos: 0
+-- size instructions: 87
+-- size constants: 17
+-- lineinfo gap: 24
+-- max stack size: 12
+-- is typed: false
+[002] :016:GETIMPORT      v0 = tick
+[003] :016:CALL           v0 = v0()
+[005] :018:GETIMPORT      v2 = workspace
+[007] :018:GETTABLEKS     v1 = v2.CurrentCamera
+[008] :019:GETUPVAL       v3 = u_v0
+[010] :019:GETTABLEKS     v2 = v3.LocalPlayer
+[011] :020:GETUPVAL       v3 = u_v1
+[013] :020:JUMPXEQKNIL    if v3 ~= nil then -- goto #19
+[014] :020:GETUPVAL       v4 = u_v1
+[015] :020:SUB            v3 = v0 - v4
+[016] :020:LOADN          v4 = 1
+[018] :020:JUMPIFNOTLT    if v4 < v3 then -- goto #26
+end
+[019] :021:GETUPVAL       v3 = u_v0
+[022] :021:CALL           v3:ResetCameraLook()
+[023] :022:LOADNIL        v3 = nil
+[025] :022:SETTABLEKS     p1.LastCameraTransform = v3
+end
+[026] :025:GETUPVAL       v3 = u_v1
+[027] :025:JUMPIFNOT      if v3 then -- goto #43
+[028] :027:LOADK          v4 = 0.1
+[029] :027:GETUPVAL       v6 = u_v1
+[030] :027:SUB            v5 = v0 - v6
+[033] :027:GETUPVAL       v3 = u_v4
+[034] :027:CALL           v3 = v3(v4, v5)
+[037] :028:CALL           v4 = v4:UpdateGamepad()
+[039] :029:GETTABLEKS     v6 = p1.RotateInput
+[040] :029:MUL            v7 = v4 * v3
+[041] :029:ADD            v5 = v6 + v7
+[043] :029:SETTABLEKS     p1.RotateInput = v5
+[046] :032:CALL           v3 = v3:GetSubjectPosition()
+[047] :033:JUMPIFNOT      if v3 then -- goto #85
+[048] :033:JUMPIFNOT      if v2 then -- goto #85
+[049] :033:JUMPIFNOT      if v1 then -- goto #85
+[052] :034:CALL           v4 = v4:GetCameraZoom()
+[053] :035:LOADN          v5 = 0
+[055] :035:JUMPIFNOTLE    if v4 <= v5 then -- goto #57
+[056] :036:LOADK          v4 = 0.1
+end
+[059] :038:CALL           v7 = v7:GetCameraLook()
+[061] :038:GETTABLEKS     v8 = p1.RotateInput
+[064] :038:CALL           v5 = v5:RotateCamera(v7, v8)
+[065] :039:GETUPVAL       v6 = u_v2
+[067] :039:SETTABLEKS     p1.RotateInput = v6
+[068] :041:GETUPVAL       v6 = u_v3
+[070] :041:GETTABLEKS     v8 = v1.CFrame
+[072] :041:GETTABLEKS     v7 = v8.p
+[074] :041:GETTABLEKS     v10 = v1.CFrame
+[076] :041:GETTABLEKS     v9 = v10.p
+[077] :041:MUL            v10 = v4 * v5
+[078] :041:ADD            v8 = v9 + v10
+[079] :041:CALL           v6 = v6(v7, v8)
+[081] :041:SETTABLEKS     v1.CFrame = v6
+[083] :042:GETTABLEKS     v6 = v1.CFrame
+[085] :042:SETTABLEKS     p1.LastCameraTransform = v6
+[086] :044:SETUPVAL       u_v1 = v0
+[087] :045:RETURN         return
+end
+v2 = Update
+[014] :015:SETTABLEKS     v0.Update = v2
+[016] :047:RETURN         return v0
+end
+v5 = CreateFixedCamera
+[030] :050:RETURN         return v5

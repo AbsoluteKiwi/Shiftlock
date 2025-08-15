@@ -1,0 +1,113 @@
+-- Decompiled with the Synapse X Luau decompiler.
+-- USED GLOBALS: script.
+[003] :001:GETIMPORT      v0 = game
+[004] :001:LOADK          v2 = "Players"
+[007] :001:CALL           v0 = v0:GetService(v2)
+[009] :004:GETIMPORT      v1 = require
+[011] :004:GETIMPORT      v3 = script
+[013] :004:GETTABLEKS     v2 = v3.Parent
+[014] :004:CALL           v1 = v1(v2)
+[016] :006:GETIMPORT      v2 = Vector2.new
+[017] :006:LOADN          v3 = 0
+[018] :006:LOADN          v4 = 0
+[019] :006:CALL           v2 = v2(v3, v4)
+[021] :008:GETIMPORT      v3 = CFrame.new
+[023] :009:GETIMPORT      v4 = math.min
+[024] :011:DUPCLOSURE     
+local function CreateTrackCamera()
+-- proto pool id: 1
+-- num upvalues: 5
+-- num inner protos: 1
+-- size instructions: 16
+-- size constants: 3
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :012:GETUPVAL       v0 = u_v1
+[002] :012:CALL           v0 = v0()
+[004] :014:GETIMPORT      v1 = tick
+[005] :014:CALL           v1 = v1()
+[006] :015:NEWCLOSURE     
+local function Update(p1)
+-- proto pool id: 0
+-- num upvalues: 6
+-- num inner protos: 0
+-- size instructions: 95
+-- size constants: 19
+-- lineinfo gap: 24
+-- max stack size: 11
+-- is typed: false
+[002] :016:GETIMPORT      v0 = tick
+[003] :016:CALL           v0 = v0()
+[005] :018:GETTABLEKS     v2 = p1.UserPanningTheCamera
+[007] :018:JUMPXEQKB      if v2 ~= true then -- goto #9
+[008] :018:LOADB          v1 = false +1
+end
+[009] :018:LOADB          v1 = true
+[011] :019:GETIMPORT      v3 = workspace
+[013] :019:GETTABLEKS     v2 = v3.CurrentCamera
+[014] :020:GETUPVAL       v4 = u_v0
+[016] :020:GETTABLEKS     v3 = v4.LocalPlayer
+[017] :022:GETUPVAL       v4 = u_v1
+[019] :022:JUMPXEQKNIL    if v4 ~= nil then -- goto #25
+[020] :022:GETUPVAL       v5 = u_v1
+[021] :022:SUB            v4 = v0 - v5
+[022] :022:LOADN          v5 = 1
+[024] :022:JUMPIFNOTLT    if v5 < v4 then -- goto #32
+end
+[025] :023:GETUPVAL       v4 = u_v0
+[028] :023:CALL           v4:ResetCameraLook()
+[029] :024:LOADNIL        v4 = nil
+[031] :024:SETTABLEKS     p1.LastCameraTransform = v4
+end
+[032] :027:GETUPVAL       v4 = u_v1
+[033] :027:JUMPIFNOT      if v4 then -- goto #53
+[034] :029:LOADK          v5 = 0.1
+[035] :029:GETUPVAL       v7 = u_v1
+[036] :029:SUB            v6 = v0 - v7
+[039] :029:GETUPVAL       v4 = u_v4
+[040] :029:CALL           v4 = v4(v5, v6)
+[043] :030:CALL           v5 = v5:UpdateGamepad()
+[044] :031:GETUPVAL       v6 = u_v2
+[046] :031:JUMPIFEQ       if v5 == v6 then -- goto #54
+[047] :032:LOADB          v1 = true
+[049] :033:GETTABLEKS     v7 = p1.RotateInput
+[050] :033:MUL            v8 = v5 * v4
+[051] :033:ADD            v6 = v7 + v8
+[053] :033:SETTABLEKS     p1.RotateInput = v6
+end
+[056] :037:CALL           v4 = v4:GetSubjectPosition()
+[057] :038:JUMPIFNOT      if v4 then -- goto #93
+[058] :038:JUMPIFNOT      if v3 then -- goto #93
+[059] :038:JUMPIFNOT      if v2 then -- goto #93
+[062] :039:CALL           v5 = v5:GetCameraZoom()
+[063] :040:LOADN          v6 = 0
+[065] :040:JUMPIFNOTLE    if v5 <= v6 then -- goto #67
+[066] :041:LOADK          v5 = 0.1
+end
+[069] :043:CALL           v8 = v8:GetCameraLook()
+[071] :043:GETTABLEKS     v9 = p1.RotateInput
+[074] :043:CALL           v6 = v6:RotateCamera(v8, v9)
+[075] :044:GETUPVAL       v7 = u_v2
+[077] :044:SETTABLEKS     p1.RotateInput = v7
+[078] :046:GETUPVAL       v7 = u_v3
+[079] :046:MOVE           v8 = v4
+[080] :046:CALL           v7 = v7(v8)
+[082] :046:SETTABLEKS     v2.Focus = v7
+[083] :047:GETUPVAL       v7 = u_v3
+[084] :047:MUL            v9 = v5 * v6
+[085] :047:SUB            v8 = v4 - v9
+[086] :047:MOVE           v9 = v4
+[087] :047:CALL           v7 = v7(v8, v9)
+[089] :047:SETTABLEKS     v2.CFrame = v7
+[091] :048:GETTABLEKS     v7 = v2.CoordinateFrame
+[093] :048:SETTABLEKS     p1.LastCameraTransform = v7
+[094] :050:SETUPVAL       u_v1 = v0
+[095] :051:RETURN         return
+end
+v2 = Update
+[014] :015:SETTABLEKS     v0.Update = v2
+[016] :053:RETURN         return v0
+end
+v5 = CreateTrackCamera
+[030] :056:RETURN         return v5

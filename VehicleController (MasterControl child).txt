@@ -1,0 +1,591 @@
+-- Decompiled with the Synapse X Luau decompiler.
+-- USED GLOBALS: script.
+[003] :012:NEWTABLE       v0 = {}
+[005] :014:GETIMPORT      v1 = game
+[006] :014:LOADK          v3 = "ContextActionService"
+[009] :014:CALL           v1 = v1:GetService(v3)
+[011] :015:GETIMPORT      v2 = game
+[012] :015:LOADK          v4 = "Players"
+[015] :015:CALL           v2 = v2:GetService(v4)
+[017] :016:GETIMPORT      v3 = game
+[018] :016:LOADK          v5 = "RunService"
+[021] :016:CALL           v3 = v3:GetService(v5)
+[023] :019:GETIMPORT      v4 = require
+[025] :019:GETIMPORT      v6 = script
+[027] :019:GETTABLEKS     v5 = v6.Parent
+[028] :019:CALL           v4 = v4(v5)
+[030] :021:GETTABLEKS     v5 = v2.LocalPlayer
+[031] :021:JUMPIF         if not v5 then -- goto #35
+[033] :022:GETIMPORT      v5 = wait
+[034] :022:CALL           v5()
+end
+[035] :021:JUMPBACK       -- jump back to #29
+[037] :024:GETTABLEKS     v5 = v2.LocalPlayer
+[038] :025:LOADNIL        v6 = nil
+[039] :026:LOADN          v7 = 0
+[040] :027:LOADN          v8 = 0
+[041] :028:LOADNIL        v9 = nil
+[042] :029:LOADNIL        v10 = nil
+[043] :030:LOADB          v11 = false
+[044] :031:LOADB          v12 = false
+[045] :032:LOADB          v13 = false
+[046] :033:LOADB          v14 = false
+[047] :039:NEWCLOSURE     
+local function onThrottleAccel(p1, p2, p3)
+-- proto pool id: 0
+-- num upvalues: 4
+-- num inner protos: 0
+-- size instructions: 61
+-- size constants: 8
+-- lineinfo gap: 24
+-- max stack size: 10
+-- is typed: false
+[001] :040:GETUPVAL       v0 = u_v4
+[002] :040:LOADN          v3 = 0
+[003] :040:LOADN          v4 = 0
+[004] :040:GETUPVAL       v6 = u_v7
+[005] :040:MINUS          v5 = -v6
+[008] :040:GETIMPORT      v2 = Vector3.new
+[009] :040:CALL           v2 = v2(v3, v4, v5)
+[012] :040:CALL           v0:AddToPlayerMovement(v2)
+[014] :041:GETIMPORT      v1 = Enum.UserInputState.End
+[016] :041:JUMPIFEQ       if p2 == v1 then -- goto #19
+[017] :041:GETUPVAL       v1 = u_v12
+[018] :041:JUMPIFNOT      if v1 then -- goto #20
+end
+[019] :041:LOADN          v0 = 0
+end
+[020] :041:JUMP           -- jump to #21
+[021] :041:LOADN          v0 = -1
+[022] :041:SETUPVAL       u_v7 = v0
+[023] :042:GETUPVAL       v0 = u_v4
+[024] :042:LOADN          v3 = 0
+[025] :042:LOADN          v4 = 0
+[026] :042:GETUPVAL       v5 = u_v7
+[029] :042:GETIMPORT      v2 = Vector3.new
+[030] :042:CALL           v2 = v2(v3, v4, v5)
+[033] :042:CALL           v0:AddToPlayerMovement(v2)
+[035] :043:GETIMPORT      v2 = Enum.UserInputState.End
+[037] :043:JUMPIFEQ       if p2 == v2 then -- goto #39
+[038] :043:LOADB          v1 = false +1
+end
+[039] :043:LOADB          v1 = true
+[040] :043:NOT            v0 = not v1
+[041] :043:SETUPVAL       u_v11 = v0
+[043] :044:GETIMPORT      v0 = Enum.UserInputState.End
+[045] :044:JUMPIFNOTEQ    if p2 ~= v0 then -- goto #61
+[046] :044:GETUPVAL       v0 = u_v12
+[047] :044:JUMPIFNOT      if v0 then -- goto #60
+[048] :045:LOADN          v0 = 1
+[049] :045:SETUPVAL       u_v7 = v0
+[050] :046:GETUPVAL       v0 = u_v4
+[051] :046:LOADN          v3 = 0
+[052] :046:LOADN          v4 = 0
+[053] :046:GETUPVAL       v5 = u_v7
+[056] :046:GETIMPORT      v2 = Vector3.new
+[057] :046:CALL           v2 = v2(v3, v4, v5)
+[060] :046:CALL           v0:AddToPlayerMovement(v2)
+end
+[061] :048:RETURN         return
+end
+v15 = onThrottleAccel
+[052] :050:NEWCLOSURE     
+local function onThrottleDeccel(p4, p5, p6)
+-- proto pool id: 1
+-- num upvalues: 4
+-- num inner protos: 0
+-- size instructions: 61
+-- size constants: 8
+-- lineinfo gap: 24
+-- max stack size: 10
+-- is typed: false
+[001] :051:GETUPVAL       v0 = u_v4
+[002] :051:LOADN          v3 = 0
+[003] :051:LOADN          v4 = 0
+[004] :051:GETUPVAL       v6 = u_v7
+[005] :051:MINUS          v5 = -v6
+[008] :051:GETIMPORT      v2 = Vector3.new
+[009] :051:CALL           v2 = v2(v3, v4, v5)
+[012] :051:CALL           v0:AddToPlayerMovement(v2)
+[014] :052:GETIMPORT      v1 = Enum.UserInputState.End
+[016] :052:JUMPIFEQ       if p5 == v1 then -- goto #19
+[017] :052:GETUPVAL       v1 = u_v11
+[018] :052:JUMPIFNOT      if v1 then -- goto #20
+end
+[019] :052:LOADN          v0 = 0
+end
+[020] :052:JUMP           -- jump to #21
+[021] :052:LOADN          v0 = 1
+[022] :052:SETUPVAL       u_v7 = v0
+[023] :053:GETUPVAL       v0 = u_v4
+[024] :053:LOADN          v3 = 0
+[025] :053:LOADN          v4 = 0
+[026] :053:GETUPVAL       v5 = u_v7
+[029] :053:GETIMPORT      v2 = Vector3.new
+[030] :053:CALL           v2 = v2(v3, v4, v5)
+[033] :053:CALL           v0:AddToPlayerMovement(v2)
+[035] :054:GETIMPORT      v2 = Enum.UserInputState.End
+[037] :054:JUMPIFEQ       if p5 == v2 then -- goto #39
+[038] :054:LOADB          v1 = false +1
+end
+[039] :054:LOADB          v1 = true
+[040] :054:NOT            v0 = not v1
+[041] :054:SETUPVAL       u_v12 = v0
+[043] :055:GETIMPORT      v0 = Enum.UserInputState.End
+[045] :055:JUMPIFNOTEQ    if p5 ~= v0 then -- goto #61
+[046] :055:GETUPVAL       v0 = u_v11
+[047] :055:JUMPIFNOT      if v0 then -- goto #60
+[048] :056:LOADN          v0 = -1
+[049] :056:SETUPVAL       u_v7 = v0
+[050] :057:GETUPVAL       v0 = u_v4
+[051] :057:LOADN          v3 = 0
+[052] :057:LOADN          v4 = 0
+[053] :057:GETUPVAL       v5 = u_v7
+[056] :057:GETIMPORT      v2 = Vector3.new
+[057] :057:CALL           v2 = v2(v3, v4, v5)
+[060] :057:CALL           v0:AddToPlayerMovement(v2)
+end
+[061] :059:RETURN         return
+end
+v16 = onThrottleDeccel
+[057] :061:NEWCLOSURE     
+local function onSteerRight(p7, p8, p9)
+-- proto pool id: 2
+-- num upvalues: 4
+-- num inner protos: 0
+-- size instructions: 61
+-- size constants: 8
+-- lineinfo gap: 24
+-- max stack size: 9
+-- is typed: false
+[001] :062:GETUPVAL       v0 = u_v4
+[002] :062:GETUPVAL       v4 = u_v8
+[003] :062:MINUS          v3 = -v4
+[004] :062:LOADN          v4 = 0
+[005] :062:LOADN          v5 = 0
+[008] :062:GETIMPORT      v2 = Vector3.new
+[009] :062:CALL           v2 = v2(v3, v4, v5)
+[012] :062:CALL           v0:AddToPlayerMovement(v2)
+[014] :063:GETIMPORT      v1 = Enum.UserInputState.End
+[016] :063:JUMPIFEQ       if p8 == v1 then -- goto #19
+[017] :063:GETUPVAL       v1 = u_v14
+[018] :063:JUMPIFNOT      if v1 then -- goto #20
+end
+[019] :063:LOADN          v0 = 0
+end
+[020] :063:JUMP           -- jump to #21
+[021] :063:LOADN          v0 = 1
+[022] :063:SETUPVAL       u_v8 = v0
+[023] :064:GETUPVAL       v0 = u_v4
+[024] :064:GETUPVAL       v3 = u_v8
+[025] :064:LOADN          v4 = 0
+[026] :064:LOADN          v5 = 0
+[029] :064:GETIMPORT      v2 = Vector3.new
+[030] :064:CALL           v2 = v2(v3, v4, v5)
+[033] :064:CALL           v0:AddToPlayerMovement(v2)
+[035] :065:GETIMPORT      v2 = Enum.UserInputState.End
+[037] :065:JUMPIFEQ       if p8 == v2 then -- goto #39
+[038] :065:LOADB          v1 = false +1
+end
+[039] :065:LOADB          v1 = true
+[040] :065:NOT            v0 = not v1
+[041] :065:SETUPVAL       u_v13 = v0
+[043] :066:GETIMPORT      v0 = Enum.UserInputState.End
+[045] :066:JUMPIFNOTEQ    if p8 ~= v0 then -- goto #61
+[046] :066:GETUPVAL       v0 = u_v14
+[047] :066:JUMPIFNOT      if v0 then -- goto #60
+[048] :067:LOADN          v0 = -1
+[049] :067:SETUPVAL       u_v8 = v0
+[050] :068:GETUPVAL       v0 = u_v4
+[051] :068:GETUPVAL       v3 = u_v8
+[052] :068:LOADN          v4 = 0
+[053] :068:LOADN          v5 = 0
+[056] :068:GETIMPORT      v2 = Vector3.new
+[057] :068:CALL           v2 = v2(v3, v4, v5)
+[060] :068:CALL           v0:AddToPlayerMovement(v2)
+end
+[061] :070:RETURN         return
+end
+v17 = onSteerRight
+[062] :072:NEWCLOSURE     
+local function onSteerLeft(p10, p11, p12)
+-- proto pool id: 3
+-- num upvalues: 4
+-- num inner protos: 0
+-- size instructions: 61
+-- size constants: 8
+-- lineinfo gap: 24
+-- max stack size: 9
+-- is typed: false
+[001] :073:GETUPVAL       v0 = u_v4
+[002] :073:GETUPVAL       v4 = u_v8
+[003] :073:MINUS          v3 = -v4
+[004] :073:LOADN          v4 = 0
+[005] :073:LOADN          v5 = 0
+[008] :073:GETIMPORT      v2 = Vector3.new
+[009] :073:CALL           v2 = v2(v3, v4, v5)
+[012] :073:CALL           v0:AddToPlayerMovement(v2)
+[014] :074:GETIMPORT      v1 = Enum.UserInputState.End
+[016] :074:JUMPIFEQ       if p11 == v1 then -- goto #19
+[017] :074:GETUPVAL       v1 = u_v13
+[018] :074:JUMPIFNOT      if v1 then -- goto #20
+end
+[019] :074:LOADN          v0 = 0
+end
+[020] :074:JUMP           -- jump to #21
+[021] :074:LOADN          v0 = -1
+[022] :074:SETUPVAL       u_v8 = v0
+[023] :075:GETUPVAL       v0 = u_v4
+[024] :075:GETUPVAL       v3 = u_v8
+[025] :075:LOADN          v4 = 0
+[026] :075:LOADN          v5 = 0
+[029] :075:GETIMPORT      v2 = Vector3.new
+[030] :075:CALL           v2 = v2(v3, v4, v5)
+[033] :075:CALL           v0:AddToPlayerMovement(v2)
+[035] :076:GETIMPORT      v2 = Enum.UserInputState.End
+[037] :076:JUMPIFEQ       if p11 == v2 then -- goto #39
+[038] :076:LOADB          v1 = false +1
+end
+[039] :076:LOADB          v1 = true
+[040] :076:NOT            v0 = not v1
+[041] :076:SETUPVAL       u_v14 = v0
+[043] :077:GETIMPORT      v0 = Enum.UserInputState.End
+[045] :077:JUMPIFNOTEQ    if p11 ~= v0 then -- goto #61
+[046] :077:GETUPVAL       v0 = u_v13
+[047] :077:JUMPIFNOT      if v0 then -- goto #60
+[048] :078:LOADN          v0 = 1
+[049] :078:SETUPVAL       u_v8 = v0
+[050] :079:GETUPVAL       v0 = u_v4
+[051] :079:GETUPVAL       v3 = u_v8
+[052] :079:LOADN          v4 = 0
+[053] :079:LOADN          v5 = 0
+[056] :079:GETIMPORT      v2 = Vector3.new
+[057] :079:CALL           v2 = v2(v3, v4, v5)
+[060] :079:CALL           v0:AddToPlayerMovement(v2)
+end
+[061] :081:RETURN         return
+end
+v18 = onSteerLeft
+[067] :083:DUPCLOSURE     
+local function getHumanoid()
+-- proto pool id: 4
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 22
+-- size constants: 6
+-- lineinfo gap: 24
+-- max stack size: 9
+-- is typed: false
+[001] :084:GETUPVAL       v0 = u_v5
+[002] :084:JUMPIFNOT      if v0 then -- goto #5
+[003] :084:GETUPVAL       v1 = u_v5
+[005] :084:GETTABLEKS     v0 = v1.Character
+[006] :085:JUMPIFNOT      if v0 then -- goto #21
+[008] :086:GETIMPORT      v1 = pairs
+[011] :086:CALL           ... = v2:GetChildren()
+[012] :086:CALL           v1, v2, v3 = v1(...)
+[013] :086:FORGPREP_NEXT  for v4, v5 in pairs(v2) do -- could be doing next, t
+[014] :087:LOADK          v8 = "Humanoid"
+[017] :087:CALL           v6 = v6:IsA(v8)
+[018] :087:JUMPIFNOT      if v6 then -- goto #19
+end
+[019] :088:RETURN         return v5
+[021] :086:FORGLOOP       end -- iterate + jump to #14
+[022] :092:RETURN         return
+end
+v19 = getHumanoid
+[069] :094:DUPCLOSURE     
+local function getClosestFittingValue(p13)
+-- proto pool id: 5
+-- num upvalues: 0
+-- num inner protos: 0
+-- size instructions: 12
+-- size constants: 2
+-- lineinfo gap: 24
+-- max stack size: 2
+-- is typed: false
+[001] :095:LOADK          v0 = 0.5
+[003] :095:JUMPIFNOTLT    if v0 < p13 then -- goto #6
+[004] :096:LOADN          v0 = 1
+[005] :096:RETURN         return v0
+end
+[006] :097:LOADK          v0 = -0.5
+[008] :097:JUMPIFNOTLT    if p13 < v0 then -- goto #11
+[009] :098:LOADN          v0 = -1
+[010] :098:RETURN         return v0
+end
+[011] :100:LOADN          v0 = 0
+[012] :100:RETURN         return v0
+end
+v20 = getClosestFittingValue
+[070] :103:NEWCLOSURE     
+local function onRenderStepped()
+-- proto pool id: 7
+-- num upvalues: 3
+-- num inner protos: 1
+-- size instructions: 70
+-- size constants: 18
+-- lineinfo gap: 24
+-- max stack size: 6
+-- is typed: false
+[001] :104:GETUPVAL       v0 = u_v6
+[002] :104:JUMPIFNOT      if v0 then -- goto #69
+[003] :105:GETUPVAL       v0 = u_v4
+[006] :105:CALL           v0 = v0:GetMoveVector()
+[007] :106:LOADB          v1 = false
+[009] :107:GETIMPORT      v2 = pcall
+[010] :107:NEWCLOSURE     v3 = function()
+-- proto pool id: 6
+-- num upvalues: 3
+-- num inner protos: 0
+-- size instructions: 33
+-- size constants: 13
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[002] :108:GETIMPORT      v0 = game
+[003] :108:LOADK          v2 = "UserInputService"
+[006] :108:CALL           v0 = v0:GetService(v2)
+[008] :108:GETIMPORT      v2 = Enum.UserInputType.Gamepad1
+[011] :108:CALL           v0 = v0:GetGamepadConnected(v2)
+[012] :108:JUMPIFNOT      if v0 then -- goto #19
+[013] :108:JUMP           -- jump to #19
+[014] :109:GETUPVAL       v0 = u_v6
+[015] :109:GETUPVAL       v2 = u_v7
+[016] :109:MINUS          v1 = -v2
+[018] :109:SETTABLEKS     v0.ThrottleFloat = v1
+end
+[019] :109:JUMP           -- jump to #26
+[020] :111:GETUPVAL       v0 = u_v6
+[021] :111:GETUPVAL       v3 = u_v0
+[023] :111:GETTABLEKS     v2 = v3.z
+[024] :111:MINUS          v1 = -v2
+[026] :111:SETTABLEKS     v0.ThrottleFloat = v1
+[027] :113:GETUPVAL       v0 = u_v6
+[028] :113:GETUPVAL       v2 = u_v0
+[030] :113:GETTABLEKS     v1 = v2.x
+[032] :113:SETTABLEKS     v0.SteerFloat = v1
+[033] :114:RETURN         return
+end
+[014] :107:CALL           v2 = v2(v3)
+[015] :107:MOVE           v1 = v2
+[017] :116:JUMPXEQKB      if v1 == false then -- goto #70
+[019] :117:GETIMPORT      v2 = game
+[020] :117:LOADK          v4 = "UserInputService"
+[023] :117:CALL           v2 = v2:GetService(v4)
+[025] :117:GETIMPORT      v4 = Enum.UserInputType.Gamepad1
+[028] :117:CALL           v2 = v2:GetGamepadConnected(v4)
+[029] :117:JUMPIFNOT      if v2 then -- goto #36
+[030] :117:JUMP           -- jump to #36
+[031] :118:GETUPVAL       v2 = u_v6
+[032] :118:GETUPVAL       v4 = u_v7
+[033] :118:MINUS          v3 = -v4
+[035] :118:SETTABLEKS     v2.Throttle = v3
+end
+[036] :118:JUMP           -- jump to #53
+[037] :120:GETUPVAL       v2 = u_v6
+[039] :120:GETTABLEKS     v5 = v0.z
+[040] :120:MINUS          v4 = -v5
+[041] :095:LOADK          v5 = 0.5
+[043] :095:JUMPIFNOTLT    if v5 < v4 then -- goto #46
+[044] :096:LOADN          v3 = 1
+[045] :096:JUMP           -- jump to #51
+end
+[046] :097:LOADK          v5 = -0.5
+[048] :097:JUMPIFNOTLT    if v4 < v5 then -- goto #51
+[049] :098:LOADN          v3 = -1
+[050] :098:JUMP           -- jump to #51
+end
+[051] :100:LOADN          v3 = 0
+[053] :120:SETTABLEKS     v2.Throttle = v3
+[054] :122:GETUPVAL       v2 = u_v6
+[056] :122:GETTABLEKS     v4 = v0.x
+[057] :095:LOADK          v5 = 0.5
+[059] :095:JUMPIFNOTLT    if v5 < v4 then -- goto #62
+[060] :096:LOADN          v3 = 1
+[061] :096:JUMP           -- jump to #67
+end
+[062] :097:LOADK          v5 = -0.5
+[064] :097:JUMPIFNOTLT    if v4 < v5 then -- goto #67
+[065] :098:LOADN          v3 = -1
+[066] :098:JUMP           -- jump to #67
+end
+[067] :100:LOADN          v3 = 0
+[069] :122:SETTABLEKS     v2.Steer = v3
+end
+[070] :125:RETURN         return
+end
+v21 = onRenderStepped
+[074] :127:NEWCLOSURE     
+local function onSeated(p14, p15)
+-- proto pool id: 10
+-- num upvalues: 12
+-- num inner protos: 2
+-- size instructions: 117
+-- size constants: 29
+-- lineinfo gap: 24
+-- max stack size: 9
+-- is typed: false
+[001] :128:JUMPIFNOT      if p14 then -- goto #63
+[002] :129:JUMPIFNOT      if p15 then -- goto #116
+[003] :129:LOADK          v2 = "VehicleSeat"
+[006] :129:CALL           v0 = v0:IsA(v2)
+[007] :129:JUMPIFNOT      if v0 then -- goto #116
+[008] :130:SETUPVAL       u_v6 = p15
+[009] :132:GETUPVAL       v0 = u_v1
+[010] :132:LOADK          v2 = "throttleAccel"
+[011] :132:GETUPVAL       v3 = u_v15
+[012] :132:LOADB          v4 = false
+[014] :132:GETIMPORT      v5 = Enum.KeyCode.ButtonR2
+[017] :132:CALL           v0:BindAction(v2, v3, v4, v5)
+[018] :133:GETUPVAL       v0 = u_v1
+[019] :133:LOADK          v2 = "throttleDeccel"
+[020] :133:GETUPVAL       v3 = u_v16
+[021] :133:LOADB          v4 = false
+[023] :133:GETIMPORT      v5 = Enum.KeyCode.ButtonL2
+[026] :133:CALL           v0:BindAction(v2, v3, v4, v5)
+[027] :135:GETUPVAL       v0 = u_v1
+[028] :135:LOADK          v2 = "arrowSteerRight"
+[029] :135:GETUPVAL       v3 = u_v17
+[030] :135:LOADB          v4 = false
+[032] :135:GETIMPORT      v5 = Enum.KeyCode.Right
+[035] :135:CALL           v0:BindAction(v2, v3, v4, v5)
+[036] :136:GETUPVAL       v0 = u_v1
+[037] :136:LOADK          v2 = "arrowSteerLeft"
+[038] :136:GETUPVAL       v3 = u_v18
+[039] :136:LOADB          v4 = false
+[041] :136:GETIMPORT      v5 = Enum.KeyCode.Left
+[044] :136:CALL           v0:BindAction(v2, v3, v4, v5)
+[046] :137:GETIMPORT      v0 = pcall
+[047] :137:DUPCLOSURE     v1 = function()
+-- proto pool id: 8
+-- num upvalues: 2
+-- num inner protos: 0
+-- size instructions: 11
+-- size constants: 7
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[001] :137:GETUPVAL       v0 = u_v3
+[002] :137:LOADK          v2 = "VehicleControlStep"
+[004] :137:GETIMPORT      v4 = Enum.RenderPriority.Input
+[006] :137:GETTABLEKS     v3 = v4.Value
+[007] :137:GETUPVAL       v4 = u_v21
+[010] :137:CALL           v0:BindToRenderStep(v2, v3, v4)
+[011] :137:RETURN         return
+end
+[050] :137:CALL           v0 = v0(v1)
+[051] :139:JUMPIF         if not v0 then -- goto #116
+[052] :140:GETUPVAL       v1 = u_v10
+[053] :140:JUMPIFNOT      if v1 then -- goto #54
+end
+[054] :140:RETURN         return
+[055] :141:GETUPVAL       v2 = u_v3
+[057] :141:GETTABLEKS     v1 = v2.RenderStepped
+[058] :141:GETUPVAL       v3 = u_v21
+[061] :141:CALL           v1 = v1:connect(v3)
+[062] :141:SETUPVAL       u_v10 = v1
+end
+[063] :141:RETURN         return
+[064] :145:LOADNIL        v0 = nil
+[065] :145:SETUPVAL       u_v6 = v0
+[066] :147:GETUPVAL       v0 = u_v1
+[067] :147:LOADK          v2 = "throttleAccel"
+[070] :147:CALL           v0:UnbindAction(v2)
+[071] :148:GETUPVAL       v0 = u_v1
+[072] :148:LOADK          v2 = "throttleDeccel"
+[075] :148:CALL           v0:UnbindAction(v2)
+[076] :150:GETUPVAL       v0 = u_v1
+[077] :150:LOADK          v2 = "arrowSteerRight"
+[080] :150:CALL           v0:UnbindAction(v2)
+[081] :151:GETUPVAL       v0 = u_v1
+[082] :151:LOADK          v2 = "arrowSteerLeft"
+[085] :151:CALL           v0:UnbindAction(v2)
+[086] :152:GETUPVAL       v0 = u_v4
+[087] :152:GETUPVAL       v4 = u_v8
+[088] :152:MINUS          v3 = -v4
+[089] :152:LOADN          v4 = 0
+[090] :152:GETUPVAL       v6 = u_v7
+[091] :152:MINUS          v5 = -v6
+[094] :152:GETIMPORT      v2 = Vector3.new
+[095] :152:CALL           v2 = v2(v3, v4, v5)
+[098] :152:CALL           v0:AddToPlayerMovement(v2)
+[099] :153:LOADN          v0 = 0
+[100] :153:SETUPVAL       u_v7 = v0
+[101] :154:LOADN          v0 = 0
+[102] :154:SETUPVAL       u_v8 = v0
+[104] :155:GETIMPORT      v0 = pcall
+[105] :155:DUPCLOSURE     v1 = function()
+-- proto pool id: 9
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 6
+-- size constants: 2
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :155:GETUPVAL       v0 = u_v3
+[002] :155:LOADK          v2 = "VehicleControlStep"
+[005] :155:CALL           v0:UnbindFromRenderStep(v2)
+[006] :155:RETURN         return
+end
+[107] :155:CALL           v0 = v0(v1)
+[108] :156:JUMPIF         if not v0 then -- goto #116
+[109] :156:GETUPVAL       v1 = u_v10
+[110] :156:JUMPIFNOT      if v1 then -- goto #116
+[111] :157:GETUPVAL       v1 = u_v10
+[114] :157:CALL           v1:disconnect()
+[115] :158:LOADNIL        v1 = nil
+end
+end
+end
+end
+end
+[116] :158:SETUPVAL       u_v10 = v1
+[117] :161:RETURN         return
+end
+v22 = onSeated
+[087] :163:NEWCLOSURE     
+local function CharacterAdded(p16)
+-- proto pool id: 11
+-- num upvalues: 3
+-- num inner protos: 0
+-- size instructions: 26
+-- size constants: 5
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[001] :164:GETUPVAL       v0 = u_v19
+[002] :164:CALL           v0 = v0()
+[003] :165:JUMPIF         if not v0 then -- goto #10
+[005] :166:GETIMPORT      v1 = wait
+[006] :166:CALL           v1()
+[007] :167:GETUPVAL       v1 = u_v19
+[008] :167:CALL           v1 = v1()
+[009] :167:MOVE           v0 = v1
+end
+[010] :165:JUMPBACK       -- jump back to #3
+[011] :170:GETUPVAL       v1 = u_v9
+[012] :170:JUMPIFNOT      if v1 then -- goto #18
+[013] :171:GETUPVAL       v1 = u_v9
+[016] :171:CALL           v1:disconnect()
+[017] :172:LOADNIL        v1 = nil
+end
+[018] :172:SETUPVAL       u_v9 = v1
+[020] :174:GETTABLEKS     v1 = v0.Seated
+[021] :174:GETUPVAL       v3 = u_v22
+[024] :174:CALL           v1 = v1:connect(v3)
+[025] :174:SETUPVAL       u_v9 = v1
+[026] :175:RETURN         return
+end
+v23 = CharacterAdded
+[092] :177:GETTABLEKS     v24 = v5.Character
+[093] :177:JUMPIFNOT      if v24 then -- goto #97
+[094] :178:MOVE           v24 = v23
+[096] :178:GETTABLEKS     v25 = v5.Character
+end
+[097] :178:CALL           v24(v25)
+[099] :180:GETTABLEKS     v24 = v5.CharacterAdded
+[100] :180:MOVE           v26 = v23
+[103] :180:CALL           v24:connect(v26)
+[105] :182:RETURN         return v0

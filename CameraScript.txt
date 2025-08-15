@@ -1,0 +1,865 @@
+-- Decompiled with the Synapse X Luau decompiler.
+-- USED GLOBALS: script.
+[003] :003:GETIMPORT      v0 = game
+[004] :003:LOADK          v2 = "RunService"
+[007] :003:CALL           v0 = v0:GetService(v2)
+[009] :004:GETIMPORT      v1 = game
+[010] :004:LOADK          v3 = "UserInputService"
+[013] :004:CALL           v1 = v1:GetService(v3)
+[015] :005:GETIMPORT      v2 = game
+[016] :005:LOADK          v4 = "Players"
+[019] :005:CALL           v2 = v2:GetService(v4)
+[021] :006:GETIMPORT      v3 = game
+[022] :006:LOADK          v5 = "VRService"
+[025] :006:CALL           v3 = v3:GetService(v5)
+[027] :007:GETIMPORT      v4 = game
+[028] :007:LOADK          v6 = "StarterPlayer"
+[031] :007:CALL           v4 = v4:GetService(v6)
+[033] :010:GETIMPORT      v5 = script
+[034] :010:LOADK          v7 = "RootCamera"
+[037] :010:CALL           v5 = v5:WaitForChild(v7)
+[039] :012:GETIMPORT      v6 = require
+[040] :012:LOADK          v9 = "AttachCamera"
+[043] :012:CALL           ... = v7:WaitForChild(v9)
+[044] :012:CALL           v6 = v6(...)
+[045] :012:CALL           v6 = v6()
+[047] :013:GETIMPORT      v7 = require
+[048] :013:LOADK          v10 = "FixedCamera"
+[051] :013:CALL           ... = v8:WaitForChild(v10)
+[052] :013:CALL           v7 = v7(...)
+[053] :013:CALL           v7 = v7()
+[055] :014:GETIMPORT      v8 = require
+[056] :014:LOADK          v11 = "ScriptableCamera"
+[059] :014:CALL           ... = v9:WaitForChild(v11)
+[060] :014:CALL           v8 = v8(...)
+[061] :014:CALL           v8 = v8()
+[063] :015:GETIMPORT      v9 = require
+[064] :015:LOADK          v12 = "TrackCamera"
+[067] :015:CALL           ... = v10:WaitForChild(v12)
+[068] :015:CALL           v9 = v9(...)
+[069] :015:CALL           v9 = v9()
+[071] :016:GETIMPORT      v10 = require
+[072] :016:LOADK          v13 = "WatchCamera"
+[075] :016:CALL           ... = v11:WaitForChild(v13)
+[076] :016:CALL           v10 = v10(...)
+[077] :016:CALL           v10 = v10()
+[079] :018:GETIMPORT      v11 = require
+[080] :018:LOADK          v14 = "OrbitalCamera"
+[083] :018:CALL           ... = v12:WaitForChild(v14)
+[084] :018:CALL           v11 = v11(...)
+[085] :018:CALL           v11 = v11()
+[087] :019:GETIMPORT      v12 = require
+[088] :019:LOADK          v15 = "ClassicCamera"
+[091] :019:CALL           ... = v13:WaitForChild(v15)
+[092] :019:CALL           v12 = v12(...)
+[093] :019:CALL           v12 = v12()
+[095] :020:GETIMPORT      v13 = require
+[096] :020:LOADK          v16 = "FollowCamera"
+[099] :020:CALL           ... = v14:WaitForChild(v16)
+[100] :020:CALL           v13 = v13(...)
+[101] :020:CALL           v13 = v13()
+[103] :021:GETIMPORT      v14 = require
+[105] :021:GETIMPORT      v15 = script
+[106] :021:LOADK          v17 = "PopperCam"
+[109] :021:CALL           ... = v15:WaitForChild(v17)
+[110] :021:CALL           v14 = v14(...)
+[112] :022:GETIMPORT      v15 = require
+[114] :022:GETIMPORT      v16 = script
+[115] :022:LOADK          v18 = "Invisicam"
+[118] :022:CALL           ... = v16:WaitForChild(v18)
+[119] :022:CALL           v15 = v15(...)
+[121] :023:GETIMPORT      v16 = require
+[123] :023:GETIMPORT      v17 = script
+[124] :023:LOADK          v19 = "TransparencyController"
+[127] :023:CALL           ... = v17:WaitForChild(v19)
+[128] :023:CALL           v16 = v16(...)
+[129] :023:CALL           v16 = v16()
+[131] :025:GETIMPORT      v17 = require
+[132] :025:LOADK          v20 = "VRCamera"
+[135] :025:CALL           ... = v18:WaitForChild(v20)
+[136] :025:CALL           v17 = v17(...)
+[137] :025:CALL           v17 = v17()
+[139] :027:GETIMPORT      v19 = UserSettings
+[140] :027:CALL           v19 = v19()
+[142] :027:GETTABLEKS     v18 = v19.GameSettings
+[144] :032:GETTABLEKS     v19 = v2.LocalPlayer
+[145] :032:LOADK          v21 = "PlayerScripts"
+[148] :032:CALL           v19 = v19:WaitForChild(v21)
+[150] :033:GETIMPORT      v20 = pcall
+[151] :033:DUPCLOSURE     v21 = function()
+-- proto pool id: 0
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 7
+-- size constants: 5
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :033:GETUPVAL       v0 = u_v19
+[003] :033:GETIMPORT      v2 = Enum.TouchCameraMovementMode.Default
+[006] :033:CALL           v0:RegisterTouchCameraMovementMode(v2)
+[007] :033:RETURN         return
+end
+[153] :033:CALL           v20 = v20(v21)
+[154] :035:JUMPIFNOT      if v20 then -- goto #179
+[156] :036:GETIMPORT      v23 = Enum.TouchCameraMovementMode.Follow
+[159] :036:CALL           v21:RegisterTouchCameraMovementMode(v23)
+[161] :037:GETIMPORT      v23 = Enum.TouchCameraMovementMode.Classic
+[164] :037:CALL           v21:RegisterTouchCameraMovementMode(v23)
+[166] :039:GETIMPORT      v23 = Enum.ComputerCameraMovementMode.Default
+[169] :039:CALL           v21:RegisterComputerCameraMovementMode(v23)
+[171] :040:GETIMPORT      v23 = Enum.ComputerCameraMovementMode.Follow
+[174] :040:CALL           v21:RegisterComputerCameraMovementMode(v23)
+[176] :041:GETIMPORT      v23 = Enum.ComputerCameraMovementMode.Classic
+[179] :041:CALL           v21:RegisterComputerCameraMovementMode(v23)
+[181] :046:NEWTABLE       v19 = {}
+[183] :047:GETIMPORT      v20 = Enum.CameraType.Attach
+[184] :047:SETTABLE       v19[v20] = v6
+[186] :048:GETIMPORT      v20 = Enum.CameraType.Fixed
+[187] :048:SETTABLE       v19[v20] = v7
+[189] :049:GETIMPORT      v20 = Enum.CameraType.Scriptable
+[190] :049:SETTABLE       v19[v20] = v8
+[192] :050:GETIMPORT      v20 = Enum.CameraType.Track
+[193] :050:SETTABLE       v19[v20] = v9
+[195] :051:GETIMPORT      v20 = Enum.CameraType.Watch
+[196] :051:SETTABLE       v19[v20] = v10
+[198] :052:GETIMPORT      v20 = Enum.CameraType.Follow
+[199] :052:SETTABLE       v19[v20] = v13
+[201] :053:GETIMPORT      v20 = Enum.CameraType.Orbital
+[202] :053:SETTABLE       v19[v20] = v11
+[203] :056:LOADNIL        v20 = nil
+[204] :057:LOADNIL        v21 = nil
+[205] :059:LOADNIL        v22 = nil
+[206] :060:LOADNIL        v23 = nil
+[207] :063:LOADNIL        v24 = nil
+[208] :064:LOADB          v25 = false
+[209] :066:DUPCLOSURE     
+local function IsTouch()
+-- proto pool id: 1
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 4
+-- size constants: 1
+-- lineinfo gap: 24
+-- max stack size: 2
+-- is typed: false
+[001] :067:GETUPVAL       v1 = u_v1
+[003] :067:GETTABLEKS     v0 = v1.TouchEnabled
+[004] :067:RETURN         return v0
+end
+v26 = IsTouch
+[211] :070:NEWCLOSURE     
+local function isClickToMoveOn()
+-- proto pool id: 2
+-- num upvalues: 5
+-- num inner protos: 0
+-- size instructions: 60
+-- size constants: 18
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :071:GETUPVAL       v1 = u_v2
+[003] :071:GETTABLEKS     v0 = v1.LocalPlayer
+[004] :072:JUMPIFNOT      if v0 then -- goto #58
+[005] :073:GETUPVAL       v1 = u_v25
+[006] :073:JUMPIFNOT      if v1 then -- goto #11
+[007] :073:GETUPVAL       v1 = u_v24
+[009] :073:GETIMPORT      v2 = Enum.UserInputType.Touch
+[011] :073:JUMPIFEQ       if v1 == v2 then -- goto #16
+[012] :067:GETUPVAL       v2 = u_v1
+[014] :067:GETTABLEKS     v1 = v2.TouchEnabled
+[015] :067:JUMPIFNOT      if v1 then -- goto #37
+end
+[017] :075:GETTABLEKS     v1 = v0.DevTouchMovementMode
+[019] :075:GETIMPORT      v2 = Enum.DevTouchMovementMode.ClickToMove
+[021] :075:JUMPIFEQ       if v1 == v2 then -- goto #35
+[023] :076:GETTABLEKS     v1 = v0.DevTouchMovementMode
+[025] :076:GETIMPORT      v2 = Enum.DevTouchMovementMode.UserChoice
+[027] :076:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #59
+[028] :076:GETUPVAL       v2 = u_v18
+[030] :076:GETTABLEKS     v1 = v2.TouchMovementMode
+[032] :076:GETIMPORT      v2 = Enum.TouchMovementMode.ClickToMove
+[034] :076:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #59
+end
+[035] :077:LOADB          v1 = true
+[036] :077:RETURN         return v1
+end
+[037] :077:JUMP           -- jump to #58
+[039] :081:GETTABLEKS     v1 = v0.DevComputerMovementMode
+[041] :081:GETIMPORT      v2 = Enum.DevComputerMovementMode.ClickToMove
+[043] :081:JUMPIFEQ       if v1 == v2 then -- goto #57
+[045] :082:GETTABLEKS     v1 = v0.DevComputerMovementMode
+[047] :082:GETIMPORT      v2 = Enum.DevComputerMovementMode.UserChoice
+[049] :082:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #59
+[050] :082:GETUPVAL       v2 = u_v18
+[052] :082:GETTABLEKS     v1 = v2.ComputerMovementMode
+[054] :082:GETIMPORT      v2 = Enum.ComputerMovementMode.ClickToMove
+[056] :082:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #59
+end
+[057] :083:LOADB          v1 = true
+end
+[058] :083:RETURN         return v1
+end
+end
+end
+end
+[059] :087:LOADB          v1 = false
+[060] :087:RETURN         return v1
+end
+v27 = isClickToMoveOn
+[217] :090:NEWCLOSURE     
+local function getCurrentCameraMode()
+-- proto pool id: 3
+-- num upvalues: 5
+-- num inner protos: 0
+-- size instructions: 68
+-- size constants: 23
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :091:GETUPVAL       v1 = u_v2
+[003] :091:GETTABLEKS     v0 = v1.LocalPlayer
+[004] :092:JUMPIFNOT      if v0 then -- goto #67
+[005] :093:GETUPVAL       v1 = u_v25
+[006] :093:JUMPIFNOT      if v1 then -- goto #11
+[007] :093:GETUPVAL       v1 = u_v24
+[009] :093:GETIMPORT      v2 = Enum.UserInputType.Touch
+[011] :093:JUMPIFEQ       if v1 == v2 then -- goto #16
+[012] :067:GETUPVAL       v2 = u_v1
+[014] :067:GETTABLEKS     v1 = v2.TouchEnabled
+[015] :067:JUMPIFNOT      if v1 then -- goto #41
+end
+[017] :095:GETTABLEKS     v1 = v0.DevTouchCameraMode
+[019] :095:GETIMPORT      v2 = Enum.DevTouchCameraMovementMode.UserChoice
+[021] :095:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #37
+[022] :096:GETUPVAL       v2 = u_v18
+[024] :096:GETTABLEKS     v1 = v2.TouchCameraMovementMode
+[026] :097:GETIMPORT      v2 = Enum.TouchCameraMovementMode.Default
+[028] :097:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #34
+[030] :098:GETIMPORT      v3 = Enum.TouchCameraMovementMode.Follow
+[032] :098:GETTABLEKS     v2 = v3.Name
+[033] :098:RETURN         return v2
+end
+[035] :100:GETTABLEKS     v2 = v1.Name
+[036] :100:RETURN         return v2
+end
+[038] :102:GETTABLEKS     v2 = v0.DevTouchCameraMode
+[040] :102:GETTABLEKS     v1 = v2.Name
+end
+[041] :102:RETURN         return v1
+[043] :106:GETTABLEKS     v1 = v0.DevComputerCameraMode
+[045] :106:GETIMPORT      v2 = Enum.DevComputerCameraMovementMode.UserChoice
+[047] :106:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #63
+[048] :107:GETUPVAL       v2 = u_v18
+[050] :107:GETTABLEKS     v1 = v2.ComputerCameraMovementMode
+[052] :108:GETIMPORT      v2 = Enum.ComputerCameraMovementMode.Default
+[054] :108:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #60
+[056] :109:GETIMPORT      v3 = Enum.ComputerCameraMovementMode.Classic
+[058] :109:GETTABLEKS     v2 = v3.Name
+[059] :109:RETURN         return v2
+end
+[061] :111:GETTABLEKS     v2 = v1.Name
+[062] :111:RETURN         return v2
+end
+[064] :113:GETTABLEKS     v2 = v0.DevComputerCameraMode
+[066] :113:GETTABLEKS     v1 = v2.Name
+end
+[067] :113:RETURN         return v1
+[068] :117:RETURN         return
+end
+v28 = getCurrentCameraMode
+[223] :119:DUPCLOSURE     
+local function getCameraOcclusionMode()
+-- proto pool id: 4
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 8
+-- size constants: 2
+-- lineinfo gap: 24
+-- max stack size: 2
+-- is typed: false
+[001] :120:GETUPVAL       v1 = u_v2
+[003] :120:GETTABLEKS     v0 = v1.LocalPlayer
+[004] :121:JUMPIFNOT      if v0 then -- goto #7
+[006] :122:GETTABLEKS     v1 = v0.DevCameraOcclusionMode
+end
+[007] :122:RETURN         return v1
+[008] :124:RETURN         return
+end
+v29 = getCameraOcclusionMode
+[225] :126:DUPCLOSURE     
+local function shouldUseOcclusionModule()
+-- proto pool id: 5
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 27
+-- size constants: 9
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[001] :127:GETUPVAL       v1 = u_v2
+[003] :127:GETTABLEKS     v0 = v1.LocalPlayer
+[004] :128:JUMPIFNOT      if v0 then -- goto #25
+[006] :128:GETIMPORT      v3 = game
+[008] :128:GETTABLEKS     v2 = v3.Workspace
+[010] :128:GETTABLEKS     v1 = v2.CurrentCamera
+[011] :128:JUMPIFNOT      if v1 then -- goto #25
+[013] :128:GETIMPORT      v4 = game
+[015] :128:GETTABLEKS     v3 = v4.Workspace
+[017] :128:GETTABLEKS     v2 = v3.CurrentCamera
+[019] :128:GETTABLEKS     v1 = v2.CameraType
+[021] :128:GETIMPORT      v2 = Enum.CameraType.Custom
+[023] :128:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #26
+[024] :129:LOADB          v1 = true
+end
+end
+[025] :129:RETURN         return v1
+end
+[026] :131:LOADB          v1 = false
+[027] :131:RETURN         return v1
+end
+v30 = shouldUseOcclusionModule
+[227] :134:NEWCLOSURE     
+local function Update()
+-- proto pool id: 6
+-- num upvalues: 4
+-- num inner protos: 0
+-- size instructions: 22
+-- size constants: 2
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :135:GETUPVAL       v0 = u_v20
+[002] :135:JUMPIFNOT      if v0 then -- goto #6
+[003] :136:GETUPVAL       v0 = u_v20
+[006] :136:CALL           v0:Update()
+[007] :138:GETUPVAL       v0 = u_v21
+[008] :138:JUMPIFNOT      if v0 then -- goto #17
+[009] :138:GETUPVAL       v1 = u_v3
+[011] :138:GETTABLEKS     v0 = v1.VREnabled
+[012] :138:JUMPIF         if not v0 then -- goto #17
+[013] :139:GETUPVAL       v0 = u_v21
+[014] :139:GETUPVAL       v2 = u_v20
+[017] :139:CALL           v0:Update(v2)
+[018] :141:GETUPVAL       v0 = u_v16
+[021] :141:CALL           v0:Update()
+[022] :142:RETURN         return
+end
+v31 = Update
+[232] :144:NEWCLOSURE     
+local function SetEnabledCamera(p1)
+-- proto pool id: 7
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 19
+-- size constants: 1
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :145:GETUPVAL       v0 = u_v20
+[003] :145:JUMPIFEQ       if v0 == p1 then -- goto #19
+[004] :146:GETUPVAL       v0 = u_v20
+[005] :146:JUMPIFNOT      if v0 then -- goto #10
+[006] :147:GETUPVAL       v0 = u_v20
+[007] :147:LOADB          v2 = false
+[010] :147:CALL           v0:SetEnabled(v2)
+[011] :149:SETUPVAL       u_v20 = p1
+[012] :150:GETUPVAL       v0 = u_v20
+[013] :150:JUMPIFNOT      if v0 then -- goto #18
+[014] :151:GETUPVAL       v0 = u_v20
+[015] :151:LOADB          v2 = true
+[018] :151:CALL           v0:SetEnabled(v2)
+end
+[019] :154:RETURN         return
+end
+v32 = SetEnabledCamera
+[234] :156:NEWCLOSURE     
+local function OnCameraMovementModeChange(p2)
+-- proto pool id: 8
+-- num upvalues: 12
+-- num inner protos: 0
+-- size instructions: 282
+-- size constants: 32
+-- lineinfo gap: 24
+-- max stack size: 7
+-- is typed: false
+[002] :157:GETIMPORT      v1 = Enum.DevComputerMovementMode.ClickToMove
+[004] :157:GETTABLEKS     v0 = v1.Name
+[006] :157:JUMPIFEQ       if p2 == v0 then -- goto #209
+[008] :158:GETIMPORT      v1 = workspace
+[010] :158:GETTABLEKS     v0 = v1.CurrentCamera
+[011] :158:JUMPIFNOT      if v0 then -- goto #17
+[013] :158:GETIMPORT      v2 = workspace
+[015] :158:GETTABLEKS     v1 = v2.CurrentCamera
+[017] :158:GETTABLEKS     v0 = v1.CameraType
+[018] :159:GETUPVAL       v2 = u_v3
+[020] :159:GETTABLEKS     v1 = v2.VREnabled
+[021] :159:JUMPIFNOT      if v1 then -- goto #50
+[023] :159:GETIMPORT      v1 = Enum.CameraType.Scriptable
+[025] :159:JUMPIFEQ       if v0 == v1 then -- goto #51
+[026] :160:GETUPVAL       v1 = u_v17
+[027] :145:GETUPVAL       v2 = u_v20
+[029] :145:JUMPIFEQ       if v2 == v1 then -- goto #45
+[030] :146:GETUPVAL       v2 = u_v20
+[031] :146:JUMPIFNOT      if v2 then -- goto #36
+[032] :147:GETUPVAL       v2 = u_v20
+[033] :147:LOADB          v4 = false
+[036] :147:CALL           v2:SetEnabled(v4)
+[037] :149:SETUPVAL       u_v20 = v1
+[038] :150:GETUPVAL       v2 = u_v20
+[039] :150:JUMPIFNOT      if v2 then -- goto #44
+[040] :151:GETUPVAL       v2 = u_v20
+[041] :151:LOADB          v4 = true
+[044] :151:CALL           v2:SetEnabled(v4)
+end
+[045] :161:GETUPVAL       v1 = u_v16
+[046] :161:LOADB          v3 = false
+[049] :161:CALL           v1:SetEnabled(v3)
+end
+[050] :161:JUMP           -- jump to #208
+end
+[052] :162:GETIMPORT      v1 = Enum.CameraType.Custom
+[054] :162:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #86
+[056] :162:GETIMPORT      v2 = Enum.ComputerCameraMovementMode.Classic
+[058] :162:GETTABLEKS     v1 = v2.Name
+[060] :162:JUMPIFNOTEQ    if p2 ~= v1 then -- goto #86
+[061] :163:GETUPVAL       v1 = u_v12
+[062] :145:GETUPVAL       v2 = u_v20
+[064] :145:JUMPIFEQ       if v2 == v1 then -- goto #80
+[065] :146:GETUPVAL       v2 = u_v20
+[066] :146:JUMPIFNOT      if v2 then -- goto #71
+[067] :147:GETUPVAL       v2 = u_v20
+[068] :147:LOADB          v4 = false
+[071] :147:CALL           v2:SetEnabled(v4)
+[072] :149:SETUPVAL       u_v20 = v1
+[073] :150:GETUPVAL       v2 = u_v20
+[074] :150:JUMPIFNOT      if v2 then -- goto #79
+[075] :151:GETUPVAL       v2 = u_v20
+[076] :151:LOADB          v4 = true
+[079] :151:CALL           v2:SetEnabled(v4)
+end
+[080] :164:GETUPVAL       v1 = u_v16
+[081] :164:LOADB          v3 = true
+[084] :164:CALL           v1:SetEnabled(v3)
+[085] :164:JUMP           -- jump to #208
+end
+end
+[087] :165:GETIMPORT      v1 = Enum.CameraType.Custom
+[089] :165:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #121
+[091] :165:GETIMPORT      v2 = Enum.ComputerCameraMovementMode.Follow
+[093] :165:GETTABLEKS     v1 = v2.Name
+[095] :165:JUMPIFNOTEQ    if p2 ~= v1 then -- goto #121
+[096] :166:GETUPVAL       v1 = u_v13
+[097] :145:GETUPVAL       v2 = u_v20
+[099] :145:JUMPIFEQ       if v2 == v1 then -- goto #115
+[100] :146:GETUPVAL       v2 = u_v20
+[101] :146:JUMPIFNOT      if v2 then -- goto #106
+[102] :147:GETUPVAL       v2 = u_v20
+[103] :147:LOADB          v4 = false
+[106] :147:CALL           v2:SetEnabled(v4)
+[107] :149:SETUPVAL       u_v20 = v1
+[108] :150:GETUPVAL       v2 = u_v20
+[109] :150:JUMPIFNOT      if v2 then -- goto #114
+[110] :151:GETUPVAL       v2 = u_v20
+[111] :151:LOADB          v4 = true
+[114] :151:CALL           v2:SetEnabled(v4)
+end
+[115] :167:GETUPVAL       v1 = u_v16
+[116] :167:LOADB          v3 = true
+[119] :167:CALL           v1:SetEnabled(v3)
+[120] :167:JUMP           -- jump to #208
+end
+end
+[122] :168:GETIMPORT      v1 = Enum.CameraType.Custom
+[124] :168:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #156
+[126] :168:GETIMPORT      v2 = Enum.ComputerCameraMovementMode.Orbital
+[128] :168:GETTABLEKS     v1 = v2.Name
+[130] :168:JUMPIFNOTEQ    if p2 ~= v1 then -- goto #156
+[131] :169:GETUPVAL       v1 = u_v11
+[132] :145:GETUPVAL       v2 = u_v20
+[134] :145:JUMPIFEQ       if v2 == v1 then -- goto #150
+[135] :146:GETUPVAL       v2 = u_v20
+[136] :146:JUMPIFNOT      if v2 then -- goto #141
+[137] :147:GETUPVAL       v2 = u_v20
+[138] :147:LOADB          v4 = false
+[141] :147:CALL           v2:SetEnabled(v4)
+[142] :149:SETUPVAL       u_v20 = v1
+[143] :150:GETUPVAL       v2 = u_v20
+[144] :150:JUMPIFNOT      if v2 then -- goto #149
+[145] :151:GETUPVAL       v2 = u_v20
+[146] :151:LOADB          v4 = true
+[149] :151:CALL           v2:SetEnabled(v4)
+end
+[150] :170:GETUPVAL       v1 = u_v16
+[151] :170:LOADB          v3 = true
+[154] :170:CALL           v1:SetEnabled(v3)
+[155] :170:JUMP           -- jump to #208
+end
+end
+[156] :171:GETUPVAL       v2 = u_v19
+[157] :171:GETTABLE       v1 = v2[v0]
+[158] :171:JUMPIFNOT      if v1 then -- goto #184
+[159] :172:GETUPVAL       v2 = u_v19
+[160] :172:GETTABLE       v1 = v2[v0]
+[161] :145:GETUPVAL       v2 = u_v20
+[163] :145:JUMPIFEQ       if v2 == v1 then -- goto #179
+[164] :146:GETUPVAL       v2 = u_v20
+[165] :146:JUMPIFNOT      if v2 then -- goto #170
+[166] :147:GETUPVAL       v2 = u_v20
+[167] :147:LOADB          v4 = false
+[170] :147:CALL           v2:SetEnabled(v4)
+[171] :149:SETUPVAL       u_v20 = v1
+[172] :150:GETUPVAL       v2 = u_v20
+[173] :150:JUMPIFNOT      if v2 then -- goto #178
+[174] :151:GETUPVAL       v2 = u_v20
+[175] :151:LOADB          v4 = true
+[178] :151:CALL           v2:SetEnabled(v4)
+end
+[179] :173:GETUPVAL       v1 = u_v16
+[180] :173:LOADB          v3 = false
+[183] :173:CALL           v1:SetEnabled(v3)
+end
+[184] :173:JUMP           -- jump to #208
+[185] :145:GETUPVAL       v1 = u_v20
+[187] :145:JUMPXEQKNIL    if v1 ~= nil then -- goto #204
+[188] :146:GETUPVAL       v1 = u_v20
+[189] :146:JUMPIFNOT      if v1 then -- goto #194
+[190] :147:GETUPVAL       v1 = u_v20
+[191] :147:LOADB          v3 = false
+[194] :147:CALL           v1:SetEnabled(v3)
+[195] :149:LOADNIL        v1 = nil
+[196] :149:SETUPVAL       u_v20 = v1
+[197] :150:GETUPVAL       v1 = u_v20
+[198] :150:JUMPIFNOT      if v1 then -- goto #203
+[199] :151:GETUPVAL       v1 = u_v20
+[200] :151:LOADB          v3 = true
+[203] :151:CALL           v1:SetEnabled(v3)
+end
+[204] :177:GETUPVAL       v1 = u_v16
+[205] :177:LOADB          v3 = false
+[208] :177:CALL           v1:SetEnabled(v3)
+end
+[209] :127:GETUPVAL       v2 = u_v2
+[211] :127:GETTABLEKS     v1 = v2.LocalPlayer
+[212] :128:JUMPIFNOT      if v1 then -- goto #233
+[214] :128:GETIMPORT      v4 = game
+[216] :128:GETTABLEKS     v3 = v4.Workspace
+[218] :128:GETTABLEKS     v2 = v3.CurrentCamera
+[219] :128:JUMPIFNOT      if v2 then -- goto #233
+[221] :128:GETIMPORT      v5 = game
+[223] :128:GETTABLEKS     v4 = v5.Workspace
+[225] :128:GETTABLEKS     v3 = v4.CurrentCamera
+[227] :128:GETTABLEKS     v2 = v3.CameraType
+[229] :128:GETIMPORT      v3 = Enum.CameraType.Custom
+[231] :128:JUMPIFNOTEQ    if v2 ~= v3 then -- goto #234
+[232] :129:LOADB          v0 = true
+end
+end
+[233] :129:JUMP           -- jump to #234
+end
+[234] :131:LOADB          v0 = false
+[235] :120:GETUPVAL       v3 = u_v2
+[237] :120:GETTABLEKS     v2 = v3.LocalPlayer
+[238] :121:JUMPIFNOT      if v2 then -- goto #241
+[240] :122:GETTABLEKS     v1 = v2.DevCameraOcclusionMode
+end
+[241] :122:JUMP           -- jump to #242
+[242] :122:LOADNIL        v1 = nil
+[243] :183:GETUPVAL       v2 = u_v21
+[244] :183:GETUPVAL       v3 = u_v15
+[246] :183:JUMPIFNOTEQ    if v2 ~= v3 then -- goto #256
+[248] :183:GETIMPORT      v2 = Enum.DevCameraOcclusionMode.Invisicam
+[250] :183:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #252
+[251] :183:JUMPIF         if not v0 then -- goto #255
+end
+[252] :184:GETUPVAL       v2 = u_v15
+[255] :184:CALL           v2:Cleanup()
+end
+[256] :189:JUMPIFNOT      if v0 then -- goto #279
+[258] :190:GETIMPORT      v2 = Enum.DevCameraOcclusionMode.Zoom
+[260] :190:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #270
+[262] :190:GETIMPORT      v3 = Enum.ComputerCameraMovementMode.Orbital
+[264] :190:GETTABLEKS     v2 = v3.Name
+[266] :190:JUMPIFEQ       if p2 == v2 then -- goto #270
+[267] :191:GETUPVAL       v2 = u_v14
+[268] :191:SETUPVAL       u_v21 = v2
+[269] :191:RETURN         return
+end
+end
+[271] :192:GETIMPORT      v2 = Enum.DevCameraOcclusionMode.Invisicam
+[273] :192:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #277
+[274] :193:GETUPVAL       v2 = u_v15
+[275] :193:SETUPVAL       u_v21 = v2
+[276] :193:RETURN         return
+end
+[277] :195:LOADNIL        v2 = nil
+[278] :195:SETUPVAL       u_v21 = v2
+end
+[279] :195:RETURN         return
+[280] :198:LOADNIL        v2 = nil
+[281] :198:SETUPVAL       u_v21 = v2
+[282] :200:RETURN         return
+end
+v33 = OnCameraMovementModeChange
+[247] :202:DUPCLOSURE     
+local function OnCameraTypeChanged(p3)
+-- proto pool id: 9
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 10
+-- size constants: 7
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[002] :203:GETIMPORT      v0 = Enum.CameraType.Scriptable
+[004] :203:JUMPIFNOTEQ    if p3 ~= v0 then -- goto #10
+[005] :204:GETUPVAL       v0 = u_v1
+[007] :204:GETIMPORT      v1 = Enum.MouseBehavior.Default
+[009] :204:SETTABLEKS     v0.MouseBehavior = v1
+end
+[010] :206:RETURN         return
+end
+v34 = OnCameraTypeChanged
+[249] :209:DUPCLOSURE     
+local function OnCameraSubjectChanged(p4)
+-- proto pool id: 10
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 6
+-- size constants: 1
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :210:GETUPVAL       v0 = u_v16
+[002] :210:MOVE           v2 = p4
+[005] :210:CALL           v0:SetSubject(v2)
+[006] :211:RETURN         return
+end
+v35 = OnCameraSubjectChanged
+[251] :213:NEWCLOSURE     
+local function OnNewCamera()
+-- proto pool id: 13
+-- num upvalues: 6
+-- num inner protos: 2
+-- size instructions: 64
+-- size constants: 15
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[001] :214:GETUPVAL       v0 = u_v33
+[002] :214:GETUPVAL       v1 = u_v28
+[003] :214:CALL           ... = v1()
+[004] :214:CALL           v0(...)
+[006] :216:GETIMPORT      v1 = workspace
+[008] :216:GETTABLEKS     v0 = v1.CurrentCamera
+[009] :217:JUMPIFNOT      if v0 then -- goto #63
+[010] :218:GETUPVAL       v1 = u_v22
+[011] :218:JUMPIFNOT      if v1 then -- goto #15
+[012] :219:GETUPVAL       v1 = u_v22
+[015] :219:CALL           v1:disconnect()
+[016] :222:GETUPVAL       v1 = u_v23
+[017] :222:JUMPIFNOT      if v1 then -- goto #21
+[018] :223:GETUPVAL       v1 = u_v23
+[021] :223:CALL           v1:disconnect()
+[022] :226:LOADK          v3 = "CameraSubject"
+[025] :226:CALL           v1 = v1:GetPropertyChangedSignal(v3)
+[026] :226:NEWCLOSURE     v3 = function()
+-- proto pool id: 11
+-- num upvalues: 2
+-- num inner protos: 0
+-- size instructions: 9
+-- size constants: 2
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :227:GETUPVAL       v1 = u_v0
+[003] :227:GETTABLEKS     v0 = v1.CameraSubject
+[004] :210:GETUPVAL       v1 = u_v16
+[005] :210:MOVE           v3 = v0
+[008] :210:CALL           v1:SetSubject(v3)
+[009] :228:RETURN         return
+end
+[031] :226:CALL           v1 = v1:connect(v3)
+[032] :226:SETUPVAL       u_v22 = v1
+[033] :230:LOADK          v3 = "CameraType"
+[036] :230:CALL           v1 = v1:GetPropertyChangedSignal(v3)
+[037] :230:NEWCLOSURE     v3 = function()
+-- proto pool id: 12
+-- num upvalues: 4
+-- num inner protos: 0
+-- size instructions: 17
+-- size constants: 7
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :231:GETUPVAL       v0 = u_v33
+[002] :231:GETUPVAL       v1 = u_v28
+[003] :231:CALL           ... = v1()
+[004] :231:CALL           v0(...)
+[005] :232:GETUPVAL       v1 = u_v0
+[007] :232:GETTABLEKS     v0 = v1.CameraType
+[009] :203:GETIMPORT      v1 = Enum.CameraType.Scriptable
+[011] :203:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #17
+[012] :204:GETUPVAL       v1 = u_v1
+[014] :204:GETIMPORT      v2 = Enum.MouseBehavior.Default
+[016] :204:SETTABLEKS     v1.MouseBehavior = v2
+end
+[017] :233:RETURN         return
+end
+[044] :230:CALL           v1 = v1:connect(v3)
+[045] :230:SETUPVAL       u_v23 = v1
+[047] :235:GETTABLEKS     v1 = v0.CameraSubject
+[048] :210:GETUPVAL       v2 = u_v16
+[049] :210:MOVE           v4 = v1
+[052] :210:CALL           v2:SetSubject(v4)
+[054] :236:GETTABLEKS     v1 = v0.CameraType
+[056] :203:GETIMPORT      v2 = Enum.CameraType.Scriptable
+[058] :203:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #64
+[059] :204:GETUPVAL       v2 = u_v1
+[061] :204:GETIMPORT      v3 = Enum.MouseBehavior.Default
+[063] :204:SETTABLEKS     v2.MouseBehavior = v3
+end
+[064] :238:RETURN         return
+end
+v36 = OnNewCamera
+[258] :497:DUPCLOSURE     
+local function OnPlayerAdded(p5)
+-- proto pool id: 17
+-- num upvalues: 6
+-- num inner protos: 3
+-- size instructions: 43
+-- size constants: 15
+-- lineinfo gap: 24
+-- max stack size: 6
+-- is typed: false
+[002] :242:GETIMPORT      v1 = workspace
+[004] :242:GETTABLEKS     v0 = v1.Changed
+[005] :242:DUPCLOSURE     v2 = function(p6)
+-- proto pool id: 14
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 5
+-- size constants: 1
+-- lineinfo gap: 24
+-- max stack size: 2
+-- is typed: false
+[002] :243:JUMPXEQKS      if p6 == "CurrentCamera" then -- goto #5
+[003] :244:GETUPVAL       v0 = u_v36
+[004] :244:CALL           v0()
+end
+[005] :246:RETURN         return
+end
+[009] :242:CALL           v0:Connect(v2)
+[011] :248:GETTABLEKS     v0 = p6.Changed
+[012] :248:DUPCLOSURE     v2 = function(p7)
+-- proto pool id: 15
+-- num upvalues: 2
+-- num inner protos: 0
+-- size instructions: 5
+-- size constants: 0
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :249:GETUPVAL       v0 = u_v33
+[002] :249:GETUPVAL       v1 = u_v28
+[003] :249:CALL           ... = v1()
+[004] :249:CALL           v0(...)
+[005] :250:RETURN         return
+end
+[017] :248:CALL           v0:connect(v2)
+[018] :252:GETUPVAL       v1 = u_v18
+[020] :252:GETTABLEKS     v0 = v1.Changed
+[021] :252:DUPCLOSURE     v2 = function(p8)
+-- proto pool id: 16
+-- num upvalues: 2
+-- num inner protos: 0
+-- size instructions: 5
+-- size constants: 0
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :253:GETUPVAL       v0 = u_v33
+[002] :253:GETUPVAL       v1 = u_v28
+[003] :253:CALL           ... = v1()
+[004] :253:CALL           v0(...)
+[005] :254:RETURN         return
+end
+[026] :252:CALL           v0:connect(v2)
+[027] :256:GETUPVAL       v0 = u_v0
+[028] :256:LOADK          v2 = "cameraRenderUpdate"
+[030] :256:GETIMPORT      v4 = Enum.RenderPriority.Camera
+[032] :256:GETTABLEKS     v3 = v4.Value
+[033] :256:GETUPVAL       v4 = u_v31
+[036] :256:CALL           v0:BindToRenderStep(v2, v3, v4)
+[037] :258:GETUPVAL       v0 = u_v36
+[038] :258:CALL           v0()
+[039] :259:GETUPVAL       v0 = u_v33
+[040] :259:GETUPVAL       v1 = u_v28
+[041] :259:CALL           ... = v1()
+[042] :259:CALL           v0(...)
+[043] :260:RETURN         return
+end
+v37 = OnPlayerAdded
+[266] :519:GETTABLEKS     v38 = v2.LocalPlayer
+[268] :519:JUMPXEQKNIL    if v38 == nil then -- goto #275
+[270] :519:GETTABLEKS     v38 = v2.PlayerAdded
+[273] :519:CALL           v38:wait()
+[274] :519:JUMPBACK       -- jump back to #265
+end
+[276] :520:GETIMPORT      v38 = pcall
+[277] :520:NEWCLOSURE     v39 = function()
+-- proto pool id: 19
+-- num upvalues: 2
+-- num inner protos: 1
+-- size instructions: 14
+-- size constants: 3
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :265:GETUPVAL       v0 = u_v1
+[004] :265:CALL           v0 = v0:GetLastInputType()
+[005] :265:SETUPVAL       u_v24 = v0
+[006] :266:GETUPVAL       v1 = u_v1
+[008] :266:GETTABLEKS     v0 = v1.LastInputTypeChanged
+[009] :266:NEWCLOSURE     v2 = function(p9)
+-- proto pool id: 18
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 2
+-- size constants: 0
+-- lineinfo gap: 24
+-- max stack size: 1
+-- is typed: false
+[001] :267:SETUPVAL       u_v24 = p9
+[002] :268:RETURN         return
+end
+[013] :266:CALL           v0:connect(v2)
+[014] :269:RETURN         return
+end
+[280] :520:CALL           v38 = v38(v39)
+[281] :520:MOVE           v25 = v38
+[282] :526:MOVE           v38 = v37
+[284] :526:GETTABLEKS     v39 = v2.LocalPlayer
+[285] :526:CALL           v38(v39)
+[286] :529:DUPCLOSURE     
+local function OnVREnabled()
+-- proto pool id: 20
+-- num upvalues: 2
+-- num inner protos: 0
+-- size instructions: 5
+-- size constants: 0
+-- lineinfo gap: 24
+-- max stack size: 2
+-- is typed: false
+[001] :274:GETUPVAL       v0 = u_v33
+[002] :274:GETUPVAL       v1 = u_v28
+[003] :274:CALL           ... = v1()
+[004] :274:CALL           v0(...)
+[005] :275:RETURN         return
+end
+v38 = OnVREnabled
+[289] :533:LOADK          v41 = "VREnabled"
+[292] :533:CALL           v39 = v39:GetPropertyChangedSignal(v41)
+[293] :533:MOVE           v41 = v38
+[296] :533:CALL           v39:connect(v41)
+[298] :535:RETURN         return

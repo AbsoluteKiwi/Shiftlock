@@ -1,0 +1,303 @@
+-- Decompiled with the Synapse X Luau decompiler.
+[003] :005:NEWTABLE       v0 = {}
+[005] :014:NEWTABLE       v1 = {} --[[3 preallocated indexes]]
+[006] :015:LOADK          v2 = "Humanoid"
+[007] :016:LOADK          v3 = "VehicleSeat"
+[008] :017:LOADK          v4 = "SkateboardPlatform"
+[010] :017:SETLIST        v1[1] = v2
+v2[2] = v3
+v2[3] = v4
+[012] :024:GETIMPORT      v2 = game
+[013] :024:LOADK          v4 = "Players"
+[016] :024:CALL           v2 = v2:GetService(v4)
+[017] :026:LOADNIL        v3 = nil
+[018] :027:LOADNIL        v4 = nil
+[020] :031:NEWTABLE       v5 = {}
+[022] :032:NEWTABLE       v6 = {}
+[023] :034:LOADN          v7 = 0
+[024] :035:LOADN          v8 = 0
+[025] :036:LOADB          v9 = false
+[027] :038:GETIMPORT      v10 = CFrame.new
+[029] :044:GETIMPORT      v11 = math.abs
+[030] :046:NEWCLOSURE     
+local function OnCameraSubjectChanged()
+-- proto pool id: 0
+-- num upvalues: 4
+-- num inner protos: 0
+-- size instructions: 35
+-- size constants: 6
+-- lineinfo gap: 24
+-- max stack size: 9
+-- is typed: false
+[002] :047:NEWTABLE       v0 = {}
+[003] :047:SETUPVAL       u_v6 = v0
+[004] :049:GETUPVAL       v1 = u_v3
+[006] :049:GETTABLEKS     v0 = v1.CameraSubject
+[007] :050:JUMPIFNOT      if v0 then -- goto #34
+[008] :052:LOADB          v1 = false
+[009] :052:SETUPVAL       u_v9 = v1
+[011] :053:GETIMPORT      v1 = pairs
+[012] :053:GETUPVAL       v2 = u_v1
+[013] :053:CALL           v1, v2, v3 = v1(v2)
+[014] :053:FORGPREP_NEXT  for v4, v5 in pairs(v2) do -- could be doing next, t
+[015] :054:MOVE           v8 = v5
+[018] :054:CALL           v6 = v6:IsA(v8)
+[019] :054:JUMPIFNOT      if v6 then -- goto #22
+[020] :055:LOADB          v6 = true
+[021] :055:SETUPVAL       u_v9 = v6
+end
+[022] :056:JUMP           -- jump to #24
+[024] :053:FORGLOOP       end -- iterate + jump to #15
+[025] :061:LOADK          v3 = "VehicleSeat"
+[028] :061:CALL           v1 = v1:IsA(v3)
+[029] :061:JUMPIFNOT      if v1 then -- goto #34
+[030] :062:LOADB          v3 = true
+[033] :062:CALL           v1 = v1:GetConnectedParts(v3)
+end
+end
+[034] :062:SETUPVAL       u_v6 = v1
+[035] :065:RETURN         return
+end
+v12 = OnCameraSubjectChanged
+[035] :067:DUPCLOSURE     
+local function OnCharacterAdded(p1, p2)
+-- proto pool id: 1
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 3
+-- size constants: 0
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :068:GETUPVAL       v0 = u_v5
+[002] :068:SETTABLE       v0[p1] = p2
+[003] :069:RETURN         return
+end
+v13 = OnCharacterAdded
+[037] :071:DUPCLOSURE     
+local function OnPlayersChildAdded(p3)
+-- proto pool id: 3
+-- num upvalues: 1
+-- num inner protos: 1
+-- size instructions: 21
+-- size constants: 5
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :072:LOADK          v2 = "Player"
+[004] :072:CALL           v0 = v0:IsA(v2)
+[005] :072:JUMPIFNOT      if v0 then -- goto #20
+[007] :073:GETTABLEKS     v0 = p3.CharacterAdded
+[008] :073:NEWCLOSURE     v2 = function(p4)
+-- proto pool id: 2
+-- num upvalues: 2
+-- num inner protos: 0
+-- size instructions: 4
+-- size constants: 0
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :074:GETUPVAL       v0 = u_v0
+[002] :068:GETUPVAL       v1 = u_v5
+[003] :068:SETTABLE       v1[v0] = p4
+[004] :075:RETURN         return
+end
+[013] :073:CALL           v0:connect(v2)
+[015] :076:GETTABLEKS     v0 = p4.Character
+[016] :076:JUMPIFNOT      if v0 then -- goto #20
+[018] :077:GETTABLEKS     v0 = p4.Character
+[019] :068:GETUPVAL       v1 = u_v5
+end
+end
+[020] :068:SETTABLE       v1[p4] = v0
+[021] :080:RETURN         return
+end
+v14 = OnPlayersChildAdded
+[039] :082:DUPCLOSURE     
+local function OnPlayersChildRemoved(p5)
+-- proto pool id: 4
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 9
+-- size constants: 2
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :083:LOADK          v2 = "Player"
+[004] :083:CALL           v0 = v0:IsA(v2)
+[005] :083:JUMPIFNOT      if v0 then -- goto #8
+[006] :084:GETUPVAL       v0 = u_v5
+[007] :084:LOADNIL        v1 = nil
+end
+[008] :084:SETTABLE       v0[p5] = v1
+[009] :086:RETURN         return
+end
+v15 = OnPlayersChildRemoved
+[041] :088:NEWCLOSURE     
+local function OnWorkspaceChanged(p6)
+-- proto pool id: 5
+-- num upvalues: 3
+-- num inner protos: 0
+-- size instructions: 27
+-- size constants: 7
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[002] :089:JUMPXEQKS      if p6 == "CurrentCamera" then -- goto #27
+[004] :090:GETIMPORT      v1 = workspace
+[006] :090:GETTABLEKS     v0 = v1.CurrentCamera
+[007] :091:JUMPIFNOT      if v0 then -- goto #26
+[008] :092:SETUPVAL       u_v3 = v0
+[009] :094:GETUPVAL       v1 = u_v4
+[010] :094:JUMPIFNOT      if v1 then -- goto #14
+[011] :095:GETUPVAL       v1 = u_v4
+[014] :095:CALL           v1:disconnect()
+[015] :098:GETUPVAL       v1 = u_v3
+[016] :098:LOADK          v3 = "CameraSubject"
+[019] :098:CALL           v1 = v1:GetPropertyChangedSignal(v3)
+[020] :098:GETUPVAL       v3 = u_v12
+[023] :098:CALL           v1 = v1:connect(v3)
+[024] :098:SETUPVAL       u_v4 = v1
+[025] :099:GETUPVAL       v1 = u_v12
+end
+[026] :099:CALL           v1()
+end
+[027] :102:RETURN         return
+end
+v16 = OnWorkspaceChanged
+[045] :108:NEWCLOSURE     
+local function Update(p7, p8)
+-- proto pool id: 6
+-- num upvalues: 8
+-- num inner protos: 0
+-- size instructions: 114
+-- size constants: 17
+-- lineinfo gap: 24
+-- max stack size: 16
+-- is typed: false
+[001] :109:GETUPVAL       v0 = u_v9
+[002] :109:JUMPIFNOT      if v0 then -- goto #113
+[003] :111:GETUPVAL       v1 = u_v3
+[005] :111:GETTABLEKS     v0 = v1.CFrame
+[006] :112:GETUPVAL       v3 = u_v3
+[008] :112:GETTABLEKS     v2 = v3.Focus
+[010] :112:GETTABLEKS     v1 = v2.p
+[012] :114:NEWTABLE       v2 = {}
+[014] :115:GETIMPORT      v3 = pairs
+[015] :115:GETUPVAL       v4 = u_v5
+[016] :115:CALL           v3, v4, v5 = v3(v4)
+[017] :115:FORGPREP_NEXT  for v6, v7 in pairs(v4) do -- could be doing next, t
+[018] :116:LENGTH         v9 = #v2
+[019] :116:ADDK           v8 = v9 + 1
+[020] :116:SETTABLE       v2[v8] = v7
+[022] :115:FORGLOOP       end -- iterate + jump to #18
+[023] :118:LOADN          v5 = 1
+[024] :118:GETUPVAL       v6 = u_v6
+[025] :118:LENGTH         v3 = #v6
+[026] :118:LOADN          v4 = 1
+[027] :118:FORNPREP       for v5 = v5, v3, v4 do -- end at #33
+[028] :119:LENGTH         v7 = #v2
+[029] :119:ADDK           v6 = v7 + 1
+[030] :119:GETUPVAL       v8 = u_v6
+[031] :119:GETTABLE       v7 = v8[v5]
+[032] :119:SETTABLE       v2[v6] = v7
+[033] :118:FORNLOOP       end -- iterate + jump to #27
+[034] :123:GETUPVAL       v3 = u_v3
+[035] :123:MOVE           v5 = v2
+[038] :123:CALL           v3 = v3:GetLargestCutoffDistance(v5)
+[040] :127:GETTABLEKS     v6 = v0.p
+[041] :127:SUB            v5 = v6 - v1
+[043] :127:GETTABLEKS     v4 = v5.Magnitude
+[044] :128:GETUPVAL       v7 = u_v8
+[045] :128:SUB            v6 = v4 - v7
+[047] :128:GETUPVAL       v5 = u_v11
+[048] :128:CALL           v5 = v5(v6)
+[049] :128:LOADK          v6 = 0.001
+[051] :128:JUMPIFNOTLT    if v6 < v5 then -- goto #54
+[052] :129:LOADN          v5 = 0
+[053] :129:SETUPVAL       u_v7 = v5
+end
+[054] :133:MOVE           v5 = v3
+[055] :134:GETUPVAL       v6 = u_v7
+[057] :134:JUMPIFNOTLT    if v5 < v6 then -- goto #59
+[058] :135:GETUPVAL       v5 = u_v7
+end
+[059] :138:LOADN          v6 = 0
+[061] :138:JUMPIFNOTLT    if v6 < v5 then -- goto #77
+[062] :139:GETUPVAL       v6 = u_v3
+[064] :139:GETTABLEKS     v9 = v0.lookVector
+[065] :139:MUL            v8 = v9 * v5
+[066] :139:ADD            v7 = v0 + v8
+[068] :139:SETTABLEKS     v6.CFrame = v7
+[069] :140:SUBK           v6 = v5 - 0.3
+[070] :140:SETUPVAL       u_v7 = v6
+[071] :141:GETUPVAL       v6 = u_v7
+[072] :141:LOADN          v7 = 0
+[074] :141:JUMPIFNOTLT    if v6 < v7 then -- goto #77
+[075] :142:LOADN          v6 = 0
+[076] :142:SETUPVAL       u_v7 = v6
+end
+end
+[077] :146:SETUPVAL       u_v8 = v4
+[078] :149:JUMPIFNOT      if p8 then -- goto #113
+[081] :149:CALL           v6 = v6:GetShiftLock()
+[082] :149:JUMPIFNOT      if v6 then -- goto #113
+[085] :149:CALL           v6 = v6:IsInFirstPerson()
+[086] :149:JUMPIF         if not v6 then -- goto #113
+[089] :150:CALL           v6 = v6:GetCameraActualZoom()
+[090] :150:LOADN          v7 = 1
+[092] :150:JUMPIFNOTLT    if v6 < v7 then -- goto #114
+[094] :151:GETTABLEKS     v6 = p8.lastSubjectPosition
+[095] :152:JUMPIFNOT      if v6 then -- goto #113
+[096] :153:GETUPVAL       v7 = u_v3
+[097] :153:GETUPVAL       v8 = u_v10
+[098] :153:MOVE           v9 = v6
+[099] :153:CALL           v8 = v8(v9)
+[101] :153:SETTABLEKS     v7.Focus = v8
+[102] :154:GETUPVAL       v7 = u_v3
+[103] :154:GETUPVAL       v8 = u_v10
+[104] :154:LOADK          v11 = 0.5
+[107] :154:CALL           v12 = v12:GetCameraLook()
+[108] :154:MUL            v10 = v11 * v12
+[109] :154:SUB            v9 = v6 - v10
+[110] :154:MOVE           v10 = v6
+[111] :154:CALL           v8 = v8(v9, v10)
+[113] :154:SETTABLEKS     v7.CFrame = v8
+end
+[114] :159:RETURN         return
+end
+v17 = Update
+[055] :108:SETTABLEKS     v0.Update = v17
+[057] :166:GETIMPORT      v18 = workspace
+[059] :166:GETTABLEKS     v17 = v18.Changed
+[060] :166:MOVE           v19 = v16
+[063] :166:CALL           v17:Connect(v19)
+[065] :090:GETIMPORT      v18 = workspace
+[067] :090:GETTABLEKS     v17 = v18.CurrentCamera
+[068] :091:JUMPIFNOT      if v17 then -- goto #84
+[069] :092:MOVE           v3 = v17
+[070] :094:JUMPIFNOT      if v4 then -- goto #73
+[073] :095:CALL           v18:disconnect()
+[074] :098:LOADK          v20 = "CameraSubject"
+[077] :098:CALL           v18 = v18:GetPropertyChangedSignal(v20)
+[078] :098:MOVE           v20 = v12
+[081] :098:CALL           v18 = v18:connect(v20)
+[082] :098:MOVE           v4 = v18
+[083] :099:MOVE           v18 = v12
+end
+[084] :099:CALL           v18()
+[086] :170:GETTABLEKS     v17 = v2.ChildRemoved
+[087] :170:MOVE           v19 = v15
+[090] :170:CALL           v17:connect(v19)
+[092] :171:GETTABLEKS     v17 = v2.ChildAdded
+[093] :171:MOVE           v19 = v14
+[096] :171:CALL           v17:connect(v19)
+[098] :172:GETIMPORT      v17 = pairs
+[101] :172:CALL           ... = v18:GetPlayers()
+[102] :172:CALL           v17, v18, v19 = v17(...)
+[103] :172:FORGPREP_NEXT  for v20, v21 in pairs(v18) do -- could be doing next, t
+[104] :173:MOVE           v22 = v14
+[105] :173:MOVE           v23 = v21
+[106] :173:CALL           v22(v23)
+[108] :172:FORGLOOP       end -- iterate + jump to #104
+[110] :176:RETURN         return v0

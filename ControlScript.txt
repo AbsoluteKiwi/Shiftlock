@@ -1,0 +1,1261 @@
+-- Decompiled with the Synapse X Luau decompiler.
+-- USED GLOBALS: script, getTouchModule, setJumpModule, setClickToMove.
+[003] :028:GETIMPORT      v0 = game
+[004] :028:LOADK          v2 = "ContextActionService"
+[007] :028:CALL           v0 = v0:GetService(v2)
+[009] :029:GETIMPORT      v1 = game
+[010] :029:LOADK          v3 = "Players"
+[013] :029:CALL           v1 = v1:GetService(v3)
+[015] :030:GETIMPORT      v2 = game
+[016] :030:LOADK          v4 = "UserInputService"
+[019] :030:CALL           v2 = v2:GetService(v4)
+[021] :031:GETIMPORT      v3 = game
+[022] :031:LOADK          v5 = "VRService"
+[025] :031:CALL           v3 = v3:GetService(v5)
+[027] :034:GETIMPORT      v4 = UserSettings
+[028] :034:CALL           v4 = v4()
+[030] :035:GETTABLEKS     v5 = v4.GameSettings
+[032] :039:GETTABLEKS     v6 = v2.KeyboardEnabled
+[033] :039:JUMPIF         if not v6 then -- goto #43
+[035] :039:GETTABLEKS     v6 = v2.TouchEnabled
+[036] :039:JUMPIF         if not v6 then -- goto #43
+[038] :039:GETTABLEKS     v6 = v2.GamepadEnabled
+[039] :039:JUMPIF         if not v6 then -- goto #43
+[041] :040:GETIMPORT      v6 = wait
+[042] :040:CALL           v6()
+end
+end
+end
+[043] :039:JUMPBACK       -- jump back to #31
+[045] :045:GETTABLEKS     v6 = v1.LocalPlayer
+[046] :045:JUMPIF         if not v6 then -- goto #50
+[048] :046:GETIMPORT      v6 = wait
+[049] :046:CALL           v6()
+end
+[050] :045:JUMPBACK       -- jump back to #44
+[051] :049:LOADNIL        v6 = nil
+[053] :050:GETTABLEKS     v7 = v1.LocalPlayer
+[054] :051:LOADK          v10 = "PlayerGui"
+[057] :051:CALL           v8 = v8:WaitForChild(v10)
+[059] :052:GETTABLEKS     v9 = v2.TouchEnabled
+[060] :053:JUMPIFNOT      if v9 then -- goto #63
+[062] :053:GETTABLEKS     v10 = v5.TouchMovementMode
+end
+[063] :053:JUMPIF         if not v10 then -- goto #65
+[065] :053:GETTABLEKS     v10 = v5.ComputerMovementMode
+[066] :054:JUMPIFNOT      if v9 then -- goto #69
+[068] :054:GETTABLEKS     v11 = v7.DevTouchMovementMode
+end
+[069] :054:JUMPIF         if not v11 then -- goto #71
+[071] :054:GETTABLEKS     v11 = v7.DevComputerMovementMode
+[072] :055:JUMPIFNOT      if v9 then -- goto #77
+[073] :055:LOADB          v12 = true
+[075] :055:GETIMPORT      v13 = Enum.DevTouchMovementMode.UserChoice
+[077] :055:JUMPIFEQ       if v11 == v13 then -- goto #84
+[079] :055:GETIMPORT      v13 = Enum.DevComputerMovementMode.UserChoice
+[081] :055:JUMPIFEQ       if v11 == v13 then -- goto #83
+[082] :055:LOADB          v12 = false +1
+end
+[083] :055:LOADB          v12 = true
+end
+[084] :056:LOADNIL        v13 = nil
+[085] :057:LOADNIL        v14 = nil
+[087] :058:GETTABLEKS     v15 = v2.ModalEnabled
+[088] :059:LOADNIL        v16 = nil
+[089] :060:LOADB          v17 = false
+[090] :065:LOADK          v20 = "PlayerScripts"
+[093] :065:CALL           v18 = v18:WaitForChild(v20)
+[095] :066:GETIMPORT      v19 = pcall
+[096] :066:DUPCLOSURE     v20 = function()
+-- proto pool id: 0
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 7
+-- size constants: 5
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :066:GETUPVAL       v0 = u_v18
+[003] :066:GETIMPORT      v2 = Enum.TouchMovementMode.Default
+[006] :066:CALL           v0:RegisterTouchMovementMode(v2)
+[007] :066:RETURN         return
+end
+[098] :066:CALL           v19 = v19(v20)
+[099] :068:JUMPIFNOT      if v19 then -- goto #139
+[101] :069:GETIMPORT      v22 = Enum.TouchMovementMode.Thumbstick
+[104] :069:CALL           v20:RegisterTouchMovementMode(v22)
+[106] :070:GETIMPORT      v22 = Enum.TouchMovementMode.DPad
+[109] :070:CALL           v20:RegisterTouchMovementMode(v22)
+[111] :071:GETIMPORT      v22 = Enum.TouchMovementMode.Thumbpad
+[114] :071:CALL           v20:RegisterTouchMovementMode(v22)
+[116] :072:GETIMPORT      v22 = Enum.TouchMovementMode.ClickToMove
+[119] :072:CALL           v20:RegisterTouchMovementMode(v22)
+[121] :073:GETIMPORT      v22 = Enum.TouchMovementMode.DynamicThumbstick
+[124] :073:CALL           v20:RegisterTouchMovementMode(v22)
+[126] :075:GETIMPORT      v22 = Enum.ComputerMovementMode.Default
+[129] :075:CALL           v20:RegisterComputerMovementMode(v22)
+[131] :076:GETIMPORT      v22 = Enum.ComputerMovementMode.KeyboardMouse
+[134] :076:CALL           v20:RegisterComputerMovementMode(v22)
+[136] :077:GETIMPORT      v22 = Enum.ComputerMovementMode.ClickToMove
+[139] :077:CALL           v20:RegisterComputerMovementMode(v22)
+[141] :081:GETIMPORT      v18 = pcall
+[142] :081:DUPCLOSURE     v19 = function()
+-- proto pool id: 1
+-- num upvalues: 0
+-- num inner protos: 0
+-- size instructions: 6
+-- size constants: 6
+-- lineinfo gap: 24
+-- max stack size: 1
+-- is typed: false
+[002] :082:GETIMPORT      v0 = Enum.DevTouchMovementMode.DynamicThumbstick
+[003] :082:JUMPIFNOT      if v0 then -- goto #5
+[005] :082:GETIMPORT      v0 = Enum.TouchMovementMode.DynamicThumbstick
+[006] :082:RETURN         return v0
+end
+[143] :081:CALL           v18 = v18(v19)
+[144] :087:LOADNIL        v19 = nil
+[146] :088:NEWTABLE       v20 = {}
+[148] :090:NEWTABLE       v21 = {}
+[149] :091:LOADNIL        v22 = nil
+[151] :091:SETTABLEKS     v21.Current = v22
+[152] :092:DUPCLOSURE     
+local function SwitchTo(p1, p2)
+-- proto pool id: 2
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 30
+-- size constants: 3
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :093:GETUPVAL       v1 = u_v21
+[003] :093:GETTABLEKS     v0 = v1.Current
+[005] :093:JUMPIFNOTEQ    if v0 ~= p2 then -- goto #7
+[006] :093:RETURN         return
+end
+[007] :095:GETUPVAL       v1 = u_v21
+[009] :095:GETTABLEKS     v0 = v1.Current
+[010] :095:JUMPIFNOT      if v0 then -- goto #16
+[011] :096:GETUPVAL       v1 = u_v21
+[013] :096:GETTABLEKS     v0 = v1.Current
+[016] :096:CALL           v0:Disable()
+[017] :099:GETUPVAL       v0 = u_v21
+[019] :099:SETTABLEKS     v0.Current = p2
+[020] :101:GETUPVAL       v1 = u_v21
+[022] :101:GETTABLEKS     v0 = v1.Current
+[023] :101:JUMPIFNOT      if v0 then -- goto #29
+[024] :102:GETUPVAL       v1 = u_v21
+[026] :102:GETTABLEKS     v0 = v1.Current
+[029] :102:CALL           v0:Enable()
+[030] :104:RETURN         return
+end
+v22 = SwitchTo
+[155] :092:SETTABLEKS     v21.SwitchTo = v22
+[156] :106:NEWCLOSURE     
+local function IsTouchJumpModuleUsed(p3)
+-- proto pool id: 3
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 2
+-- size constants: 0
+-- lineinfo gap: 24
+-- max stack size: 2
+-- is typed: false
+[001] :107:GETUPVAL       v0 = u_v17
+[002] :107:RETURN         return v0
+end
+v22 = IsTouchJumpModuleUsed
+[159] :106:SETTABLEKS     v21.IsTouchJumpModuleUsed = v22
+[161] :110:GETIMPORT      v22 = require
+[163] :110:GETIMPORT      v23 = script
+[164] :110:LOADK          v25 = "MasterControl"
+[167] :110:CALL           ... = v23:WaitForChild(v25)
+[168] :110:CALL           v22 = v22(...)
+[170] :113:SETTABLEKS     v22.ControlState = v21
+[172] :115:GETIMPORT      v24 = script
+[174] :115:GETTABLEKS     v23 = v24.MasterControl
+[176] :116:GETIMPORT      v24 = require
+[177] :116:LOADK          v27 = "DynamicThumbstick"
+[180] :116:CALL           ... = v25:WaitForChild(v27)
+[181] :116:CALL           v24 = v24(...)
+[183] :117:GETIMPORT      v25 = require
+[184] :117:LOADK          v28 = "Thumbstick"
+[187] :117:CALL           ... = v26:WaitForChild(v28)
+[188] :117:CALL           v25 = v25(...)
+[190] :118:GETIMPORT      v26 = require
+[191] :118:LOADK          v29 = "Thumbpad"
+[194] :118:CALL           ... = v27:WaitForChild(v29)
+[195] :118:CALL           v26 = v26(...)
+[197] :119:GETIMPORT      v27 = require
+[198] :119:LOADK          v30 = "DPad"
+[201] :119:CALL           ... = v28:WaitForChild(v30)
+[202] :119:CALL           v27 = v27(...)
+[204] :120:GETIMPORT      v28 = require
+[205] :120:LOADK          v31 = "TouchJump"
+[208] :120:CALL           ... = v29:WaitForChild(v31)
+[209] :120:CALL           v28 = v28(...)
+[211] :121:GETIMPORT      v29 = require
+[212] :121:LOADK          v32 = "ClickToMoveController"
+[215] :121:CALL           ... = v30:WaitForChild(v32)
+[216] :121:CALL           v29 = v29(...)
+[218] :123:SETTABLEKS     v22.TouchJumpModule = v28
+[220] :124:GETIMPORT      v30 = require
+[221] :124:LOADK          v33 = "VRNavigation"
+[224] :124:CALL           ... = v31:WaitForChild(v33)
+[225] :124:CALL           v30 = v30(...)
+[227] :125:GETIMPORT      v31 = require
+[228] :125:LOADK          v34 = "KeyboardMovement"
+[231] :125:CALL           ... = v32:WaitForChild(v34)
+[232] :125:CALL           v31 = v31(...)
+[234] :126:GETIMPORT      v32 = require
+[235] :126:LOADK          v35 = "Gamepad"
+[238] :126:CALL           ... = v33:WaitForChild(v35)
+[239] :126:CALL           v32 = v32(...)
+[241] :126:SETTABLEKS     v20.Gamepad = v32
+[242] :128:NEWCLOSURE     
+local function getTouchModule()
+-- proto pool id: 4
+-- num upvalues: 10
+-- num inner protos: 0
+-- size instructions: 109
+-- size constants: 22
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :130:LOADNIL        v0 = nil
+[002] :131:GETUPVAL       v1 = u_v12
+[003] :131:JUMPIF         if not v1 then -- goto #57
+[004] :132:GETUPVAL       v1 = u_v18
+[005] :132:JUMPIFNOT      if v1 then -- goto #14
+[006] :132:GETUPVAL       v1 = u_v11
+[008] :132:GETIMPORT      v2 = Enum.DevTouchMovementMode.DynamicThumbstick
+[010] :132:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #15
+[011] :133:GETUPVAL       v0 = u_v24
+[012] :134:LOADB          v1 = true
+[013] :134:SETUPVAL       u_v17 = v1
+end
+[014] :134:RETURN         return v0
+end
+[015] :135:GETUPVAL       v1 = u_v11
+[017] :135:GETIMPORT      v2 = Enum.DevTouchMovementMode.Thumbstick
+[019] :135:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #24
+[020] :136:GETUPVAL       v0 = u_v25
+[021] :137:LOADB          v1 = true
+[022] :137:SETUPVAL       u_v17 = v1
+[023] :137:RETURN         return v0
+end
+[024] :138:GETUPVAL       v1 = u_v11
+[026] :138:GETIMPORT      v2 = Enum.DevTouchMovementMode.Thumbpad
+[028] :138:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #33
+[029] :139:GETUPVAL       v0 = u_v26
+[030] :140:LOADB          v1 = true
+[031] :140:SETUPVAL       u_v17 = v1
+[032] :140:RETURN         return v0
+end
+[033] :141:GETUPVAL       v1 = u_v11
+[035] :141:GETIMPORT      v2 = Enum.DevTouchMovementMode.DPad
+[037] :141:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #42
+[038] :142:GETUPVAL       v0 = u_v27
+[039] :143:LOADB          v1 = false
+[040] :143:SETUPVAL       u_v17 = v1
+[041] :143:RETURN         return v0
+end
+[042] :144:GETUPVAL       v1 = u_v11
+[044] :144:GETIMPORT      v2 = Enum.DevTouchMovementMode.ClickToMove
+[046] :144:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #51
+[047] :145:GETUPVAL       v0 = u_v29
+[048] :146:LOADB          v1 = false
+[049] :146:SETUPVAL       u_v17 = v1
+[050] :146:RETURN         return v0
+end
+[051] :148:GETUPVAL       v1 = u_v11
+[053] :148:GETIMPORT      v2 = Enum.DevTouchMovementMode.Scriptable
+[055] :148:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #109
+[056] :149:LOADNIL        v0 = nil
+end
+[057] :149:RETURN         return v0
+[058] :152:GETUPVAL       v1 = u_v18
+[059] :152:JUMPIFNOT      if v1 then -- goto #68
+[060] :152:GETUPVAL       v1 = u_v10
+[062] :152:GETIMPORT      v2 = Enum.TouchMovementMode.DynamicThumbstick
+[064] :152:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #69
+[065] :153:GETUPVAL       v0 = u_v24
+[066] :154:LOADB          v1 = true
+[067] :154:SETUPVAL       u_v17 = v1
+end
+[068] :154:RETURN         return v0
+end
+[069] :155:GETUPVAL       v1 = u_v10
+[071] :155:GETIMPORT      v2 = Enum.TouchMovementMode.Default
+[073] :155:JUMPIFEQ       if v1 == v2 then -- goto #79
+[074] :155:GETUPVAL       v1 = u_v10
+[076] :155:GETIMPORT      v2 = Enum.TouchMovementMode.Thumbstick
+[078] :155:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #83
+end
+[079] :156:GETUPVAL       v0 = u_v25
+[080] :157:LOADB          v1 = true
+[081] :157:SETUPVAL       u_v17 = v1
+[082] :157:RETURN         return v0
+end
+[083] :158:GETUPVAL       v1 = u_v10
+[085] :158:GETIMPORT      v2 = Enum.TouchMovementMode.Thumbpad
+[087] :158:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #92
+[088] :159:GETUPVAL       v0 = u_v26
+[089] :160:LOADB          v1 = true
+[090] :160:SETUPVAL       u_v17 = v1
+[091] :160:RETURN         return v0
+end
+[092] :161:GETUPVAL       v1 = u_v10
+[094] :161:GETIMPORT      v2 = Enum.TouchMovementMode.DPad
+[096] :161:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #101
+[097] :162:GETUPVAL       v0 = u_v27
+[098] :163:LOADB          v1 = false
+[099] :163:SETUPVAL       u_v17 = v1
+[100] :163:RETURN         return v0
+end
+[101] :164:GETUPVAL       v1 = u_v10
+[103] :164:GETIMPORT      v2 = Enum.TouchMovementMode.ClickToMove
+[105] :164:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #109
+[106] :165:GETUPVAL       v0 = u_v29
+[107] :166:LOADB          v1 = false
+[108] :166:SETUPVAL       u_v17 = v1
+end
+end
+[109] :170:RETURN         return v0
+end
+v32 = getTouchModule
+[254] :128:SETGLOBAL      getTouchModule = v32
+[255] :173:DUPCLOSURE     
+local function setJumpModule(p4)
+-- proto pool id: 5
+-- num upvalues: 3
+-- num inner protos: 0
+-- size instructions: 19
+-- size constants: 4
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :174:JUMPIF         if not p4 then -- goto #6
+[002] :175:GETUPVAL       v0 = u_v28
+[005] :175:CALL           v0:Disable()
+end
+[006] :175:RETURN         return
+[007] :176:GETUPVAL       v1 = u_v21
+[009] :176:GETTABLEKS     v0 = v1.Current
+[010] :176:GETUPVAL       v2 = u_v20
+[012] :176:GETTABLEKS     v1 = v2.Touch
+[014] :176:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #19
+[015] :177:GETUPVAL       v0 = u_v28
+[018] :177:CALL           v0:Enable()
+end
+[019] :179:RETURN         return
+end
+v32 = setJumpModule
+[260] :173:SETGLOBAL      setJumpModule = v32
+[261] :181:NEWCLOSURE     
+local function setClickToMove()
+-- proto pool id: 6
+-- num upvalues: 5
+-- num inner protos: 0
+-- size instructions: 39
+-- size constants: 15
+-- lineinfo gap: 24
+-- max stack size: 2
+-- is typed: false
+[001] :182:GETUPVAL       v0 = u_v11
+[003] :182:GETIMPORT      v1 = Enum.DevTouchMovementMode.ClickToMove
+[005] :182:JUMPIFEQ       if v0 == v1 then -- goto #21
+[006] :182:GETUPVAL       v0 = u_v11
+[008] :182:GETIMPORT      v1 = Enum.DevComputerMovementMode.ClickToMove
+[010] :182:JUMPIFEQ       if v0 == v1 then -- goto #21
+[011] :183:GETUPVAL       v0 = u_v10
+[013] :183:GETIMPORT      v1 = Enum.ComputerMovementMode.ClickToMove
+[015] :183:JUMPIFEQ       if v0 == v1 then -- goto #21
+[016] :183:GETUPVAL       v0 = u_v10
+[018] :183:GETIMPORT      v1 = Enum.TouchMovementMode.ClickToMove
+[020] :183:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #31
+end
+end
+end
+[021] :184:GETUPVAL       v0 = u_v6
+[023] :184:GETIMPORT      v1 = Enum.UserInputType.Touch
+[025] :184:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #39
+[026] :185:GETUPVAL       v1 = u_v21
+[028] :185:GETTABLEKS     v0 = v1.Current
+[029] :185:SETUPVAL       u_v19 = v0
+[030] :185:RETURN         return
+end
+[031] :187:GETUPVAL       v0 = u_v19
+[032] :187:JUMPIFNOT      if v0 then -- goto #38
+[033] :188:GETUPVAL       v0 = u_v19
+[036] :188:CALL           v0:Disable()
+[037] :189:LOADNIL        v0 = nil
+end
+[038] :189:SETUPVAL       u_v19 = v0
+end
+[039] :191:RETURN         return
+end
+v32 = setClickToMove
+[268] :181:SETGLOBAL      setClickToMove = v32
+[270] :193:NEWTABLE       v32 = {}
+[272] :193:SETTABLEKS     v20.Touch = v32
+[274] :194:GETTABLEKS     v32 = v20.Touch
+[275] :194:LOADNIL        v33 = nil
+[277] :194:SETTABLEKS     v32.Current = v33
+[279] :195:GETTABLEKS     v32 = v20.Touch
+[280] :195:LOADNIL        v33 = nil
+[282] :195:SETTABLEKS     v32.LocalPlayerChangedCon = v33
+[284] :196:GETTABLEKS     v32 = v20.Touch
+[285] :196:LOADNIL        v33 = nil
+[287] :196:SETTABLEKS     v32.GameSettingsChangedCon = v33
+[288] :198:DUPCLOSURE     
+local function RefreshControlStyle(p5)
+-- proto pool id: 7
+-- num upvalues: 2
+-- num inner protos: 0
+-- size instructions: 29
+-- size constants: 5
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :199:GETUPVAL       v2 = u_v20
+[003] :199:GETTABLEKS     v1 = v2.Touch
+[005] :199:GETTABLEKS     v0 = v1.Current
+[006] :199:JUMPIFNOT      if v0 then -- goto #14
+[007] :200:GETUPVAL       v2 = u_v20
+[009] :200:GETTABLEKS     v1 = v2.Touch
+[011] :200:GETTABLEKS     v0 = v1.Current
+[014] :200:CALL           v0:Disable()
+[016] :202:GETGLOBAL      v0 = setJumpModule
+[017] :202:LOADB          v1 = false
+[018] :202:CALL           v0(v1)
+[019] :203:GETUPVAL       v0 = u_v28
+[022] :203:CALL           v0:Disable()
+[023] :204:GETUPVAL       v1 = u_v20
+[025] :204:GETTABLEKS     v0 = v1.Touch
+[028] :204:CALL           v0:Enable()
+[029] :205:RETURN         return
+end
+v32 = RefreshControlStyle
+[292] :198:GETTABLEKS     v33 = v20.Touch
+[294] :198:SETTABLEKS     v33.RefreshControlStyle = v32
+[295] :206:DUPCLOSURE     
+local function DisconnectEvents(p6)
+-- proto pool id: 8
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 41
+-- size constants: 4
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :207:GETUPVAL       v2 = u_v20
+[003] :207:GETTABLEKS     v1 = v2.Touch
+[005] :207:GETTABLEKS     v0 = v1.LocalPlayerChangedCon
+[006] :207:JUMPIFNOT      if v0 then -- goto #20
+[007] :208:GETUPVAL       v2 = u_v20
+[009] :208:GETTABLEKS     v1 = v2.Touch
+[011] :208:GETTABLEKS     v0 = v1.LocalPlayerChangedCon
+[014] :208:CALL           v0:disconnect()
+[015] :209:GETUPVAL       v1 = u_v20
+[017] :209:GETTABLEKS     v0 = v1.Touch
+[018] :209:LOADNIL        v1 = nil
+[020] :209:SETTABLEKS     v0.LocalPlayerChangedCon = v1
+[021] :211:GETUPVAL       v2 = u_v20
+[023] :211:GETTABLEKS     v1 = v2.Touch
+[025] :211:GETTABLEKS     v0 = v1.GameSettingsChangedCon
+[026] :211:JUMPIFNOT      if v0 then -- goto #40
+[027] :212:GETUPVAL       v2 = u_v20
+[029] :212:GETTABLEKS     v1 = v2.Touch
+[031] :212:GETTABLEKS     v0 = v1.GameSettingsChangedCon
+[034] :212:CALL           v0:disconnect()
+[035] :213:GETUPVAL       v1 = u_v20
+[037] :213:GETTABLEKS     v0 = v1.Touch
+[038] :213:LOADNIL        v1 = nil
+[040] :213:SETTABLEKS     v0.GameSettingsChangedCon = v1
+[041] :215:RETURN         return
+end
+v32 = DisconnectEvents
+[298] :206:GETTABLEKS     v33 = v20.Touch
+[300] :206:SETTABLEKS     v33.DisconnectEvents = v32
+[301] :216:NEWCLOSURE     
+local function Enable(p7)
+-- proto pool id: 11
+-- num upvalues: 8
+-- num inner protos: 2
+-- size instructions: 80
+-- size constants: 18
+-- lineinfo gap: 24
+-- max stack size: 6
+-- is typed: false
+[001] :217:GETUPVAL       v1 = u_v7
+[003] :217:GETTABLEKS     v0 = v1.DevTouchMovementMode
+[004] :217:SETUPVAL       u_v11 = v0
+[005] :218:GETUPVAL       v1 = u_v11
+[007] :218:GETIMPORT      v2 = Enum.DevTouchMovementMode.UserChoice
+[009] :218:JUMPIFEQ       if v1 == v2 then -- goto #11
+[010] :218:LOADB          v0 = false +1
+end
+[011] :218:LOADB          v0 = true
+[012] :218:SETUPVAL       u_v12 = v0
+[013] :219:GETUPVAL       v0 = u_v12
+[014] :219:JUMPIFNOT      if v0 then -- goto #18
+[015] :220:GETUPVAL       v1 = u_v5
+[017] :220:GETTABLEKS     v0 = v1.TouchMovementMode
+end
+[018] :220:SETUPVAL       u_v10 = v0
+[020] :223:GETGLOBAL      v0 = getTouchModule
+[021] :223:CALL           v0 = v0()
+[022] :224:JUMPIFNOT      if v0 then -- goto #43
+[024] :225:GETGLOBAL      v1 = setClickToMove
+[025] :225:CALL           v1()
+[027] :226:GETGLOBAL      v1 = setJumpModule
+[028] :226:GETUPVAL       v2 = u_v17
+[029] :226:CALL           v1(v2)
+[032] :228:CALL           v1:Enable()
+[033] :229:GETUPVAL       v2 = u_v20
+[035] :229:GETTABLEKS     v1 = v2.Touch
+[037] :229:SETTABLEKS     v1.Current = v0
+[038] :231:GETUPVAL       v1 = u_v17
+[039] :231:JUMPIFNOT      if v1 then -- goto #43
+[040] :231:GETUPVAL       v1 = u_v28
+[043] :231:CALL           v1:Enable()
+[044] :236:GETUPVAL       v2 = u_v20
+[046] :236:GETTABLEKS     v1 = v2.Touch
+[049] :236:CALL           v1:DisconnectEvents()
+[050] :237:GETUPVAL       v2 = u_v20
+[052] :237:GETTABLEKS     v1 = v2.Touch
+[053] :237:GETUPVAL       v2 = u_v7
+[054] :237:LOADK          v4 = "DevTouchMovementMode"
+[057] :237:CALL           v2 = v2:GetPropertyChangedSignal(v4)
+[058] :237:DUPCLOSURE     v4 = function()
+-- proto pool id: 9
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 7
+-- size constants: 2
+-- lineinfo gap: 24
+-- max stack size: 2
+-- is typed: false
+[001] :238:GETUPVAL       v1 = u_v20
+[003] :238:GETTABLEKS     v0 = v1.Touch
+[006] :238:CALL           v0:RefreshControlStyle()
+[007] :239:RETURN         return
+end
+[062] :237:CALL           v2 = v2:connect(v4)
+[064] :237:SETTABLEKS     v1.LocalPlayerChangedCon = v2
+[065] :240:GETUPVAL       v2 = u_v20
+[067] :240:GETTABLEKS     v1 = v2.Touch
+[068] :240:GETUPVAL       v2 = u_v5
+[069] :240:LOADK          v4 = "TouchMovementMode"
+[072] :240:CALL           v2 = v2:GetPropertyChangedSignal(v4)
+[073] :240:DUPCLOSURE     v4 = function()
+-- proto pool id: 10
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 7
+-- size constants: 2
+-- lineinfo gap: 24
+-- max stack size: 2
+-- is typed: false
+[001] :241:GETUPVAL       v1 = u_v20
+[003] :241:GETTABLEKS     v0 = v1.Touch
+[006] :241:CALL           v0:RefreshControlStyle()
+[007] :242:RETURN         return
+end
+[077] :240:CALL           v2 = v2:connect(v4)
+[079] :240:SETTABLEKS     v1.GameSettingsChangedCon = v2
+[080] :243:RETURN         return
+end
+v32 = Enable
+[311] :216:GETTABLEKS     v33 = v20.Touch
+[313] :216:SETTABLEKS     v33.Enable = v32
+[314] :244:NEWCLOSURE     
+local function Disable(p8)
+-- proto pool id: 12
+-- num upvalues: 8
+-- num inner protos: 0
+-- size instructions: 42
+-- size constants: 9
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :245:GETUPVAL       v1 = u_v20
+[003] :245:GETTABLEKS     v0 = v1.Touch
+[006] :245:CALL           v0:DisconnectEvents()
+[008] :247:GETGLOBAL      v0 = getTouchModule
+[009] :247:CALL           v0 = v0()
+[010] :249:GETUPVAL       v1 = u_v25
+[012] :249:JUMPIFEQ       if v0 == v1 then -- goto #22
+[013] :250:GETUPVAL       v1 = u_v27
+[015] :250:JUMPIFEQ       if v0 == v1 then -- goto #22
+[016] :251:GETUPVAL       v1 = u_v26
+[018] :251:JUMPIFEQ       if v0 == v1 then -- goto #22
+[019] :252:GETUPVAL       v1 = u_v24
+[021] :252:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #33
+end
+end
+end
+[024] :253:CALL           v1:Disable()
+[026] :254:GETGLOBAL      v1 = setJumpModule
+[027] :254:LOADB          v2 = false
+[028] :254:CALL           v1(v2)
+[029] :255:GETUPVAL       v1 = u_v28
+[032] :255:CALL           v1:Disable()
+end
+[033] :260:GETUPVAL       v1 = u_v10
+[035] :260:GETIMPORT      v2 = Enum.ComputerMovementMode.ClickToMove
+[037] :260:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #42
+[038] :261:GETUPVAL       v1 = u_v29
+[041] :261:CALL           v1:Disable()
+end
+[042] :263:RETURN         return
+end
+v32 = Disable
+[324] :244:GETTABLEKS     v33 = v20.Touch
+[326] :244:SETTABLEKS     v33.Disable = v32
+[327] :265:NEWCLOSURE     
+local function getKeyboardModule()
+-- proto pool id: 13
+-- num upvalues: 4
+-- num inner protos: 0
+-- size instructions: 36
+-- size constants: 11
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :268:LOADNIL        v0 = nil
+[002] :269:GETUPVAL       v1 = u_v12
+[003] :269:JUMPIF         if not v1 then -- goto #17
+[004] :270:GETUPVAL       v1 = u_v11
+[006] :270:GETIMPORT      v2 = Enum.DevComputerMovementMode.KeyboardMouse
+[008] :270:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #11
+[009] :271:GETUPVAL       v0 = u_v31
+[010] :271:RETURN         return v0
+end
+[011] :272:GETUPVAL       v1 = u_v11
+[013] :272:GETIMPORT      v2 = Enum.DevComputerMovementMode.ClickToMove
+[015] :272:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #36
+[016] :273:GETUPVAL       v0 = u_v31
+end
+[017] :273:RETURN         return v0
+[018] :276:GETUPVAL       v1 = u_v10
+[020] :276:GETIMPORT      v2 = Enum.ComputerMovementMode.KeyboardMouse
+[022] :276:JUMPIFEQ       if v1 == v2 then -- goto #28
+[023] :276:GETUPVAL       v1 = u_v10
+[025] :276:GETIMPORT      v2 = Enum.ComputerMovementMode.Default
+[027] :276:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #30
+end
+[028] :277:GETUPVAL       v0 = u_v31
+[029] :277:RETURN         return v0
+end
+[030] :278:GETUPVAL       v1 = u_v10
+[032] :278:GETIMPORT      v2 = Enum.ComputerMovementMode.ClickToMove
+[034] :278:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #36
+[035] :279:GETUPVAL       v0 = u_v31
+end
+end
+[036] :283:RETURN         return v0
+end
+v32 = getKeyboardModule
+[333] :286:NEWTABLE       v33 = {}
+[335] :286:SETTABLEKS     v20.Keyboard = v33
+[336] :287:DUPCLOSURE     
+local function RefreshControlStyle(p9)
+-- proto pool id: 14
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 13
+-- size constants: 3
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :288:GETUPVAL       v1 = u_v20
+[003] :288:GETTABLEKS     v0 = v1.Keyboard
+[006] :288:CALL           v0:Disable()
+[007] :289:GETUPVAL       v1 = u_v20
+[009] :289:GETTABLEKS     v0 = v1.Keyboard
+[012] :289:CALL           v0:Enable()
+[013] :290:RETURN         return
+end
+v33 = RefreshControlStyle
+[339] :287:GETTABLEKS     v34 = v20.Keyboard
+[341] :287:SETTABLEKS     v34.RefreshControlStyle = v33
+[342] :291:NEWCLOSURE     
+local function Enable(p10)
+-- proto pool id: 17
+-- num upvalues: 8
+-- num inner protos: 2
+-- size instructions: 66
+-- size constants: 16
+-- lineinfo gap: 24
+-- max stack size: 6
+-- is typed: false
+[001] :292:GETUPVAL       v1 = u_v7
+[003] :292:GETTABLEKS     v0 = v1.DevComputerMovementMode
+[004] :292:SETUPVAL       u_v11 = v0
+[005] :293:GETUPVAL       v1 = u_v11
+[007] :293:GETIMPORT      v2 = Enum.DevComputerMovementMode.UserChoice
+[009] :293:JUMPIFEQ       if v1 == v2 then -- goto #11
+[010] :293:LOADB          v0 = false +1
+end
+[011] :293:LOADB          v0 = true
+[012] :293:SETUPVAL       u_v12 = v0
+[013] :294:GETUPVAL       v0 = u_v12
+[014] :294:JUMPIFNOT      if v0 then -- goto #18
+[015] :295:GETUPVAL       v1 = u_v5
+[017] :295:GETTABLEKS     v0 = v1.ComputerMovementMode
+end
+[018] :295:SETUPVAL       u_v10 = v0
+[019] :298:GETUPVAL       v0 = u_v32
+[020] :298:CALL           v0 = v0()
+[021] :299:JUMPIFNOT      if v0 then -- goto #24
+[024] :300:CALL           v1:Enable()
+[025] :303:GETUPVAL       v1 = u_v10
+[027] :303:GETIMPORT      v2 = Enum.ComputerMovementMode.ClickToMove
+[029] :303:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #34
+[030] :304:GETUPVAL       v1 = u_v29
+[033] :304:CALL           v1:Enable()
+end
+[034] :307:GETUPVAL       v2 = u_v20
+[036] :307:GETTABLEKS     v1 = v2.Keyboard
+[039] :307:CALL           v1:DisconnectEvents()
+[040] :308:GETUPVAL       v2 = u_v20
+[042] :308:GETTABLEKS     v1 = v2.Keyboard
+[043] :308:GETUPVAL       v3 = u_v7
+[045] :308:GETTABLEKS     v2 = v3.Changed
+[046] :308:DUPCLOSURE     v4 = function(p11)
+-- proto pool id: 15
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 9
+-- size constants: 3
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[002] :309:JUMPXEQKS      if p11 == "DevComputerMovementMode" then -- goto #9
+[003] :310:GETUPVAL       v1 = u_v20
+[005] :310:GETTABLEKS     v0 = v1.Keyboard
+[008] :310:CALL           v0:RefreshControlStyle()
+end
+[009] :312:RETURN         return
+end
+[050] :308:CALL           v2 = v2:connect(v4)
+[052] :308:SETTABLEKS     v1.LocalPlayerChangedCon = v2
+[053] :314:GETUPVAL       v2 = u_v20
+[055] :314:GETTABLEKS     v1 = v2.Keyboard
+[056] :314:GETUPVAL       v3 = u_v5
+[058] :314:GETTABLEKS     v2 = v3.Changed
+[059] :314:DUPCLOSURE     v4 = function(p12)
+-- proto pool id: 16
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 9
+-- size constants: 3
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[002] :315:JUMPXEQKS      if p12 == "ComputerMovementMode" then -- goto #9
+[003] :316:GETUPVAL       v1 = u_v20
+[005] :316:GETTABLEKS     v0 = v1.Keyboard
+[008] :316:CALL           v0:RefreshControlStyle()
+end
+[009] :318:RETURN         return
+end
+[063] :314:CALL           v2 = v2:connect(v4)
+[065] :314:SETTABLEKS     v1.GameSettingsChangedCon = v2
+[066] :319:RETURN         return
+end
+v33 = Enable
+[352] :291:GETTABLEKS     v34 = v20.Keyboard
+[354] :291:SETTABLEKS     v34.Enable = v33
+[355] :320:DUPCLOSURE     
+local function DisconnectEvents(p13)
+-- proto pool id: 18
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 41
+-- size constants: 4
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :321:GETUPVAL       v2 = u_v20
+[003] :321:GETTABLEKS     v1 = v2.Keyboard
+[005] :321:GETTABLEKS     v0 = v1.LocalPlayerChangedCon
+[006] :321:JUMPIFNOT      if v0 then -- goto #20
+[007] :322:GETUPVAL       v2 = u_v20
+[009] :322:GETTABLEKS     v1 = v2.Keyboard
+[011] :322:GETTABLEKS     v0 = v1.LocalPlayerChangedCon
+[014] :322:CALL           v0:disconnect()
+[015] :323:GETUPVAL       v1 = u_v20
+[017] :323:GETTABLEKS     v0 = v1.Keyboard
+[018] :323:LOADNIL        v1 = nil
+[020] :323:SETTABLEKS     v0.LocalPlayerChangedCon = v1
+[021] :325:GETUPVAL       v2 = u_v20
+[023] :325:GETTABLEKS     v1 = v2.Keyboard
+[025] :325:GETTABLEKS     v0 = v1.GameSettingsChangedCon
+[026] :325:JUMPIFNOT      if v0 then -- goto #40
+[027] :326:GETUPVAL       v2 = u_v20
+[029] :326:GETTABLEKS     v1 = v2.Keyboard
+[031] :326:GETTABLEKS     v0 = v1.GameSettingsChangedCon
+[034] :326:CALL           v0:disconnect()
+[035] :327:GETUPVAL       v1 = u_v20
+[037] :327:GETTABLEKS     v0 = v1.Keyboard
+[038] :327:LOADNIL        v1 = nil
+[040] :327:SETTABLEKS     v0.GameSettingsChangedCon = v1
+[041] :329:RETURN         return
+end
+v33 = DisconnectEvents
+[358] :320:GETTABLEKS     v34 = v20.Keyboard
+[360] :320:SETTABLEKS     v34.DisconnectEvents = v33
+[361] :330:NEWCLOSURE     
+local function Disable(p14)
+-- proto pool id: 19
+-- num upvalues: 4
+-- num inner protos: 0
+-- size instructions: 22
+-- size constants: 7
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :331:GETUPVAL       v1 = u_v20
+[003] :331:GETTABLEKS     v0 = v1.Keyboard
+[006] :331:CALL           v0:DisconnectEvents()
+[007] :332:GETUPVAL       v0 = u_v32
+[008] :332:CALL           v0 = v0()
+[009] :333:JUMPIFNOT      if v0 then -- goto #12
+[012] :334:CALL           v1:Disable()
+[013] :339:GETUPVAL       v1 = u_v10
+[015] :339:GETIMPORT      v2 = Enum.ComputerMovementMode.ClickToMove
+[017] :339:JUMPIFNOTEQ    if v1 ~= v2 then -- goto #22
+[018] :340:GETUPVAL       v1 = u_v29
+[021] :340:CALL           v1:Disable()
+end
+[022] :342:RETURN         return
+end
+v33 = Disable
+[367] :330:GETTABLEKS     v34 = v20.Keyboard
+[369] :330:SETTABLEKS     v34.Disable = v33
+[371] :344:NEWTABLE       v33 = {}
+[373] :344:SETTABLEKS     v20.VRNavigation = v33
+[374] :346:DUPCLOSURE     
+local function Enable(p15)
+-- proto pool id: 20
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 5
+-- size constants: 1
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :347:GETUPVAL       v0 = u_v30
+[004] :347:CALL           v0:Enable()
+[005] :348:RETURN         return
+end
+v33 = Enable
+[377] :346:GETTABLEKS     v34 = v20.VRNavigation
+[379] :346:SETTABLEKS     v34.Enable = v33
+[380] :350:DUPCLOSURE     
+local function Disable(p16)
+-- proto pool id: 21
+-- num upvalues: 1
+-- num inner protos: 0
+-- size instructions: 5
+-- size constants: 1
+-- lineinfo gap: 24
+-- max stack size: 3
+-- is typed: false
+[001] :351:GETUPVAL       v0 = u_v30
+[004] :351:CALL           v0:Disable()
+[005] :352:RETURN         return
+end
+v33 = Disable
+[383] :350:GETTABLEKS     v34 = v20.VRNavigation
+[385] :606:SETTABLEKS     v34.Disable = v33
+[387] :612:GETIMPORT      v33 = require
+[388] :612:LOADK          v36 = "VehicleController"
+[391] :612:CALL           ... = v34:WaitForChild(v36)
+[392] :612:CALL           v33 = v33(...)
+[393] :617:NEWCLOSURE     
+local function createTouchGuiContainer()
+-- proto pool id: 22
+-- num upvalues: 8
+-- num inner protos: 0
+-- size instructions: 76
+-- size constants: 16
+-- lineinfo gap: 24
+-- max stack size: 6
+-- is typed: false
+[001] :362:GETUPVAL       v0 = u_v13
+[002] :362:JUMPIFNOT      if v0 then -- goto #6
+[003] :362:GETUPVAL       v0 = u_v13
+[006] :362:CALL           v0:Destroy()
+[008] :366:GETIMPORT      v0 = Instance.new
+[009] :366:LOADK          v1 = "ScreenGui"
+[010] :366:CALL           v0 = v0(v1)
+[011] :366:SETUPVAL       u_v13 = v0
+[012] :367:GETUPVAL       v0 = u_v13
+[013] :367:LOADK          v1 = "TouchGui"
+[015] :367:SETTABLEKS     v0.Name = v1
+[016] :368:GETUPVAL       v0 = u_v13
+[017] :368:LOADB          v1 = false
+[019] :368:SETTABLEKS     v0.ResetOnSpawn = v1
+[020] :369:GETUPVAL       v0 = u_v13
+[021] :369:GETUPVAL       v1 = u_v8
+[023] :369:SETTABLEKS     v0.Parent = v1
+[025] :371:GETIMPORT      v0 = Instance.new
+[026] :371:LOADK          v1 = "Frame"
+[027] :371:CALL           v0 = v0(v1)
+[028] :371:SETUPVAL       u_v14 = v0
+[029] :372:GETUPVAL       v0 = u_v14
+[030] :372:LOADK          v1 = "TouchControlFrame"
+[032] :372:SETTABLEKS     v0.Name = v1
+[033] :373:GETUPVAL       v0 = u_v14
+[035] :373:GETIMPORT      v1 = UDim2.new
+[036] :373:LOADN          v2 = 1
+[037] :373:LOADN          v3 = 0
+[038] :373:LOADN          v4 = 1
+[039] :373:LOADN          v5 = 0
+[040] :373:CALL           v1 = v1(v2, v3, v4, v5)
+[042] :373:SETTABLEKS     v0.Size = v1
+[043] :374:GETUPVAL       v0 = u_v14
+[044] :374:LOADN          v1 = 1
+[046] :374:SETTABLEKS     v0.BackgroundTransparency = v1
+[047] :375:GETUPVAL       v0 = u_v14
+[048] :375:GETUPVAL       v1 = u_v13
+[050] :375:SETTABLEKS     v0.Parent = v1
+[051] :377:GETUPVAL       v0 = u_v25
+[052] :377:GETUPVAL       v2 = u_v14
+[055] :377:CALL           v0:Create(v2)
+[056] :378:GETUPVAL       v0 = u_v27
+[057] :378:GETUPVAL       v2 = u_v14
+[060] :378:CALL           v0:Create(v2)
+[061] :379:GETUPVAL       v0 = u_v26
+[062] :379:GETUPVAL       v2 = u_v14
+[065] :379:CALL           v0:Create(v2)
+[066] :380:GETUPVAL       v0 = u_v28
+[067] :380:GETUPVAL       v2 = u_v14
+[070] :380:CALL           v0:Create(v2)
+[071] :381:GETUPVAL       v0 = u_v24
+[072] :381:GETUPVAL       v2 = u_v14
+[075] :381:CALL           v0:Create(v2)
+[076] :382:RETURN         return
+end
+v34 = createTouchGuiContainer
+[403] :642:GETTABLEKS     v35 = v7.Changed
+[404] :642:NEWCLOSURE     v37 = function(p17)
+-- proto pool id: 23
+-- num upvalues: 4
+-- num inner protos: 0
+-- size instructions: 29
+-- size constants: 9
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[001] :387:GETUPVAL       v0 = u_v6
+[003] :387:GETIMPORT      v1 = Enum.UserInputType.Touch
+[005] :387:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #16
+[007] :387:JUMPXEQKS      if p17 == "DevTouchMovementMode" then -- goto #16
+[008] :388:GETUPVAL       v0 = u_v21
+[009] :388:GETUPVAL       v3 = u_v20
+[011] :388:GETTABLEKS     v2 = v3.Touch
+[014] :388:CALL           v0:SwitchTo(v2)
+[015] :388:RETURN         return
+end
+end
+[016] :389:GETUPVAL       v1 = u_v2
+[018] :389:GETTABLEKS     v0 = v1.KeyboardEnabled
+[019] :389:JUMPIFNOT      if v0 then -- goto #28
+[021] :389:JUMPXEQKS      if p17 == "DevComputerMovementMode" then -- goto #29
+[022] :390:GETUPVAL       v0 = u_v21
+[023] :390:GETUPVAL       v3 = u_v20
+[025] :390:GETTABLEKS     v2 = v3.Keyboard
+[028] :390:CALL           v0:SwitchTo(v2)
+end
+[029] :392:RETURN         return
+end
+[411] :642:CALL           v35:connect(v37)
+[413] :650:GETTABLEKS     v35 = v5.Changed
+[414] :650:NEWCLOSURE     v37 = function(p18)
+-- proto pool id: 24
+-- num upvalues: 5
+-- num inner protos: 0
+-- size instructions: 30
+-- size constants: 5
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[001] :395:GETUPVAL       v0 = u_v12
+[002] :395:JUMPIF         if not v0 then -- goto #3
+end
+[003] :395:RETURN         return
+[005] :396:JUMPXEQKS      if p18 ~= "TouchMovementMode" then -- goto #8
+[007] :396:JUMPXEQKS      if p18 == "ComputerMovementMode" then -- goto #30
+end
+[008] :397:GETUPVAL       v1 = u_v5
+[009] :397:GETTABLE       v0 = v1[p18]
+[010] :397:SETUPVAL       u_v10 = v0
+[012] :398:JUMPXEQKS      if p18 == "TouchMovementMode" then -- goto #21
+[013] :399:GETUPVAL       v0 = u_v21
+[014] :399:GETUPVAL       v3 = u_v20
+[016] :399:GETTABLEKS     v2 = v3.Touch
+[019] :399:CALL           v0:SwitchTo(v2)
+[020] :399:RETURN         return
+end
+[022] :400:JUMPXEQKS      if p18 == "ComputerMovementMode" then -- goto #30
+[023] :401:GETUPVAL       v0 = u_v21
+[024] :401:GETUPVAL       v3 = u_v20
+[026] :401:GETTABLEKS     v2 = v3.Keyboard
+[029] :401:CALL           v0:SwitchTo(v2)
+end
+end
+[030] :404:RETURN         return
+end
+[422] :650:CALL           v35:connect(v37)
+[424] :664:GETTABLEKS     v35 = v2.Changed
+[425] :664:NEWCLOSURE     v37 = function(p19)
+-- proto pool id: 25
+-- num upvalues: 5
+-- num inner protos: 0
+-- size instructions: 42
+-- size constants: 7
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[002] :409:JUMPXEQKS      if p19 == "ModalEnabled" then -- goto #42
+[003] :410:GETUPVAL       v1 = u_v2
+[005] :410:GETTABLEKS     v0 = v1.ModalEnabled
+[006] :410:SETUPVAL       u_v15 = v0
+[007] :412:GETUPVAL       v0 = u_v6
+[009] :412:GETIMPORT      v1 = Enum.UserInputType.Touch
+[011] :412:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #42
+[012] :413:GETUPVAL       v1 = u_v21
+[014] :413:GETTABLEKS     v0 = v1.Current
+[015] :413:GETUPVAL       v2 = u_v20
+[017] :413:GETTABLEKS     v1 = v2.Touch
+[019] :413:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #28
+[020] :413:GETUPVAL       v0 = u_v15
+[021] :413:JUMPIFNOT      if v0 then -- goto #27
+[022] :414:GETUPVAL       v0 = u_v21
+[023] :414:LOADNIL        v2 = nil
+[026] :414:CALL           v0:SwitchTo(v2)
+end
+[027] :414:RETURN         return
+end
+[028] :415:GETUPVAL       v1 = u_v21
+[030] :415:GETTABLEKS     v0 = v1.Current
+[032] :415:JUMPXEQKNIL    if v0 == nil then -- goto #42
+[033] :415:GETUPVAL       v0 = u_v15
+[034] :415:JUMPIF         if not v0 then -- goto #41
+[035] :416:GETUPVAL       v0 = u_v21
+[036] :416:GETUPVAL       v3 = u_v20
+[038] :416:GETTABLEKS     v2 = v3.Touch
+[041] :416:CALL           v0:SwitchTo(v2)
+end
+end
+end
+[042] :420:RETURN         return
+end
+[433] :664:CALL           v35:connect(v37)
+[436] :678:CALL           v35 = v35:GetClickToMoveFailStateChanged()
+[437] :678:MOVE           v16 = v35
+[438] :680:JUMPIFNOT      if v16 then -- goto #447
+[440] :681:GETTABLEKS     v35 = v16.Event
+[441] :681:NEWCLOSURE     v37 = function(p20)
+-- proto pool id: 26
+-- num upvalues: 3
+-- num inner protos: 0
+-- size instructions: 20
+-- size constants: 5
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :426:GETUPVAL       v0 = u_v6
+[003] :426:GETIMPORT      v1 = Enum.UserInputType.Touch
+[005] :426:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #20
+[006] :426:GETUPVAL       v0 = u_v19
+[007] :426:JUMPIFNOT      if v0 then -- goto #19
+[008] :427:JUMPIFNOT      if p20 then -- goto #14
+[009] :428:GETUPVAL       v0 = u_v21
+[010] :428:GETUPVAL       v2 = u_v19
+[013] :428:CALL           v0:SwitchTo(v2)
+end
+[014] :428:RETURN         return
+[015] :430:GETUPVAL       v0 = u_v21
+[016] :430:LOADNIL        v2 = nil
+[019] :430:CALL           v0:SwitchTo(v2)
+end
+[020] :433:RETURN         return
+end
+[447] :681:CALL           v35:connect(v37)
+[448] :692:NEWCLOSURE     v35 = function(p21)
+-- proto pool id: 27
+-- num upvalues: 4
+-- num inner protos: 0
+-- size instructions: 92
+-- size constants: 28
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[001] :437:SETUPVAL       u_v6 = p21
+[002] :439:GETUPVAL       v1 = u_v3
+[004] :439:GETTABLEKS     v0 = v1.VREnabled
+[005] :439:JUMPIFNOT      if v0 then -- goto #13
+[006] :440:GETUPVAL       v0 = u_v21
+[007] :440:GETUPVAL       v3 = u_v20
+[009] :440:GETTABLEKS     v2 = v3.VRNavigation
+[012] :440:CALL           v0:SwitchTo(v2)
+end
+[013] :441:RETURN         return
+[014] :444:GETUPVAL       v0 = u_v6
+[016] :444:GETIMPORT      v1 = Enum.UserInputType.Touch
+[018] :444:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #27
+[019] :445:GETUPVAL       v0 = u_v21
+[020] :445:GETUPVAL       v3 = u_v20
+[022] :445:GETTABLEKS     v2 = v3.Touch
+[025] :445:CALL           v0:SwitchTo(v2)
+[026] :445:RETURN         return
+end
+[027] :446:GETUPVAL       v0 = u_v6
+[029] :446:GETIMPORT      v1 = Enum.UserInputType.Keyboard
+[031] :446:JUMPIFEQ       if v0 == v1 then -- goto #57
+[032] :447:GETUPVAL       v0 = u_v6
+[034] :447:GETIMPORT      v1 = Enum.UserInputType.MouseButton1
+[036] :447:JUMPIFEQ       if v0 == v1 then -- goto #57
+[037] :448:GETUPVAL       v0 = u_v6
+[039] :448:GETIMPORT      v1 = Enum.UserInputType.MouseButton2
+[041] :448:JUMPIFEQ       if v0 == v1 then -- goto #57
+[042] :449:GETUPVAL       v0 = u_v6
+[044] :449:GETIMPORT      v1 = Enum.UserInputType.MouseButton3
+[046] :449:JUMPIFEQ       if v0 == v1 then -- goto #57
+[047] :450:GETUPVAL       v0 = u_v6
+[049] :450:GETIMPORT      v1 = Enum.UserInputType.MouseWheel
+[051] :450:JUMPIFEQ       if v0 == v1 then -- goto #57
+[052] :451:GETUPVAL       v0 = u_v6
+[054] :451:GETIMPORT      v1 = Enum.UserInputType.MouseMovement
+[056] :451:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #65
+end
+end
+end
+end
+end
+[057] :452:GETUPVAL       v0 = u_v21
+[058] :452:GETUPVAL       v3 = u_v20
+[060] :452:GETTABLEKS     v2 = v3.Keyboard
+[063] :452:CALL           v0:SwitchTo(v2)
+[064] :452:RETURN         return
+end
+[065] :453:GETUPVAL       v0 = u_v6
+[067] :453:GETIMPORT      v1 = Enum.UserInputType.Gamepad1
+[069] :453:JUMPIFEQ       if v0 == v1 then -- goto #85
+[070] :454:GETUPVAL       v0 = u_v6
+[072] :454:GETIMPORT      v1 = Enum.UserInputType.Gamepad2
+[074] :454:JUMPIFEQ       if v0 == v1 then -- goto #85
+[075] :455:GETUPVAL       v0 = u_v6
+[077] :455:GETIMPORT      v1 = Enum.UserInputType.Gamepad3
+[079] :455:JUMPIFEQ       if v0 == v1 then -- goto #85
+[080] :456:GETUPVAL       v0 = u_v6
+[082] :456:GETIMPORT      v1 = Enum.UserInputType.Gamepad4
+[084] :456:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #92
+end
+end
+end
+[085] :457:GETUPVAL       v0 = u_v21
+[086] :457:GETUPVAL       v3 = u_v20
+[088] :457:GETTABLEKS     v2 = v3.Gamepad
+[091] :457:CALL           v0:SwitchTo(v2)
+end
+[092] :459:RETURN         return
+end
+[453] :717:JUMPIFNOT      if v9 then -- goto #455
+[454] :718:MOVE           v36 = v34
+end
+[455] :718:CALL           v36()
+[458] :721:CALL           v36:Init()
+[460] :723:GETTABLEKS     v36 = v2.GamepadDisconnected
+[461] :723:DUPCLOSURE     v38 = function(p22)
+-- proto pool id: 28
+-- num upvalues: 5
+-- num inner protos: 0
+-- size instructions: 35
+-- size constants: 6
+-- lineinfo gap: 24
+-- max stack size: 6
+-- is typed: false
+[001] :468:GETUPVAL       v0 = u_v2
+[004] :468:CALL           v0 = v0:GetConnectedGamepads()
+[005] :469:LENGTH         v1 = #v0
+[006] :469:LOADN          v2 = 0
+[008] :469:JUMPIFNOTLT    if v2 < v1 then -- goto #10
+[009] :469:RETURN         return
+end
+[010] :471:GETUPVAL       v2 = u_v3
+[012] :471:GETTABLEKS     v1 = v2.VREnabled
+[013] :471:JUMPIF         if not v1 then -- goto #34
+[014] :472:GETUPVAL       v2 = u_v2
+[016] :472:GETTABLEKS     v1 = v2.KeyboardEnabled
+[017] :472:JUMPIFNOT      if v1 then -- goto #25
+[018] :473:GETUPVAL       v1 = u_v21
+[019] :473:GETUPVAL       v4 = u_v20
+[021] :473:GETTABLEKS     v3 = v4.Keyboard
+[024] :473:CALL           v1:SwitchTo(v3)
+end
+[025] :473:RETURN         return
+[026] :474:GETUPVAL       v1 = u_v9
+[027] :474:JUMPIFNOT      if v1 then -- goto #34
+[028] :475:GETUPVAL       v1 = u_v21
+[029] :475:GETUPVAL       v4 = u_v20
+[031] :475:GETTABLEKS     v3 = v4.Touch
+[034] :475:CALL           v1:SwitchTo(v3)
+[035] :478:RETURN         return
+end
+[469] :723:CALL           v36:connect(v38)
+[471] :736:GETTABLEKS     v36 = v2.GamepadConnected
+[472] :736:DUPCLOSURE     v38 = function(p23)
+-- proto pool id: 29
+-- num upvalues: 3
+-- num inner protos: 0
+-- size instructions: 12
+-- size constants: 3
+-- lineinfo gap: 24
+-- max stack size: 5
+-- is typed: false
+[001] :481:GETUPVAL       v1 = u_v3
+[003] :481:GETTABLEKS     v0 = v1.VREnabled
+[004] :481:JUMPIF         if not v0 then -- goto #11
+[005] :482:GETUPVAL       v0 = u_v21
+[006] :482:GETUPVAL       v3 = u_v20
+[008] :482:GETTABLEKS     v2 = v3.Gamepad
+[011] :482:CALL           v0:SwitchTo(v2)
+[012] :484:RETURN         return
+end
+[478] :736:CALL           v36:connect(v38)
+[479] :742:MOVE           v36 = v35
+[482] :742:CALL           ... = v37:GetLastInputType()
+[483] :742:CALL           v36(...)
+[485] :743:GETTABLEKS     v36 = v2.LastInputTypeChanged
+[486] :743:MOVE           v38 = v35
+[489] :743:CALL           v36:connect(v38)
+[490] :745:LOADK          v38 = "VREnabled"
+[493] :745:CALL           v36 = v36:GetPropertyChangedSignal(v38)
+[494] :745:DUPCLOSURE     v38 = function()
+-- proto pool id: 30
+-- num upvalues: 3
+-- num inner protos: 0
+-- size instructions: 12
+-- size constants: 3
+-- lineinfo gap: 24
+-- max stack size: 4
+-- is typed: false
+[001] :490:GETUPVAL       v1 = u_v3
+[003] :490:GETTABLEKS     v0 = v1.VREnabled
+[004] :490:JUMPIFNOT      if v0 then -- goto #11
+[005] :491:GETUPVAL       v0 = u_v21
+[006] :491:GETUPVAL       v3 = u_v20
+[008] :491:GETTABLEKS     v2 = v3.VRNavigation
+[011] :491:CALL           v0:SwitchTo(v2)
+[012] :493:RETURN         return
+end
+[500] :745:CALL           v36:Connect(v38)
+[502] :751:RETURN         return
