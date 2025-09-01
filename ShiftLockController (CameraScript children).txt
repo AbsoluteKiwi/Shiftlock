@@ -1,690 +1,212 @@
--- Decompiled with the Synapse X Luau decompiler.
-[003] :015:GETIMPORT      v0 = game
-[004] :015:LOADK          v2 = "Players"
-[007] :015:CALL           v0 = v0:GetService(v2)
-[009] :016:GETIMPORT      v1 = game
-[010] :016:LOADK          v3 = "UserInputService"
-[013] :016:CALL           v1 = v1:GetService(v3)
-[015] :018:GETIMPORT      v2 = UserSettings
-[016] :018:CALL           v2 = v2()
-[018] :019:GETTABLEKS     v3 = v2.GameSettings
-[020] :021:NEWTABLE       v4 = {}
-[022] :024:GETTABLEKS     v5 = v0.LocalPlayer
-[023] :024:JUMPIF         if not v5 then -- goto #29
-[025] :025:GETTABLEKS     v5 = v0.PlayerAdded
-[028] :025:CALL           v5:wait()
+--!nonstrict
+--[[
+// FileName: ShiftLockController
+// Written by: jmargh
+// Version 1.2
+// Description: Manages the state of shift lock mode
+ 
+// Required by:
+RootCamera
+ 
+// Note: ContextActionService sinks keys, so until we allow binding to ContextActionService without sinking
+// keys, this module will use UserInputService.
+--]]
+ 
+local Players = game:GetService('Players')
+local UserInputService = game:GetService('UserInputService')
+-- Settings and GameSettings are read only
+local Settings = UserSettings()    -- ignore warning
+local GameSettings = Settings.GameSettings
+ 
+local ShiftLockController = {}
+ 
+--[[ Script Variables ]]--
+while not Players.LocalPlayer do
+    Players.PlayerAdded:wait()
 end
-[029] :024:JUMPBACK       -- jump back to #21
-[031] :028:GETTABLEKS     v5 = v0.LocalPlayer
-[034] :029:CALL           v6 = v6:GetMouse()
-[035] :030:LOADK          v9 = "PlayerGui"
-[038] :030:CALL           v7 = v7:WaitForChild(v9)
-[039] :031:LOADNIL        v8 = nil
-[040] :032:LOADNIL        v9 = nil
-[041] :033:LOADNIL        v10 = nil
-[042] :034:LOADB          v11 = false
-[043] :035:LOADB          v12 = false
-[044] :036:LOADB          v13 = false
-[045] :037:LOADB          v14 = false
-[047] :040:GETIMPORT      v15 = Instance.new
-[048] :040:LOADK          v16 = "BindableEvent"
-[049] :040:CALL           v15 = v15(v16)
-[051] :040:SETTABLEKS     v4.OnShiftLockToggled = v15
-[052] :050:LOADB          v11 = true
-[053] :058:NEWCLOSURE     
+ 
+local LocalPlayer = Players.LocalPlayer
+local Mouse = LocalPlayer:GetMouse()
+local PlayerGui = LocalPlayer:WaitForChild('PlayerGui')
+local ScreenGui = nil
+local ShiftLockIcon = nil
+local InputCn = nil
+local IsShiftLockMode = false
+local IsShiftLocked = false
+local IsActionBound = false
+local IsInFirstPerson = false
+ 
+-- Toggle Event
+ShiftLockController.OnShiftLockToggled = Instance.new('BindableEvent')
+ 
+--[[ wrapping long conditional in function
+local function isShiftLockMode()
+    return LocalPlayer.DevEnableMouseLock and GameSettings.ControlMode == Enum.ControlMode.MouseLockSwitch and
+    LocalPlayer.DevComputerMovementMode ~= Enum.DevComputerMovementMode.ClickToMove and
+    GameSettings.ComputerMovementMode ~= Enum.ComputerMovementMode.ClickToMove and
+    LocalPlayer.DevComputerMovementMode ~= Enum.DevComputerMovementMode.Scriptable
+end
+]]
+IsShiftLockMode = true
+ 
+--[[ Constants ]]--
+local SHIFT_LOCK_OFF = 'rbxasset://textures/ui/mouseLock_off.png'
+local SHIFT_LOCK_ON = 'rbxasset://textures/ui/mouseLock_on.png'
+local SHIFT_LOCK_CURSOR = 'rbxasset://textures/MouseLockedCursor.png'
+ 
+--[[ Local Functions ]]--
 local function onShiftLockToggled()
--- proto pool id: 0
--- num upvalues: 4
--- num inner protos: 0
--- size instructions: 29
--- size constants: 8
--- lineinfo gap: 24
--- max stack size: 2
--- is typed: false
-[001] :059:GETUPVAL       v1 = u_v12
-[002] :059:NOT            v0 = not v1
-[003] :059:SETUPVAL       u_v12 = v0
-[004] :060:GETUPVAL       v0 = u_v12
-[005] :060:JUMPIFNOT      if v0 then -- goto #14
-[006] :061:GETUPVAL       v0 = u_v9
-[007] :061:LOADK          v1 = "rbxasset://textures/ui/mouseLock_on.png"
-[009] :061:SETTABLEKS     v0.Image = v1
-[010] :062:GETUPVAL       v0 = u_v6
-[011] :062:LOADK          v1 = "rbxasset://textures/MouseLockedCursor.png"
-[013] :062:SETTABLEKS     v0.Icon = v1
+    IsShiftLocked = not IsShiftLocked
+    if IsShiftLocked then
+        ShiftLockIcon.Image = SHIFT_LOCK_ON
+        Mouse.Icon = SHIFT_LOCK_CURSOR
+    else
+        ShiftLockIcon.Image = SHIFT_LOCK_OFF
+        Mouse.Icon = ""
+    end
+    ShiftLockController.OnShiftLockToggled:Fire()
 end
-[014] :062:JUMP           -- jump to #22
-[015] :064:GETUPVAL       v0 = u_v9
-[016] :064:LOADK          v1 = "rbxasset://textures/ui/mouseLock_off.png"
-[018] :064:SETTABLEKS     v0.Image = v1
-[019] :065:GETUPVAL       v0 = u_v6
-[020] :065:LOADK          v1 = ""
-[022] :065:SETTABLEKS     v0.Icon = v1
-[023] :067:GETUPVAL       v1 = u_v4
-[025] :067:GETTABLEKS     v0 = v1.OnShiftLockToggled
-[028] :067:CALL           v0:Fire()
-[029] :068:RETURN         return
-end
-v15 = onShiftLockToggled
-[058] :070:NEWCLOSURE     
+ 
 local function initialize()
--- proto pool id: 1
--- num upvalues: 6
--- num inner protos: 0
--- size instructions: 163
--- size constants: 26
--- lineinfo gap: 24
--- max stack size: 8
--- is typed: false
-[001] :071:GETUPVAL       v0 = u_v8
-[002] :071:JUMPIFNOT      if v0 then -- goto #8
-[003] :072:GETUPVAL       v0 = u_v8
-[006] :072:CALL           v0:Destroy()
-[007] :073:LOADNIL        v0 = nil
+    if ScreenGui then
+        ScreenGui:Destroy()
+        ScreenGui = nil
+    end
+    
+    local ScreenGui = Instance.new('ScreenGui')
+    ScreenGui.Name = "ControlGui"
+    ScreenGui.ResetOnSpawn = false
+    
+    if UserInputService.KeyboardEnabled then
+        local frame = Instance.new('Frame')
+        frame.Name = "BottomLeftControl"
+        frame.Size = UDim2.new(0, 130, 0, 46)
+        frame.Position = UDim2.new(0, 0, 1, -46)
+        frame.BackgroundTransparency = 1
+        frame.Parent = ScreenGui
+        
+        ShiftLockIcon = Instance.new('ImageButton')
+        ShiftLockIcon.Name = "MouseLockLabel"
+        ShiftLockIcon.Size = UDim2.new(0, 31, 0, 31)
+        ShiftLockIcon.Position = UDim2.new(0, 12, 0, 2)
+        ShiftLockIcon.BackgroundTransparency = 1
+        ShiftLockIcon.Image = IsShiftLocked and SHIFT_LOCK_ON or SHIFT_LOCK_OFF
+        ShiftLockIcon.Visible = true
+        ShiftLockIcon.Parent = frame
+    end
+    
+    if UserInputService.TouchEnabled then
+        ShiftLockIcon = Instance.new('ImageButton')
+        ShiftLockIcon.Name = "MouseLockLabel"
+        ShiftLockIcon.Size = UDim2.new(0, 60, 0, 60)
+        ShiftLockIcon.Position = UDim2.new(1, -220, 1, -270)
+        ShiftLockIcon.BackgroundTransparency = 1
+        ShiftLockIcon.Image = IsShiftLocked and SHIFT_LOCK_ON or SHIFT_LOCK_OFF
+        ShiftLockIcon.Visible = true
+        ShiftLockIcon.Parent = ScreenGui
+    end
+    
+    ShiftLockIcon.MouseButton1Click:Connect(onShiftLockToggled)
+    ScreenGui.Parent = PlayerGui
 end
-[008] :073:SETUPVAL       u_v8 = v0
-[010] :076:GETIMPORT      v0 = Instance.new
-[011] :076:LOADK          v1 = "ScreenGui"
-[012] :076:CALL           v0 = v0(v1)
-[013] :077:LOADK          v1 = "ControlGui"
-[015] :077:SETTABLEKS     v0.Name = v1
-[016] :078:LOADB          v1 = false
-[018] :078:SETTABLEKS     v0.ResetOnSpawn = v1
-[019] :080:GETUPVAL       v2 = u_v1
-[021] :080:GETTABLEKS     v1 = v2.KeyboardEnabled
-[022] :080:JUMPIFNOT      if v1 then -- goto #100
-[024] :081:GETIMPORT      v1 = Instance.new
-[025] :081:LOADK          v2 = "Frame"
-[026] :081:CALL           v1 = v1(v2)
-[027] :082:LOADK          v2 = "BottomLeftControl"
-[029] :082:SETTABLEKS     v1.Name = v2
-[031] :083:GETIMPORT      v2 = UDim2.new
-[032] :083:LOADN          v3 = 0
-[033] :083:LOADN          v4 = 130
-[034] :083:LOADN          v5 = 0
-[035] :083:LOADN          v6 = 46
-[036] :083:CALL           v2 = v2(v3, v4, v5, v6)
-[038] :083:SETTABLEKS     v1.Size = v2
-[040] :084:GETIMPORT      v2 = UDim2.new
-[041] :084:LOADN          v3 = 0
-[042] :084:LOADN          v4 = 0
-[043] :084:LOADN          v5 = 1
-[044] :084:LOADN          v6 = -46
-[045] :084:CALL           v2 = v2(v3, v4, v5, v6)
-[047] :084:SETTABLEKS     v1.Position = v2
-[048] :085:LOADN          v2 = 1
-[050] :085:SETTABLEKS     v1.BackgroundTransparency = v2
-[052] :086:SETTABLEKS     v1.Parent = v0
-[054] :088:GETIMPORT      v2 = Instance.new
-[055] :088:LOADK          v3 = "ImageButton"
-[056] :088:CALL           v2 = v2(v3)
-[057] :088:SETUPVAL       u_v9 = v2
-[058] :089:GETUPVAL       v2 = u_v9
-[059] :089:LOADK          v3 = "MouseLockLabel"
-[061] :089:SETTABLEKS     v2.Name = v3
-[062] :090:GETUPVAL       v2 = u_v9
-[064] :090:GETIMPORT      v3 = UDim2.new
-[065] :090:LOADN          v4 = 0
-[066] :090:LOADN          v5 = 31
-[067] :090:LOADN          v6 = 0
-[068] :090:LOADN          v7 = 31
-[069] :090:CALL           v3 = v3(v4, v5, v6, v7)
-[071] :090:SETTABLEKS     v2.Size = v3
-[072] :091:GETUPVAL       v2 = u_v9
-[074] :091:GETIMPORT      v3 = UDim2.new
-[075] :091:LOADN          v4 = 0
-[076] :091:LOADN          v5 = 12
-[077] :091:LOADN          v6 = 0
-[078] :091:LOADN          v7 = 2
-[079] :091:CALL           v3 = v3(v4, v5, v6, v7)
-[081] :091:SETTABLEKS     v2.Position = v3
-[082] :092:GETUPVAL       v2 = u_v9
-[083] :092:LOADN          v3 = 1
-[085] :092:SETTABLEKS     v2.BackgroundTransparency = v3
-[086] :093:GETUPVAL       v2 = u_v9
-[087] :093:GETUPVAL       v4 = u_v12
-[088] :093:JUMPIFNOT      if v4 then -- goto #90
-[089] :093:LOADK          v3 = "rbxasset://textures/ui/mouseLock_on.png"
+ 
+--[[ Public API ]]--
+function ShiftLockController:IsShiftLocked()
+    return IsShiftLockMode and IsShiftLocked
 end
-[090] :093:JUMP           -- jump to #91
-[091] :093:LOADK          v3 = "rbxasset://textures/ui/mouseLock_off.png"
-[093] :093:SETTABLEKS     v2.Image = v3
-[094] :094:GETUPVAL       v2 = u_v9
-[095] :094:LOADB          v3 = true
-[097] :094:SETTABLEKS     v2.Visible = v3
-[098] :095:GETUPVAL       v2 = u_v9
-[100] :095:SETTABLEKS     v2.Parent = v1
-[101] :098:GETUPVAL       v2 = u_v1
-[103] :098:GETTABLEKS     v1 = v2.TouchEnabled
-[104] :098:JUMPIFNOT      if v1 then -- goto #152
-[106] :099:GETIMPORT      v1 = Instance.new
-[107] :099:LOADK          v2 = "ImageButton"
-[108] :099:CALL           v1 = v1(v2)
-[109] :099:SETUPVAL       u_v9 = v1
-[110] :100:GETUPVAL       v1 = u_v9
-[111] :100:LOADK          v2 = "MouseLockLabel"
-[113] :100:SETTABLEKS     v1.Name = v2
-[114] :101:GETUPVAL       v1 = u_v9
-[116] :101:GETIMPORT      v2 = UDim2.new
-[117] :101:LOADN          v3 = 0
-[118] :101:LOADN          v4 = 60
-[119] :101:LOADN          v5 = 0
-[120] :101:LOADN          v6 = 60
-[121] :101:CALL           v2 = v2(v3, v4, v5, v6)
-[123] :101:SETTABLEKS     v1.Size = v2
-[124] :102:GETUPVAL       v1 = u_v9
-[126] :102:GETIMPORT      v2 = UDim2.new
-[127] :102:LOADN          v3 = 1
-[128] :102:LOADN          v4 = -220
-[129] :102:LOADN          v5 = 1
-[130] :102:LOADN          v6 = -270
-[131] :102:CALL           v2 = v2(v3, v4, v5, v6)
-[133] :102:SETTABLEKS     v1.Position = v2
-[134] :103:GETUPVAL       v1 = u_v9
-[135] :103:LOADN          v2 = 1
-[137] :103:SETTABLEKS     v1.BackgroundTransparency = v2
-[138] :104:GETUPVAL       v1 = u_v9
-[139] :104:GETUPVAL       v3 = u_v12
-[140] :104:JUMPIFNOT      if v3 then -- goto #142
-[141] :104:LOADK          v2 = "rbxasset://textures/ui/mouseLock_on.png"
+ 
+function ShiftLockController:SetIsInFirstPerson(isInFirstPerson)
+    IsInFirstPerson = isInFirstPerson
 end
-[142] :104:JUMP           -- jump to #143
-[143] :104:LOADK          v2 = "rbxasset://textures/ui/mouseLock_off.png"
-[145] :104:SETTABLEKS     v1.Image = v2
-[146] :105:GETUPVAL       v1 = u_v9
-[147] :105:LOADB          v2 = true
-[149] :105:SETTABLEKS     v1.Visible = v2
-[150] :106:GETUPVAL       v1 = u_v9
-[152] :106:SETTABLEKS     v1.Parent = v0
-[153] :109:GETUPVAL       v2 = u_v9
-[155] :109:GETTABLEKS     v1 = v2.MouseButton1Click
-[156] :109:GETUPVAL       v3 = u_v15
-[159] :109:CALL           v1:Connect(v3)
-[160] :110:GETUPVAL       v1 = u_v7
-[162] :110:SETTABLEKS     v0.Parent = v1
-[163] :111:RETURN         return
+ 
+--[[ Input/Settings Changed Events ]]--
+local mouseLockSwitchFunc = function(actionName, inputState, inputObject)
+    if IsShiftLockMode then
+        onShiftLockToggled()
+    end
 end
-v16 = initialize
-[065] :114:NEWCLOSURE     
-local function IsShiftLocked(p1)
--- proto pool id: 2
--- num upvalues: 2
--- num inner protos: 0
--- size instructions: 4
--- size constants: 0
--- lineinfo gap: 24
--- max stack size: 2
--- is typed: false
-[001] :115:GETUPVAL       v0 = u_v11
-[002] :115:JUMPIFNOT      if v0 then -- goto #3
-end
-[003] :115:GETUPVAL       v0 = u_v12
-[004] :115:RETURN         return v0
-end
-v17 = IsShiftLocked
-[069] :114:SETTABLEKS     v4.IsShiftLocked = v17
-[070] :118:NEWCLOSURE     
-local function SetIsInFirstPerson(p2, p3)
--- proto pool id: 3
--- num upvalues: 1
--- num inner protos: 0
--- size instructions: 2
--- size constants: 0
--- lineinfo gap: 24
--- max stack size: 2
--- is typed: false
-[001] :119:SETUPVAL       u_v14 = p3
-[002] :120:RETURN         return
-end
-v17 = SetIsInFirstPerson
-[073] :118:SETTABLEKS     v4.SetIsInFirstPerson = v17
-[074] :123:NEWCLOSURE     v17 = function(p4, p5, p6)
--- proto pool id: 4
--- num upvalues: 5
--- num inner protos: 0
--- size instructions: 31
--- size constants: 8
--- lineinfo gap: 24
--- max stack size: 5
--- is typed: false
-[001] :124:GETUPVAL       v0 = u_v11
-[002] :124:JUMPIFNOT      if v0 then -- goto #30
-[003] :059:GETUPVAL       v1 = u_v12
-[004] :059:NOT            v0 = not v1
-[005] :059:SETUPVAL       u_v12 = v0
-[006] :060:GETUPVAL       v0 = u_v12
-[007] :060:JUMPIFNOT      if v0 then -- goto #16
-[008] :061:GETUPVAL       v0 = u_v9
-[009] :061:LOADK          v1 = "rbxasset://textures/ui/mouseLock_on.png"
-[011] :061:SETTABLEKS     v0.Image = v1
-[012] :062:GETUPVAL       v0 = u_v6
-[013] :062:LOADK          v1 = "rbxasset://textures/MouseLockedCursor.png"
-[015] :062:SETTABLEKS     v0.Icon = v1
-end
-[016] :062:JUMP           -- jump to #24
-[017] :064:GETUPVAL       v0 = u_v9
-[018] :064:LOADK          v1 = "rbxasset://textures/ui/mouseLock_off.png"
-[020] :064:SETTABLEKS     v0.Image = v1
-[021] :065:GETUPVAL       v0 = u_v6
-[022] :065:LOADK          v1 = ""
-[024] :065:SETTABLEKS     v0.Icon = v1
-[025] :067:GETUPVAL       v1 = u_v4
-[027] :067:GETTABLEKS     v0 = v1.OnShiftLockToggled
-[030] :067:CALL           v0:Fire()
-[031] :127:RETURN         return
-end
-[080] :129:NEWCLOSURE     
+ 
 local function disableShiftLock()
--- proto pool id: 5
--- num upvalues: 6
--- num inner protos: 0
--- size instructions: 29
--- size constants: 6
--- lineinfo gap: 24
--- max stack size: 2
--- is typed: false
-[001] :130:GETUPVAL       v0 = u_v8
-[002] :130:JUMPIFNOT      if v0 then -- goto #6
-[003] :130:GETUPVAL       v0 = u_v8
-[004] :130:LOADNIL        v1 = nil
-[006] :130:SETTABLEKS     v0.Parent = v1
-[007] :131:LOADB          v0 = false
-[008] :131:SETUPVAL       u_v11 = v0
-[009] :132:GETUPVAL       v0 = u_v6
-[010] :132:LOADK          v1 = ""
-[012] :132:SETTABLEKS     v0.Icon = v1
-[013] :133:GETUPVAL       v0 = u_v10
-[014] :133:JUMPIFNOT      if v0 then -- goto #20
-[015] :134:GETUPVAL       v0 = u_v10
-[018] :134:CALL           v0:disconnect()
-[019] :135:LOADNIL        v0 = nil
+    if ScreenGui then ScreenGui.Parent = nil end
+    IsShiftLockMode = false
+    Mouse.Icon = ""
+    if InputCn then
+        InputCn:disconnect()
+        InputCn = nil
+    end
+    IsActionBound = false
+    ShiftLockController.OnShiftLockToggled:Fire()
 end
-[020] :135:SETUPVAL       u_v10 = v0
-[021] :137:LOADB          v0 = false
-[022] :137:SETUPVAL       u_v13 = v0
-[023] :138:GETUPVAL       v1 = u_v4
-[025] :138:GETTABLEKS     v0 = v1.OnShiftLockToggled
-[028] :138:CALL           v0:Fire()
-[029] :139:RETURN         return
+ 
+-- TODO: Remove when we figure out ContextActionService without sinking keys
+local function onShiftInputBegan(inputObject, isProcessed)
+    if isProcessed then return end
+    if inputObject.UserInputType == Enum.UserInputType.Keyboard and
+        (inputObject.KeyCode == Enum.KeyCode.LeftShift or inputObject.KeyCode == Enum.KeyCode.RightShift) then
+        --
+        mouseLockSwitchFunc()
+    end
 end
-v18 = disableShiftLock
-[087] :142:NEWCLOSURE     
-local function onShiftInputBegan(p7, p8)
--- proto pool id: 6
--- num upvalues: 5
--- num inner protos: 0
--- size instructions: 51
--- size constants: 17
--- lineinfo gap: 24
--- max stack size: 4
--- is typed: false
-[001] :143:JUMPIFNOT      if p8 then -- goto #2
-end
-[002] :143:RETURN         return
-[004] :144:GETTABLEKS     v0 = p7.UserInputType
-[006] :144:GETIMPORT      v1 = Enum.UserInputType.Keyboard
-[008] :144:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #51
-[010] :145:GETTABLEKS     v0 = p7.KeyCode
-[012] :145:GETIMPORT      v1 = Enum.KeyCode.LeftShift
-[014] :145:JUMPIFEQ       if v0 == v1 then -- goto #21
-[016] :145:GETTABLEKS     v0 = p7.KeyCode
-[018] :145:GETIMPORT      v1 = Enum.KeyCode.RightShift
-[020] :145:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #51
-end
-[021] :124:GETUPVAL       v0 = u_v11
-[022] :124:JUMPIFNOT      if v0 then -- goto #50
-[023] :059:GETUPVAL       v1 = u_v12
-[024] :059:NOT            v0 = not v1
-[025] :059:SETUPVAL       u_v12 = v0
-[026] :060:GETUPVAL       v0 = u_v12
-[027] :060:JUMPIFNOT      if v0 then -- goto #36
-[028] :061:GETUPVAL       v0 = u_v9
-[029] :061:LOADK          v1 = "rbxasset://textures/ui/mouseLock_on.png"
-[031] :061:SETTABLEKS     v0.Image = v1
-[032] :062:GETUPVAL       v0 = u_v6
-[033] :062:LOADK          v1 = "rbxasset://textures/MouseLockedCursor.png"
-[035] :062:SETTABLEKS     v0.Icon = v1
-end
-[036] :062:JUMP           -- jump to #44
-[037] :064:GETUPVAL       v0 = u_v9
-[038] :064:LOADK          v1 = "rbxasset://textures/ui/mouseLock_off.png"
-[040] :064:SETTABLEKS     v0.Image = v1
-[041] :065:GETUPVAL       v0 = u_v6
-[042] :065:LOADK          v1 = ""
-[044] :065:SETTABLEKS     v0.Icon = v1
-[045] :067:GETUPVAL       v1 = u_v4
-[047] :067:GETTABLEKS     v0 = v1.OnShiftLockToggled
-[050] :067:CALL           v0:Fire()
-end
-end
-[051] :149:RETURN         return
-end
-v19 = onShiftInputBegan
-[093] :151:NEWCLOSURE     
+ 
 local function enableShiftLock()
--- proto pool id: 7
--- num upvalues: 10
--- num inner protos: 0
--- size instructions: 35
--- size constants: 7
--- lineinfo gap: 24
--- max stack size: 3
--- is typed: false
-[001] :152:LOADB          v0 = true
-[002] :152:SETUPVAL       u_v11 = v0
-[003] :153:GETUPVAL       v0 = u_v11
-[004] :153:JUMPIFNOT      if v0 then -- goto #34
-[005] :154:GETUPVAL       v0 = u_v8
-[006] :154:JUMPIFNOT      if v0 then -- goto #10
-[007] :155:GETUPVAL       v0 = u_v8
-[008] :155:GETUPVAL       v1 = u_v7
-[010] :155:SETTABLEKS     v0.Parent = v1
-[011] :157:GETUPVAL       v0 = u_v12
-[012] :157:JUMPIFNOT      if v0 then -- goto #22
-[013] :158:GETUPVAL       v0 = u_v6
-[014] :158:LOADK          v1 = "rbxasset://textures/MouseLockedCursor.png"
-[016] :158:SETTABLEKS     v0.Icon = v1
-[017] :159:GETUPVAL       v1 = u_v4
-[019] :159:GETTABLEKS     v0 = v1.OnShiftLockToggled
-[022] :159:CALL           v0:Fire()
-[023] :161:GETUPVAL       v0 = u_v13
-[024] :161:JUMPIF         if not v0 then -- goto #34
-[025] :162:GETUPVAL       v1 = u_v1
-[027] :162:GETTABLEKS     v0 = v1.InputBegan
-[028] :162:GETUPVAL       v2 = u_v19
-[031] :162:CALL           v0 = v0:connect(v2)
-[032] :162:SETUPVAL       u_v10 = v0
-[033] :163:LOADB          v0 = true
+    IsShiftLockMode = true
+    if IsShiftLockMode then
+        if ScreenGui then
+            ScreenGui.Parent = PlayerGui
+        end
+        if IsShiftLocked then
+            Mouse.Icon = SHIFT_LOCK_CURSOR
+            ShiftLockController.OnShiftLockToggled:Fire()
+        end
+        if not IsActionBound then
+            InputCn = UserInputService.InputBegan:connect(onShiftInputBegan)
+            IsActionBound = true
+        end
+    end
 end
-end
-[034] :163:SETUPVAL       u_v13 = v0
-[035] :166:RETURN         return
-end
-v20 = enableShiftLock
-[105] :168:GETTABLEKS     v21 = v3.Changed
-[106] :168:NEWCLOSURE     v23 = function(p9)
--- proto pool id: 8
--- num upvalues: 11
--- num inner protos: 0
--- size instructions: 146
--- size constants: 16
--- lineinfo gap: 24
--- max stack size: 4
--- is typed: false
-[002] :169:JUMPXEQKS      if p9 == "ControlMode" then -- goto #74
-[003] :170:GETUPVAL       v1 = u_v3
-[005] :170:GETTABLEKS     v0 = v1.ControlMode
-[007] :170:GETIMPORT      v1 = Enum.ControlMode.MouseLockSwitch
-[009] :170:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #45
-[010] :152:LOADB          v0 = true
-[011] :152:SETUPVAL       u_v11 = v0
-[012] :153:GETUPVAL       v0 = u_v11
-[013] :153:JUMPIFNOT      if v0 then -- goto #145
-[014] :154:GETUPVAL       v0 = u_v8
-[015] :154:JUMPIFNOT      if v0 then -- goto #19
-[016] :155:GETUPVAL       v0 = u_v8
-[017] :155:GETUPVAL       v1 = u_v7
-[019] :155:SETTABLEKS     v0.Parent = v1
-[020] :157:GETUPVAL       v0 = u_v12
-[021] :157:JUMPIFNOT      if v0 then -- goto #31
-[022] :158:GETUPVAL       v0 = u_v6
-[023] :158:LOADK          v1 = "rbxasset://textures/MouseLockedCursor.png"
-[025] :158:SETTABLEKS     v0.Icon = v1
-[026] :159:GETUPVAL       v1 = u_v4
-[028] :159:GETTABLEKS     v0 = v1.OnShiftLockToggled
-[031] :159:CALL           v0:Fire()
-[032] :161:GETUPVAL       v0 = u_v13
-[033] :161:JUMPIF         if not v0 then -- goto #145
-[034] :162:GETUPVAL       v1 = u_v1
-[036] :162:GETTABLEKS     v0 = v1.InputBegan
-[037] :162:GETUPVAL       v2 = u_v19
-[040] :162:CALL           v0 = v0:connect(v2)
-[041] :162:SETUPVAL       u_v10 = v0
-[042] :163:LOADB          v0 = true
-[043] :163:SETUPVAL       u_v13 = v0
-[044] :163:RETURN         return
-end
-[045] :130:GETUPVAL       v0 = u_v8
-[046] :130:JUMPIFNOT      if v0 then -- goto #50
-[047] :130:GETUPVAL       v0 = u_v8
-[048] :130:LOADNIL        v1 = nil
-[050] :130:SETTABLEKS     v0.Parent = v1
-[051] :131:LOADB          v0 = false
-[052] :131:SETUPVAL       u_v11 = v0
-[053] :132:GETUPVAL       v0 = u_v6
-[054] :132:LOADK          v1 = ""
-[056] :132:SETTABLEKS     v0.Icon = v1
-[057] :133:GETUPVAL       v0 = u_v10
-[058] :133:JUMPIFNOT      if v0 then -- goto #64
-[059] :134:GETUPVAL       v0 = u_v10
-[062] :134:CALL           v0:disconnect()
-[063] :135:LOADNIL        v0 = nil
-end
-[064] :135:SETUPVAL       u_v10 = v0
-[065] :137:LOADB          v0 = false
-[066] :137:SETUPVAL       u_v13 = v0
-[067] :138:GETUPVAL       v1 = u_v4
-[069] :138:GETTABLEKS     v0 = v1.OnShiftLockToggled
-[072] :138:CALL           v0:Fire()
-[073] :138:RETURN         return
-end
-[075] :175:JUMPXEQKS      if p9 == "ComputerMovementMode" then -- goto #146
-[076] :176:GETUPVAL       v1 = u_v3
-[078] :176:GETTABLEKS     v0 = v1.ComputerMovementMode
-[080] :176:GETIMPORT      v1 = Enum.ComputerMovementMode.ClickToMove
-[082] :176:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #112
-[083] :130:GETUPVAL       v0 = u_v8
-[084] :130:JUMPIFNOT      if v0 then -- goto #88
-[085] :130:GETUPVAL       v0 = u_v8
-[086] :130:LOADNIL        v1 = nil
-[088] :130:SETTABLEKS     v0.Parent = v1
-[089] :131:LOADB          v0 = false
-[090] :131:SETUPVAL       u_v11 = v0
-[091] :132:GETUPVAL       v0 = u_v6
-[092] :132:LOADK          v1 = ""
-[094] :132:SETTABLEKS     v0.Icon = v1
-[095] :133:GETUPVAL       v0 = u_v10
-[096] :133:JUMPIFNOT      if v0 then -- goto #102
-[097] :134:GETUPVAL       v0 = u_v10
-[100] :134:CALL           v0:disconnect()
-[101] :135:LOADNIL        v0 = nil
-end
-[102] :135:SETUPVAL       u_v10 = v0
-[103] :137:LOADB          v0 = false
-[104] :137:SETUPVAL       u_v13 = v0
-[105] :138:GETUPVAL       v1 = u_v4
-[107] :138:GETTABLEKS     v0 = v1.OnShiftLockToggled
-[110] :138:CALL           v0:Fire()
-[111] :138:RETURN         return
-end
-[112] :152:LOADB          v0 = true
-[113] :152:SETUPVAL       u_v11 = v0
-[114] :153:GETUPVAL       v0 = u_v11
-[115] :153:JUMPIFNOT      if v0 then -- goto #145
-[116] :154:GETUPVAL       v0 = u_v8
-[117] :154:JUMPIFNOT      if v0 then -- goto #121
-[118] :155:GETUPVAL       v0 = u_v8
-[119] :155:GETUPVAL       v1 = u_v7
-[121] :155:SETTABLEKS     v0.Parent = v1
-[122] :157:GETUPVAL       v0 = u_v12
-[123] :157:JUMPIFNOT      if v0 then -- goto #133
-[124] :158:GETUPVAL       v0 = u_v6
-[125] :158:LOADK          v1 = "rbxasset://textures/MouseLockedCursor.png"
-[127] :158:SETTABLEKS     v0.Icon = v1
-[128] :159:GETUPVAL       v1 = u_v4
-[130] :159:GETTABLEKS     v0 = v1.OnShiftLockToggled
-[133] :159:CALL           v0:Fire()
-[134] :161:GETUPVAL       v0 = u_v13
-[135] :161:JUMPIF         if not v0 then -- goto #145
-[136] :162:GETUPVAL       v1 = u_v1
-[138] :162:GETTABLEKS     v0 = v1.InputBegan
-[139] :162:GETUPVAL       v2 = u_v19
-[142] :162:CALL           v0 = v0:connect(v2)
-[143] :162:SETUPVAL       u_v10 = v0
-[144] :163:LOADB          v0 = true
-end
-end
-end
-end
-[145] :163:SETUPVAL       u_v13 = v0
-end
-[146] :182:RETURN         return
-end
-[120] :168:CALL           v21:connect(v23)
-[122] :184:GETTABLEKS     v21 = v5.Changed
-[123] :184:NEWCLOSURE     v23 = function(p10)
--- proto pool id: 9
--- num upvalues: 11
--- num inner protos: 0
--- size instructions: 150
--- size constants: 16
--- lineinfo gap: 24
--- max stack size: 4
--- is typed: false
-[002] :185:JUMPXEQKS      if p10 == "DevEnableMouseLock" then -- goto #71
-[003] :186:GETUPVAL       v1 = u_v5
-[005] :186:GETTABLEKS     v0 = v1.DevEnableMouseLock
-[006] :186:JUMPIFNOT      if v0 then -- goto #41
-[007] :152:LOADB          v0 = true
-[008] :152:SETUPVAL       u_v11 = v0
-[009] :153:GETUPVAL       v0 = u_v11
-[010] :153:JUMPIFNOT      if v0 then -- goto #149
-[011] :154:GETUPVAL       v0 = u_v8
-[012] :154:JUMPIFNOT      if v0 then -- goto #16
-[013] :155:GETUPVAL       v0 = u_v8
-[014] :155:GETUPVAL       v1 = u_v7
-[016] :155:SETTABLEKS     v0.Parent = v1
-[017] :157:GETUPVAL       v0 = u_v12
-[018] :157:JUMPIFNOT      if v0 then -- goto #28
-[019] :158:GETUPVAL       v0 = u_v6
-[020] :158:LOADK          v1 = "rbxasset://textures/MouseLockedCursor.png"
-[022] :158:SETTABLEKS     v0.Icon = v1
-[023] :159:GETUPVAL       v1 = u_v4
-[025] :159:GETTABLEKS     v0 = v1.OnShiftLockToggled
-[028] :159:CALL           v0:Fire()
-[029] :161:GETUPVAL       v0 = u_v13
-[030] :161:JUMPIF         if not v0 then -- goto #149
-[031] :162:GETUPVAL       v1 = u_v1
-[033] :162:GETTABLEKS     v0 = v1.InputBegan
-[034] :162:GETUPVAL       v2 = u_v19
-[037] :162:CALL           v0 = v0:connect(v2)
-[038] :162:SETUPVAL       u_v10 = v0
-[039] :163:LOADB          v0 = true
-[040] :163:SETUPVAL       u_v13 = v0
-end
-[041] :163:RETURN         return
-[042] :130:GETUPVAL       v0 = u_v8
-[043] :130:JUMPIFNOT      if v0 then -- goto #47
-[044] :130:GETUPVAL       v0 = u_v8
-[045] :130:LOADNIL        v1 = nil
-[047] :130:SETTABLEKS     v0.Parent = v1
-[048] :131:LOADB          v0 = false
-[049] :131:SETUPVAL       u_v11 = v0
-[050] :132:GETUPVAL       v0 = u_v6
-[051] :132:LOADK          v1 = ""
-[053] :132:SETTABLEKS     v0.Icon = v1
-[054] :133:GETUPVAL       v0 = u_v10
-[055] :133:JUMPIFNOT      if v0 then -- goto #61
-[056] :134:GETUPVAL       v0 = u_v10
-[059] :134:CALL           v0:disconnect()
-[060] :135:LOADNIL        v0 = nil
-end
-[061] :135:SETUPVAL       u_v10 = v0
-[062] :137:LOADB          v0 = false
-[063] :137:SETUPVAL       u_v13 = v0
-[064] :138:GETUPVAL       v1 = u_v4
-[066] :138:GETTABLEKS     v0 = v1.OnShiftLockToggled
-[069] :138:CALL           v0:Fire()
-[070] :138:RETURN         return
-end
-[072] :191:JUMPXEQKS      if p10 == "DevComputerMovementMode" then -- goto #150
-[073] :192:GETUPVAL       v1 = u_v5
-[075] :192:GETTABLEKS     v0 = v1.DevComputerMovementMode
-[077] :192:GETIMPORT      v1 = Enum.DevComputerMovementMode.ClickToMove
-[079] :192:JUMPIFEQ       if v0 == v1 then -- goto #87
-[080] :193:GETUPVAL       v1 = u_v5
-[082] :193:GETTABLEKS     v0 = v1.DevComputerMovementMode
-[084] :193:GETIMPORT      v1 = Enum.DevComputerMovementMode.Scriptable
-[086] :193:JUMPIFNOTEQ    if v0 ~= v1 then -- goto #116
-end
-[087] :130:GETUPVAL       v0 = u_v8
-[088] :130:JUMPIFNOT      if v0 then -- goto #92
-[089] :130:GETUPVAL       v0 = u_v8
-[090] :130:LOADNIL        v1 = nil
-[092] :130:SETTABLEKS     v0.Parent = v1
-[093] :131:LOADB          v0 = false
-[094] :131:SETUPVAL       u_v11 = v0
-[095] :132:GETUPVAL       v0 = u_v6
-[096] :132:LOADK          v1 = ""
-[098] :132:SETTABLEKS     v0.Icon = v1
-[099] :133:GETUPVAL       v0 = u_v10
-[100] :133:JUMPIFNOT      if v0 then -- goto #106
-[101] :134:GETUPVAL       v0 = u_v10
-[104] :134:CALL           v0:disconnect()
-[105] :135:LOADNIL        v0 = nil
-end
-[106] :135:SETUPVAL       u_v10 = v0
-[107] :137:LOADB          v0 = false
-[108] :137:SETUPVAL       u_v13 = v0
-[109] :138:GETUPVAL       v1 = u_v4
-[111] :138:GETTABLEKS     v0 = v1.OnShiftLockToggled
-[114] :138:CALL           v0:Fire()
-[115] :138:RETURN         return
-end
-[116] :152:LOADB          v0 = true
-[117] :152:SETUPVAL       u_v11 = v0
-[118] :153:GETUPVAL       v0 = u_v11
-[119] :153:JUMPIFNOT      if v0 then -- goto #149
-[120] :154:GETUPVAL       v0 = u_v8
-[121] :154:JUMPIFNOT      if v0 then -- goto #125
-[122] :155:GETUPVAL       v0 = u_v8
-[123] :155:GETUPVAL       v1 = u_v7
-[125] :155:SETTABLEKS     v0.Parent = v1
-[126] :157:GETUPVAL       v0 = u_v12
-[127] :157:JUMPIFNOT      if v0 then -- goto #137
-[128] :158:GETUPVAL       v0 = u_v6
-[129] :158:LOADK          v1 = "rbxasset://textures/MouseLockedCursor.png"
-[131] :158:SETTABLEKS     v0.Icon = v1
-[132] :159:GETUPVAL       v1 = u_v4
-[134] :159:GETTABLEKS     v0 = v1.OnShiftLockToggled
-[137] :159:CALL           v0:Fire()
-[138] :161:GETUPVAL       v0 = u_v13
-[139] :161:JUMPIF         if not v0 then -- goto #149
-[140] :162:GETUPVAL       v1 = u_v1
-[142] :162:GETTABLEKS     v0 = v1.InputBegan
-[143] :162:GETUPVAL       v2 = u_v19
-[146] :162:CALL           v0 = v0:connect(v2)
-[147] :162:SETUPVAL       u_v10 = v0
-[148] :163:LOADB          v0 = true
-end
-end
-end
-end
-[149] :163:SETUPVAL       u_v13 = v0
-end
-[150] :200:RETURN         return
-end
-[137] :184:CALL           v21:connect(v23)
-[139] :202:GETTABLEKS     v21 = v5.CharacterAdded
-[140] :202:DUPCLOSURE     v23 = function(p11)
--- proto pool id: 10
--- num upvalues: 1
--- num inner protos: 0
--- size instructions: 3
--- size constants: 0
--- lineinfo gap: 24
--- max stack size: 2
--- is typed: false
-[001] :203:GETUPVAL       v0 = u_v16
-[002] :203:CALL           v0()
-[003] :204:RETURN         return
-end
-[144] :202:CALL           v21:connect(v23)
-[145] :208:MOVE           v21 = v16
-[146] :208:CALL           v21()
-[148] :209:GETTABLEKS     v21 = v1.InputBegan
-[149] :209:MOVE           v23 = v19
-[152] :209:CALL           v21 = v21:connect(v23)
-[153] :209:MOVE           v10 = v21
-[154] :210:LOADB          v13 = true
-[156] :212:RETURN         return v4
+ 
+GameSettings.Changed:connect(function(property)
+    if property == 'ControlMode' then
+        if GameSettings.ControlMode == Enum.ControlMode.MouseLockSwitch then
+            enableShiftLock()
+        else
+            disableShiftLock()
+        end
+    elseif property == 'ComputerMovementMode' then
+        if GameSettings.ComputerMovementMode == Enum.ComputerMovementMode.ClickToMove then
+            disableShiftLock()
+        else
+            enableShiftLock()
+        end
+    end
+end)
+ 
+LocalPlayer.Changed:connect(function(property)
+    if property == 'DevEnableMouseLock' then
+        if LocalPlayer.DevEnableMouseLock then
+            enableShiftLock()
+        else
+            disableShiftLock()
+        end
+    elseif property == 'DevComputerMovementMode' then
+        if LocalPlayer.DevComputerMovementMode == Enum.DevComputerMovementMode.ClickToMove or
+            LocalPlayer.DevComputerMovementMode == Enum.DevComputerMovementMode.Scriptable then
+            --
+            disableShiftLock()
+        else
+            enableShiftLock()
+        end
+    end
+end)
+ 
+LocalPlayer.CharacterAdded:connect(function(character)
+    initialize()
+end)
+ 
+--[[ Initialization ]]--
+-- TODO: Remove when safe! ContextActionService crashes touch clients with tupele is 2 or more
+initialize()
+InputCn = UserInputService.InputBegan:connect(onShiftInputBegan)
+IsActionBound = true
+ 
+return ShiftLockController
